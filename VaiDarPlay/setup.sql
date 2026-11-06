@@ -1,7 +1,5 @@
 -- Vai dar Play? · v3: multi-tenant leve + clima (Open-Meteo)
--- Se já rodou a versão anterior (sem dados reais), apague antes:
--- drop view if exists court_current, courts_pub, site_weather;
--- drop table if exists court_status_events, observations, courts, sites, tenants, app_settings cascade;
+-- ATENÇÃO: este script é para banco NOVO e não preserva dados. Em banco com dados, use uma migração.
 
 create table tenants (
   id int generated always as identity primary key,
@@ -65,10 +63,10 @@ grant select, insert on court_status_events to anon;
 
 -- views públicas (rodam com permissão do dono; não expõem PIN nem coordenadas)
 create or replace view courts_pub as
-  select c.id, c.slug, c.name, c.type, c.sort, c.active, c.site_id, t.slug as tenant_slug
+  select c.id, c.slug, c.name, c.type, c.sort, c.active, c.site_id, t.slug as tenant_slug, t.name as tenant_name
   from courts c join tenants t on t.id = c.tenant_id;
 create or replace view court_current as
-  select c.id as court_id, c.slug, c.name, c.type, c.sort, c.site_id, t.slug as tenant_slug, e.status, e.author, e.note, e.created_at
+  select c.id as court_id, c.slug, c.name, c.type, c.sort, c.site_id, t.slug as tenant_slug, t.name as tenant_name, e.status, e.author, e.note, e.created_at
   from courts c join tenants t on t.id = c.tenant_id
   left join lateral (select * from court_status_events x where x.court_id = c.id order by x.created_at desc limit 1) e on true
   where c.active;
@@ -88,7 +86,7 @@ create or replace view site_weather as
   group by s.id;
 grant select on courts_pub, court_current, site_weather to anon;
 
-create or replace function before_event() returns trigger language plpgsql as $$
+create or replace function before_event() returns trigger language plpgsql set search_path = public as $$
 begin
   select tenant_id into new.tenant_id from courts where id = new.court_id;
   if exists (select 1 from court_status_events where court_id = new.court_id and created_at > now() - interval '15 seconds') then

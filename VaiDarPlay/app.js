@@ -23,8 +23,8 @@
   function isOld(ts) { return Date.now() - new Date(ts).getTime() > 12 * 3600 * 1000; }
   function head(t, p) { return "<header><h1>" + t + "</h1><p>" + p + "</p></header>"; }
   function fail() { return '<p class="err">Não foi possível carregar. Verifique a conexão e tente novamente.</p>'; }
-  function getName() { try { return localStorage.getItem("winner_nome") || ""; } catch (e) { return ""; } }
-  function setName(v) { try { localStorage.setItem("winner_nome", v); } catch (e) {} }
+  function getName() { try { return localStorage.getItem("vdp_nome") || ""; } catch (e) { return ""; } }
+  function setName(v) { try { localStorage.setItem("vdp_nome", v); } catch (e) {} }
   function val(id) { var e = document.getElementById(id); return e ? e.value : ""; }
   function n1(x) { return x == null ? "–" : Number(x).toLocaleString("pt-BR", { maximumFractionDigits: 1 }); }
   function cell(l, v) { return "<div><b>" + n1(v) + "</b><span>" + l + "</span></div>"; }
@@ -46,7 +46,7 @@
   function loadHome() {
     api("court_current?select=*&tenant_slug=eq." + TEN + "&order=sort.asc,name.asc").then(function (rows) {
       return wx(rows[0] && rows[0].site_id).then(function (W) {
-        var h = head("Vai dar Play?", "Winner · estado das quadras · toque em uma quadra para ver ou atualizar");
+        var h = head("Vai dar Play?", esc(rows[0] ? rows[0].tenant_name : "") + " · estado das quadras · toque em uma quadra para ver ou atualizar");
         if (!rows.length) h += '<p class="err">Nenhuma quadra cadastrada.</p>';
         Object.keys(TY).forEach(function (t) {
           var list = rows.filter(function (r) { return r.type === t; });
@@ -61,7 +61,7 @@
         });
         app.innerHTML = h + W + ATTR;
       });
-    }).catch(function () { app.innerHTML = head("Vai dar Play?", "Winner") + fail(); });
+    }).catch(function () { app.innerHTML = head("Vai dar Play?", "") + fail(); });
   }
 
   // ---------- página da quadra ----------
@@ -76,7 +76,7 @@
   function drawCourt(c, rows, W) {
     var cur = rows[0], s = cur ? cur.status : "none", keep = document.getElementById("nome") ? val("nome") : getName(), note = val("nota");
     document.title = c.name + " · Vai dar Play?";
-    var h = head(esc(c.name), "Vai dar Play? · Winner · " + TY[c.type] + " · atualiza sozinha a cada 20 s") +
+    var h = head(esc(c.name), "Vai dar Play? · " + esc(c.tenant_name) + " · " + TY[c.type] + " · atualiza sozinha a cada 20 s") +
       '<div class="big s-' + s + '"><span class="st">' + (cur ? ST[s] : "Sem informação") + "</span>" +
       (cur ? '<span class="meta">' + ago(cur.created_at) + " por " + esc(cur.author) + "</span>" + (cur.note ? '<span class="meta">' + esc(cur.note) + "</span>" : "") + (isOld(cur.created_at) ? '<span class="old">Informação antiga</span>' : "") : '<span class="meta">Ninguém registrou o estado ainda.</span>') + "</div>" + (W || "");
     if (c.active) {
