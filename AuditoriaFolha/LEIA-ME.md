@@ -28,9 +28,15 @@ O fonte [protheus/DBTZAUD.prw](protheus/DBTZAUD.prw) exporta todas as tabelas de
 - **Filial:** o filtro respeita o compartilhamento de cada tabela (xFilial), então a SRV compartilhada vem inteira.
 - **Campos:** só os que o auditor usa, o que reduz dados pessoais. Os que não existem na release do cliente são pulados e listados no `manifest.json`.
 - **Formato:** um CSV por tabela, com o nome do campo no cabeçalho, `;`, ponto decimal, datas AAAAMMDD e combos com o código gravado. Junto vai o `manifest.json` (empresa, competências, data de geração, release, banco, linhas e campos ausentes por tabela).
-- **Saída:** o ZIP é montado em `\dbtz_aud\` no servidor e copiado para a pasta escolhida. Em job ou Schedule, use `U_DBTZAUDJ("01", "01", "202611", "202611")`; sem competência, usa o mês anterior. O ZIP fica no servidor.
+- **Acessos do usuário:** o pacote traz só o que o usuário que o gera pode ver no Protheus, conforme o Configurador:
+  - **Filiais:** as permitidas ao usuário (`fValidFil`), dentro do intervalo informado.
+  - **Funcionários:** a restrição de acesso do usuário para a SRA (`ChkRH`), aplicada também às tabelas filhas (SRB, SRC, SRD, SRR, SR8, SR3, SRF) pela matrícula.
+  - **Campos:** fica de fora o campo com nível (`X3_NIVEL`) acima do nível do usuário e, com a LGPD ativa, o dado pessoal ou sensível a que ele não tem acesso (`FwProtectedDataUtil`). Sem acesso à filial ou à matrícula, a tabela não é exportada.
+  - **Sem usuário identificado** (job sem login) ou sem as funções de acesso do SIGAGPE no RPO, a rotina não exporta nada.
+  - O `manifest.json` registra quem gerou, as filiais permitidas, se havia restrição de funcionários e, por tabela, os campos e a quantidade de registros que ficaram de fora.
+- **Saída:** o ZIP é montado em `\dbtz_aud\` no servidor e copiado para a pasta escolhida. Pelo Schedule do Configurador, use `U_DBTZAUDJ`: os acessos são os do usuário do agendamento, a competência é a do mês anterior e o ZIP fica no servidor.
 
-Na página, arraste o ZIP: cada tabela é carregada como se fosse um arquivo separado, e o quadro **Pacote** mostra empresa, competência, data de geração e o que não veio. O ZIP é aberto no navegador (deflate nativo); ZIP64 e ZIP com senha não são aceitos.
+Na página, arraste o ZIP: cada tabela é carregada como se fosse um arquivo separado, e o quadro **Pacote** mostra empresa, competência, quem gerou, as restrições de acesso e o que não veio. Sem a coluna de CPF, PIS ou nascimento (por exemplo, por falta de acesso), as conferências desses campos na aba Cadastro ficam de fora em vez de acusar "não informado". O ZIP é aberto no navegador (deflate nativo); ZIP64 e ZIP com senha não são aceitos.
 
 ## Regras do recálculo
 - **Base INSS / FGTS:** proventos (tipo 1) com incidência − descontos (tipo 2) com incidência. Verbas de base (3/4) não somam; são mostradas como "base Protheus" para comparação.
@@ -165,3 +171,21 @@ Confere o valor da verba do 13º (ID 0024), não só os impostos.
 - `js/exemplo.js`: folha fictícia com erros plantados (botão "Carregar exemplo")
 - `js/app.js`: interface
 - `amostras/`: CSVs reais para teste local (ignorada pelo git)
+
+## Reportar problema
+O botão **Reportar problema** (no topo, e dentro do detalhe de cada funcionário) gera um arquivo `.json` para reproduzir o caso. O arquivo leva:
+- a descrição, o tipo do problema e o contato, se informado;
+- o período, o modo, os roteiros e os parâmetros;
+- as colunas e o mapeamento de cada arquivo carregado (sem o conteúdo);
+- o resumo da auditoria;
+- os erros técnicos registrados na sessão;
+- o resultado e o movimento dos funcionários indicados.
+
+Anonimização (LGPD):
+- **Removidos:** nomes, endereço, telefone, e-mail, documentos, dados bancários e colunas fora do dicionário do Protheus.
+- **CPF e PIS:** trocados por números fictícios válidos. O mesmo CPF fictício é usado no eSocial, para o cruzamento continuar funcionando.
+- **Data de nascimento:** só ano e mês.
+- **Matrícula:** vira F001, F002… (opcionalmente fica a real).
+- **Valores das verbas:** mantidos, porque são necessários para refazer o cálculo.
+
+O conteúdo pode ser conferido na própria tela antes do envio. Nada é enviado automaticamente: "Baixar e abrir e-mail" baixa o arquivo e abre o e-mail para o suporte, e você anexa o arquivo.

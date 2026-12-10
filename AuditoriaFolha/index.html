@@ -18,6 +18,7 @@
         <h1>Auditoria de Folha</h1>
         <span>Conferência de INSS, IRRF e FGTS · tabelas Protheus</span>
       </div>
+      <button class="btn ghost" id="btnReportar" title="Gera um arquivo anonimizado para reportar erro ou sugestão">Reportar problema</button>
       <button class="btn ghost" id="btnParametros">Parâmetros</button>
     </div>
   </header>
@@ -103,6 +104,28 @@
 
   <!-- Detalhe do funcionário -->
   <dialog id="dlgDetalhe"><div id="detalhe"></div><form method="dialog"><button class="btn">Fechar</button></form></dialog>
+
+  <!-- Reportar problema -->
+  <dialog id="dlgReportar">
+    <h2>Reportar problema</h2>
+    <p class="ajuda">Gera um arquivo com o necessário para reproduzir o caso: parâmetros, colunas dos arquivos, resultado da auditoria, erros técnicos e, se quiser, o movimento dos funcionários indicados. <b>Nomes, CPF, PIS, endereço, contatos, documentos e dados bancários são removidos</b> (CPF e PIS viram números fictícios; a data de nascimento fica só com ano e mês). Os valores das verbas são mantidos. Nada é enviado sozinho: você baixa o arquivo e manda por e-mail.</p>
+    <div class="form-rep">
+      <label>Tipo<select id="repTipo"><option value="calculo">Cálculo diferente do esperado</option><option value="falso">Apontamento indevido (falso alerta)</option><option value="faltou">Problema que a auditoria não apontou</option><option value="arquivo">Erro ao ler arquivo / colunas</option><option value="tela">Erro na tela / travou</option><option value="sugestao">Sugestão de melhoria</option></select></label>
+      <label>O que aconteceu e o que era esperado<textarea id="repTexto" rows="5" placeholder="Ex.: o IRRF da matrícula 123 deu divergente em R$ 15,30, mas no Protheus está certo porque..."></textarea></label>
+      <label>Matrículas do caso (opcional; filial-matrícula ou só matrícula, separadas por vírgula)<input type="search" id="repMats" placeholder="01-000123, 000456"></label>
+      <label class="chk"><input type="checkbox" id="repMovimento" checked> Incluir o movimento anonimizado desses funcionários (SRA, SRB, SRC, SRD, SRR, SRF, SR8, SR3, eSocial)</label>
+      <label class="chk"><input type="checkbox" id="repMatReal"> Manter a matrícula real (ajuda a localizar o caso no Protheus)</label>
+      <label class="chk"><input type="checkbox" id="repSRV"> Incluir o cadastro de verbas inteiro (SRV), não só as verbas do caso</label>
+      <label>Seu contato para retorno (opcional)<input type="search" id="repContato" placeholder="e-mail ou telefone"></label>
+    </div>
+    <p class="ajuda" id="repInfo" style="margin-top:10px"></p>
+    <details id="repDetalhes"><summary>Ver o conteúdo do arquivo antes de enviar</summary><pre id="repPrevia" class="previa"></pre></details>
+    <div class="acoes">
+      <button class="btn ghost" id="btnRepFechar">Fechar</button>
+      <button class="btn ghost" id="btnRepBaixar">Só baixar o arquivo</button>
+      <button class="btn" id="btnRepEmail">Baixar e abrir e-mail</button>
+    </div>
+  </dialog>
 
   <!-- Mapeamento de colunas -->
   <dialog id="dlgColunas">

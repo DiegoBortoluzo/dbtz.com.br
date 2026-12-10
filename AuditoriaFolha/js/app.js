@@ -64,6 +64,7 @@
         if (!r.tabela) { estado.arquivos['?' + file.name] = { arquivo: file.name, bruto: r.bruto, erro: 'Tabela não identificada. Clique em "Definir tabela".' }; continue; }
         aplicarArquivo(r.tabela, r.arquivo, r.bruto, null, r.identificadaPor);
       } catch (e) {
+        registrarErro('ler ' + file.name, e);
         estado.arquivos['?' + file.name] = { arquivo: file.name, erro: 'Falha ao ler: ' + e.message };
       }
     }
@@ -98,11 +99,18 @@
     html += `<div class="tab-item ${es ? 'ok' : ''}"><b>eSocial</b> · Totalizadores S-5001/S-5003 <span class="obrig"> opcional</span><small>${es ? (es.arquivos ? es.arquivos + ' arquivo(s) · ' : 'exemplo fictício · ') + es.linhas + ' evento(s)' : 'não carregados (XMLs de retorno do eSocial)'}</small></div>`;
     const pk = estado.pacote;
     if (pk) {
-      const ausentes = Object.entries(pk.tabelas || {}).filter(([, t]) => t.erro || (t.camposAusentes || []).length).map(([t, x]) => t + ': ' + (x.erro || 'sem ' + x.camposAusentes.join(', ')));
+      const tabs = Object.entries(pk.tabelas || {});
+      const ausentes = tabs.filter(([, t]) => t.erro || (t.camposAusentes || []).length).map(([t, x]) => t + ': ' + (x.erro || 'sem ' + x.camposAusentes.join(', ')));
+      // Restrições do usuário que gerou o pacote (Configurador do Protheus)
+      const semAcesso = tabs.filter(([, t]) => (t.camposSemAcesso || []).length || t.registrosSemAcesso).map(([t, x]) => t + ': ' + [(x.camposSemAcesso || []).length ? 'campos ' + x.camposSemAcesso.join(', ') : '', x.registrosSemAcesso ? x.registrosSemAcesso.toLocaleString('pt-BR') + ' registro(s)' : ''].filter(Boolean).join(' e '));
+      const fils = Array.isArray(pk.filiaisPermitidas) ? 'filiais ' + pk.filiaisPermitidas.join(', ') : '';
+      const restr = [fils, pk.restricaoFuncionarios ? 'restrição de funcionários' : ''].filter(Boolean).join(' · ');
       const comp = (c) => String(c || '').replace(/^(\d{4})(\d{2})$/, '$2/$1');
       html += `<div class="tab-item ok"><b>Pacote</b> · ${esc(pk.nomeEmpresa || 'Empresa ' + (pk.empresa || ''))}
         <small>${esc(pk.arquivo)} · competência ${esc(comp(pk.competenciaDe))}${pk.competenciaAte && pk.competenciaAte !== pk.competenciaDe ? ' a ' + esc(comp(pk.competenciaAte)) : ''} · dados desde ${esc(comp(pk.janelaDe))}</small>
-        <small>Gerado em ${esc(String(pk.gerado || '').replace('T', ' '))} · DBTZAUD ${esc(pk.versao || '')}</small>
+        <small>Gerado em ${esc(String(pk.gerado || '').replace('T', ' '))}${pk.usuario ? ' por ' + esc(pk.nomeUsuario || pk.usuario) : ''} · DBTZAUD ${esc(pk.versao || '')}</small>
+        ${restr ? `<small>Acesso do usuário: ${esc(restr)}</small>` : ''}
+        ${semAcesso.length ? `<small title="${esc(semAcesso.join(' | '))}">Sem acesso (fora do pacote): ${esc(semAcesso.join(' · '))}</small>` : ''}
         ${ausentes.length ? `<small title="${esc(ausentes.join(' | '))}">Campos/tabelas que não vieram: ${esc(ausentes.join(' · '))}</small>` : ''}</div>`;
     }
     for (const [k, a] of Object.entries(estado.arquivos)) {
@@ -391,6 +399,109 @@
     w.document.open(); w.document.write(html); w.document.close();
   }
 
+  // ---------- Reportar problema (pacote anonimizado para reproduzir o caso) ----------
+  const VERSAO_APP = '2026.12.10';
+  const EMAIL_SUPORTE = 'diego.bortoluzo@dbtz.com.br';
+  const errosTecnicos = [];
+  const registrarErro = (origem, e) => { errosTecnicos.push({ quando: new Date().toISOString(), origem, mensagem: String((e && e.message) || e), pilha: String((e && e.stack) || '').split('\n').slice(0, 6).join('\n') }); if (errosTecnicos.length > 30) errosTecnicos.shift(); };
+  window.addEventListener('error', (ev) => registrarErro('janela', ev.error || ev.message));
+  window.addEventListener('unhandledrejection', (ev) => registrarErro('promessa', ev.reason));
+
+  const SENSIVEL = /NOME|NSOCIAL|APELIDO|CIC$|CPF|PIS|_RG|RGUF|RGORG|NUMCP|SERCP|UFCP|TITULO|ZONASEC|ENDERE|NUMENDE|COMPLEM|BAIRRO|MUNICIP|CODMUN|_CEP|TELEF|FONE|CELU|EMAIL|_MAE|_PAI|CONJUG|BCDEP|CTDEP|BCDPF|CTDPF|AGENC|HABILIT|RESERV|NATURAL|NACION|LOGR|PASSAP|PASSPOR|_RNE|NUMRIC|FOTO|BITMAP|CHAPA|RACACOR|DEFIFIS/;
+  const NASCIMENTO = /_NASC$|DTNASC$/;
+  const normMat = (x) => String(x ?? '').trim().replace(/^0+(?=.)/, '');
+  function falsoValido(validar, base, tamanho) {
+    for (let d = 0; d < 1000; d++) { const c = (base + String(d).padStart(3, '0')).slice(-tamanho).padStart(tamanho, '0'); if (validar(c)) return c; }
+    return ''.padStart(tamanho, '0');
+  }
+  function montarReporte(opc) {
+    const res = estado.resultado;
+    const pedidos = opc.mats.split(/[,;\s]+/).map((x) => x.trim()).filter(Boolean).map((x) => { const p = x.split(/[-/|]/); return p.length > 1 ? { filial: p[0].trim(), mat: normMat(p[1]) } : { filial: null, mat: normMat(p[0]) }; });
+    // Funcionários pedidos (pela SRA, ou pelo movimento quando não há cadastro)
+    const achados = [];
+    const todos = res ? res.funcionarios : [];
+    for (const p of pedidos) {
+      const f = todos.find((x) => normMat(x.mat) === p.mat && (p.filial === null || normMat(x.filial) === normMat(p.filial)));
+      const sra = (estado.dados.SRA || []).find((r) => normMat(r.RA_MAT) === p.mat && (p.filial === null || normMat(r.RA_FILIAL) === normMat(p.filial)));
+      if (f || sra) achados.push({ filial: normMat(f ? f.filial : sra.RA_FILIAL), mat: p.mat, f, cpfOrig: sra ? String(sra.RA_CIC ?? '').replace(/\D/g, '') : '' });
+      else achados.push({ filial: p.filial, mat: p.mat, naoEncontrado: true });
+    }
+    const validos = achados.filter((a) => !a.naoEncontrado);
+    const pseud = new Map(validos.map((a, i) => [a.filial + '|' + a.mat, opc.matReal ? a.mat : 'F' + String(i + 1).padStart(3, '0')]));
+    const cpfFalso = new Map(validos.map((a, i) => [a.cpfOrig, a.cpfOrig && Calc.cpfValido(a.cpfOrig) ? falsoValido(Calc.cpfValido, '90000' + String(i + 1).padStart(3, '0'), 11) : a.cpfOrig ? 'CPF_INVALIDO_NO_ORIGINAL' : '']));
+    let removidos = 0;
+    const anon = (t, r) => {
+      const pre = (CSV.TABELAS[t] || {}).prefixo || '';
+      const o = {};
+      for (const [k, v] of Object.entries(r)) {
+        if (pre && !k.startsWith(pre)) { removidos++; continue; } // colunas extras (descrições livres) ficam de fora
+        if (k === pre + 'MAT') { o[k] = pseud.get(normMat(r[pre + 'FILIAL']) + '|' + normMat(v)) ?? '?'; continue; }
+        if (k === 'RA_CIC') { o[k] = cpfFalso.get(String(v).replace(/\D/g, '')) || ''; continue; }
+        if (k === 'RA_PIS') { const pis = String(v).replace(/\D/g, ''); o[k] = !pis ? '' : Calc.pisValido(pis) ? falsoValido(Calc.pisValido, '12' + String(validos.findIndex((x) => x.filial + '|' + x.mat === normMat(r[pre + 'FILIAL']) + '|' + normMat(r[pre + 'MAT'])) + 1).padStart(5, '0'), 11) : 'PIS_INVALIDO_NO_ORIGINAL'; continue; }
+        if (NASCIMENTO.test(k)) { const d = String(v).replace(/\D/g, ''); o[k] = d.length >= 6 ? (/^\d{8}$/.test(d) && +d.slice(0, 4) > 1900 ? d.slice(0, 6) + '01' : d.slice(4, 8) + d.slice(2, 4) + '01') : ''; continue; }
+        if (SENSIVEL.test(k)) { removidos++; continue; }
+        o[k] = v;
+      }
+      return o;
+    };
+    const doFunc = (t, r) => { const pre = CSV.TABELAS[t].prefixo; return pseud.has(normMat(r[pre + 'FILIAL']) + '|' + normMat(r[pre + 'MAT'])); };
+    const dados = {};
+    if (opc.movimento && validos.length) {
+      for (const t of ['SRA', 'SRB', 'SRC', 'SRD', 'SRR', 'SRF', 'SR8', 'SR3']) { const rs = (estado.dados[t] || []).filter((r) => doFunc(t, r)).map((r) => anon(t, r)); if (rs.length) dados[t] = rs; }
+      const cpfs = new Set(validos.map((a) => a.cpfOrig).filter(Boolean));
+      const es = (estado.dados.ESOCIAL || []).filter((x) => cpfs.has(x.cpf)).map((x) => ({ ...x, cpf: cpfFalso.get(x.cpf) || '', matriculas: x.matriculas.map((m) => { const a = validos.find((v) => v.cpfOrig === x.cpf); return a ? pseud.get(a.filial + '|' + a.mat) : '?'; }) }));
+      if (es.length) dados.ESOCIAL = es;
+    }
+    // Verbas: as usadas pelos funcionários do caso, ou a SRV inteira
+    const usadas = new Set();
+    for (const t of ['SRC', 'SRD', 'SRR']) for (const r of dados[t] || []) usadas.add(String(r[CSV.TABELAS[t].prefixo + 'PD'] ?? '').trim());
+    const srv = (estado.dados.SRV || []).filter((r) => opc.srvInteira || usadas.has(String(r.RV_COD ?? '').trim())).map((r) => { const o = {}; for (const [k, v] of Object.entries(r)) if (k.startsWith('RV_')) o[k] = v; return o; });
+    if (srv.length) dados.SRV = srv;
+    // Resultado da auditoria dos funcionários do caso, sem nome e CPF
+    const resultados = validos.filter((a) => a.f).map((a) => {
+      const c = JSON.parse(JSON.stringify(a.f));
+      delete c.nome; delete c.cpf; c.mat = pseud.get(a.filial + '|' + a.mat);
+      return c;
+    });
+    const arquivos = Object.entries(estado.arquivos).map(([k, a]) => ({ tabela: k.startsWith('?') ? null : k, arquivo: a.arquivo ? String(a.arquivo).replace(/^.*[\\/]/, '') : undefined, linhas: a.linhas, faltando: a.faltando, porDescricao: a.porDescricao, por: a.por, erro: a.erro, cabecalho: a.bruto ? a.bruto.cabecalho : undefined, mapa: a.mapa }));
+    const pacote = {
+      tipo: 'reporte-auditoria-folha', versaoApp: VERSAO_APP, gerado: new Date().toISOString(), navegador: navigator.userAgent,
+      categoria: opc.tipo, descricao: opc.texto, contato: opc.contato || undefined,
+      contexto: { modo: $('fModo').value, periodo: $('fPeriodo').value, filial: $('fFilial').value, roteiros: [...document.querySelectorAll('#fRoteiros input:checked')].map((i) => i.value), tabela: $('fTabela').value, tolerancia: $('fTolerancia').value, aba: estado.aba },
+      anonimizacao: { matriculas: opc.matReal ? 'reais' : 'substituídas por F001, F002…', removidos: 'nomes, CPF e PIS reais (trocados por números fictícios válidos), endereço, telefone, e-mail, documentos, dados bancários e colunas fora do dicionário', nascimento: 'só ano e mês (dia 01)', camposRemovidos: removidos },
+      naoEncontradas: achados.filter((a) => a.naoEncontrado).map((a) => (a.filial ? a.filial + '-' : '') + a.mat),
+      arquivos, parametros: cfg, resumo: res ? linhasResumo() : null, alertasGerais: res ? res.alertasGerais : null,
+      errosTecnicos: errosTecnicos.slice(), resultados, dados
+    };
+    return pacote;
+  }
+  function abrirReporte(f) {
+    $('repMats').value = f ? (f.filial ? String(f.filial).trim() + '-' : '') + normMat(f.mat) : $('repMats').value;
+    if (f) $('repTipo').value = 'calculo';
+    $('repPrevia').textContent = ''; $('repDetalhes').open = false;
+    atualizarInfoReporte();
+    $('dlgReportar').showModal();
+  }
+  const opcoesReporte = () => ({ tipo: $('repTipo').selectedOptions[0].text, texto: $('repTexto').value.trim(), contato: $('repContato').value.trim(), mats: $('repMats').value, movimento: $('repMovimento').checked, matReal: $('repMatReal').checked, srvInteira: $('repSRV').checked });
+  function atualizarInfoReporte() {
+    let info;
+    try {
+      const p = montarReporte(opcoesReporte());
+      const n = Object.entries(p.dados).map(([t, l]) => `${t}: ${l.length}`).join(' · ');
+      info = `${p.dados.SRA ? p.dados.SRA.length : p.resultados.length} funcionário(s) no caso (${p.resultados.length} no período auditado)${p.naoEncontradas.length ? ` · não encontrada(s): ${p.naoEncontradas.join(', ')}` : ''}${n ? ' · linhas: ' + n : ''}${p.errosTecnicos.length ? ` · ${p.errosTecnicos.length} erro(s) técnico(s) registrado(s)` : ''}`;
+      if ($('repDetalhes').open) $('repPrevia').textContent = JSON.stringify(p, null, 2).slice(0, 60000);
+    } catch (e) { registrarErro('montar reporte', e); info = 'Falha ao montar o reporte: ' + e.message; }
+    $('repInfo').textContent = info;
+  }
+  function baixarReporte() {
+    const o = opcoesReporte();
+    if (!o.texto) { alert('Descreva o problema: o que aconteceu e o que era esperado.'); $('repTexto').focus(); return null; }
+    const p = montarReporte(o);
+    const nome = `reporte_auditoria_${p.contexto.periodo || 'sem_periodo'}_${p.gerado.slice(0, 19).replace(/\D/g, '')}.json`;
+    baixar(nome, JSON.stringify(p, null, 2), 'application/json');
+    return nome;
+  }
+
   // ---------- Totais da competência (DCTFWeb / FGTS Digital) ----------
   const guiaInformada = {};
   function renderGuias() {
@@ -657,7 +768,9 @@
       html += `<tr><td>${esc(m.pd)}</td><td>${esc(m.desc)}</td><td>${esc(tipos[m.tipo] || m.tipo)}</td><td class="inc">${esc(inc)}</td><td class="n">${m.horas ? brl(m.horas) : ''}</td><td class="n">${brl(m.valor)}</td><td class="inc">${esc(m.papel)}</td></tr>`;
     }
     html += '</tbody></table></div>';
+    html += '<p style="margin-top:14px"><button class="btn ghost" id="btnReportarFunc">Reportar problema neste funcionário</button></p>';
     $('detalhe').innerHTML = html;
+    $('btnReportarFunc').onclick = () => { $('dlgDetalhe').close(); abrirReporte(f); };
     $('dlgDetalhe').showModal();
   }
 
@@ -861,7 +974,7 @@
   });
   $('fPeriodo').addEventListener('change', () => montarRoteiros(true));
   $('fModo').addEventListener('change', marcarRoteirosDoModo);
-  $('btnAuditar').addEventListener('click', auditar);
+  $('btnAuditar').addEventListener('click', () => { try { auditar(); } catch (e) { registrarErro('auditar', e); console.error(e); alert('Ocorreu um erro na auditoria: ' + e.message + '\n\nUse "Reportar problema" para enviar os detalhes.'); } });
   $('abas').addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     estado.aba = b.dataset.aba;
@@ -883,6 +996,17 @@
   $('btnSalvarColunas').addEventListener('click', salvarColunas);
   $('btnFecharColunas').addEventListener('click', () => $('dlgColunas').close());
   $('btnParametros').addEventListener('click', abrirParametros);
+  $('btnReportar').addEventListener('click', () => abrirReporte(null));
+  for (const id of ['repMats', 'repMovimento', 'repMatReal', 'repSRV']) $(id).addEventListener('change', atualizarInfoReporte);
+  $('repDetalhes').addEventListener('toggle', atualizarInfoReporte);
+  $('btnRepFechar').addEventListener('click', () => $('dlgReportar').close());
+  $('btnRepBaixar').addEventListener('click', baixarReporte);
+  $('btnRepEmail').addEventListener('click', () => {
+    const nome = baixarReporte(); if (!nome) return;
+    const o = opcoesReporte();
+    const corpo = `Tipo: ${o.tipo}\nPeríodo: ${$('fPeriodo').value} (${$('fModo').value})\n\n${o.texto}\n\n>>> Anexe o arquivo ${nome} (baixado agora na pasta Downloads).\nEle não tem nomes, CPF, PIS, endereço nem dados bancários.`;
+    location.href = `mailto:${EMAIL_SUPORTE}?subject=${encodeURIComponent('Auditoria de Folha - ' + o.tipo)}&body=${encodeURIComponent(corpo)}`;
+  });
   $('btnSalvarParam').addEventListener('click', salvarParametros);
   $('btnFecharParam').addEventListener('click', () => $('dlgParametros').close());
   $('btnRestaurar').addEventListener('click', () => { if (confirm('Restaurar verbas e tabelas padrão?')) { cfg = cfgPadrao(); salvarCfg(); $('dlgParametros').close(); abrirParametros(); } });

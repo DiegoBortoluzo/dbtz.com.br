@@ -17,6 +17,16 @@
  *
  * Somente leitura: a rotina so executa SELECT. Nao grava nada nas tabelas do sistema.
  *
+ * Acessos do usuario (Configurador): a exportacao entrega so o que o usuario que gera
+ * o pacote pode ver no sistema.
+ *   - Filiais: as permitidas ao usuario (fValidFil do SIGAGPE).
+ *   - Funcionarios: a restricao de acesso do usuario para a SRA (ChkRH), aplicada
+ *     tambem as tabelas filhas (SRB, SRC, SRD, SRR, SR8, SR3, SRF) pela matricula.
+ *   - Campos: fica de fora o campo com nivel (X3_NIVEL) acima do nivel do usuario e,
+ *     com a LGPD ativa, o dado pessoal/sensivel a que o usuario nao tem acesso.
+ *   - Sem usuario identificado (job sem login), a rotina nao exporta.
+ *   O manifest.json registra o usuario e o que ficou de fora.
+ *
  * Uso:
  *   - Menu: U_DBTZAUD   (tela de parametros; o ZIP e copiado para a pasta escolhida)
  *   - Job/Schedule: U_DBTZAUDJ  (ver a funcao; o ZIP fica em \dbtz_aud\ no servidor)
@@ -26,10 +36,18 @@
  * a 1a parcela do 13o paga no ano, as ferias do mes anterior e as rescisoes do ano.
  */
 
-#Define DBTZ_VERSAO   "1.0.0"
+#Define DBTZ_VERSAO   "1.1.0"
 #Define DBTZ_FORMATO  "dbtz-auditoria-folha"
 #Define DBTZ_PASTA    "\dbtz_aud\"
 #Define DBTZ_BUFFER   500
+
+// Posicoes do array de acessos do usuario (fAcessos)
+#Define AC_USER   1
+#Define AC_NOME   2
+#Define AC_FILS   3
+#Define AC_BSRA   4
+#Define AC_CACHE  5
+#Define AC_NIVEL  6
 
 #Ifndef GETF_LOCALHARD
 	#Define GETF_LOCALHARD    16
@@ -50,6 +68,7 @@ User Function DBTZAUD()
 	Local cCompet  := Left(DtoS(dDataBase), 6)
 	Local cZip     := ""
 	Local cDestino := ""
+	Local aAc      := Nil
 
 	aAdd(aPergs, {1, "Filial de",                Space(nTamFil),           "",         "", "SM0", "", 50, .F.})
 	aAdd(aPergs, {1, "Filial ate",               Replicate("Z", nTamFil),  "",         "", "SM0", "", 50, .T.})
@@ -66,7 +85,12 @@ User Function DBTZAUD()
 		Return
 	EndIf
 
-	Processa({|| cZip := fGerar(aRet[1], aRet[2], aRet[3], aRet[4], aRet[6]) }, "DBTZ", "Exportando tabelas da folha...", .F.)
+	aAc := fAcessos()
+	If aAc == Nil
+		Return
+	EndIf
+
+	Processa({|| cZip := fGerar(aRet[1], aRet[2], aRet[3], aRet[4], aRet[6], aAc) }, "DBTZ", "Exportando tabelas da folha...", .F.)
 
 	If Empty(cZip)
 		Return
@@ -89,16 +113,18 @@ Return
 
 //-------------------------------------------------------------------
 /*/{Protheus.doc} DBTZAUDJ
-Geracao sem interface (job ou Schedule).
-Chamada direta: U_DBTZAUDJ("01", "01", "202611", "202611")
-Schedule: recebe aParam com empresa e filial nas duas ultimas posicoes;
-a competencia e a do mes anterior a data do servidor.
-O ZIP fica em \dbtz_aud\ no servidor.
+Geracao sem interface, pelo Schedule do Configurador.
+Recebe aParam com empresa e filial nas duas ultimas posicoes; a competencia
+e a do mes anterior a data do servidor. O ZIP fica em \dbtz_aud\ no servidor.
+Os acessos aplicados sao os do usuario do agendamento. Sem usuario identificado
+(ex.: chamada direta por OnStart), a rotina nao exporta.
 /*/
 //-------------------------------------------------------------------
 User Function DBTZAUDJ(xEmp, cFil, cPerDe, cPerAte)
-	Local cEmp := ""
-	Local cZip := ""
+	Local cEmp  := ""
+	Local cZip  := ""
+	Local aAc   := Nil
+	Local lPrep := .F.
 
 	If ValType(xEmp) == "A"
 		cEmp   := xEmp[Len(xEmp) - 1]
@@ -108,8 +134,12 @@ User Function DBTZAUDJ(xEmp, cFil, cPerDe, cPerAte)
 		cEmp := xEmp
 	EndIf
 
-	RpcSetType(3)
-	RpcSetEnv(cEmp, cFil, , , "GPE")
+	// O Schedule ja prepara o ambiente com o usuario do agendamento
+	If Type("cEmpAnt") != "C" .Or. Empty(cEmpAnt)
+		RpcSetType(3)
+		RpcSetEnv(cEmp, cFil, , , "GPE")
+		lPrep := .T.
+	EndIf
 
 	If Empty(cPerDe)
 		cPerDe := Left(DtoS(FirstDay(Date()) - 1), 6)
@@ -119,12 +149,156 @@ User Function DBTZAUDJ(xEmp, cFil, cPerDe, cPerAte)
 	EndIf
 
 	If fValidar(cPerDe, cPerAte)
-		cZip := fGerar(Space(FWSizeFilial()), Replicate("Z", FWSizeFilial()), cPerDe, cPerAte, .F.)
-		ConOut("[DBTZAUD] " + Iif(Empty(cZip), "falhou", "gerado " + cZip))
+		aAc := fAcessos()
+		If aAc != Nil
+			cZip := fGerar(Space(FWSizeFilial()), Replicate("Z", FWSizeFilial()), cPerDe, cPerAte, .F., aAc)
+		EndIf
+		ConOut("[DBTZAUD] " + Iif(Empty(cZip), "nao gerado", "gerado " + cZip))
 	EndIf
 
-	RpcClearEnv()
+	If lPrep
+		RpcClearEnv()
+	EndIf
 Return cZip
+
+//-------------------------------------------------------------------
+// Acessos do usuario que gera o pacote (definidos no Configurador).
+// Retorna {cUser, cNome, aFiliais (vazio = todas), bRestricaoSRA (Nil = sem),
+//          oCache, nNivel} ou Nil se nao for possivel garantir os acessos.
+//-------------------------------------------------------------------
+Static Function fAcessos()
+	Local cUser  := Iif(Type("__cUserId") == "C", __cUserId, "")
+	Local cFils  := ""
+	Local aTok   := {}
+	Local aFils  := {}
+	Local cExpr  := ""
+	Local bSRA   := Nil
+	Local nNivel := 1
+	Local nTam   := FWSizeFilial()
+	Local nI     := 0
+
+	If Empty(cUser)
+		fFalha("Usuario nao identificado. A exportacao precisa de um usuario do Protheus para respeitar os acessos do Configurador.")
+		Return Nil
+	EndIf
+
+	// Sem as funcoes de acesso do SIGAGPE nao da para garantir a restricao: nao exporta
+	If !FindFunction("fValidFil") .Or. !FindFunction("ChkRH")
+		fFalha("Funcoes de acesso do SIGAGPE (fValidFil/ChkRH) nao encontradas no RPO.")
+		Return Nil
+	EndIf
+
+	// Filiais permitidas ao usuario. "@@" = todas.
+	cFils := AllTrim(fValidFil())
+	If !("@@" $ cFils)
+		aTok := StrTokArr2(cFils, "/", .F.)
+		For nI := 1 To Len(aTok)
+			If !Empty(aTok[nI])
+				aAdd(aFils, PadR(AllTrim(aTok[nI]), nTam))
+			EndIf
+		Next nI
+		If Empty(aFils)
+			fFalha("O usuario nao tem acesso a nenhuma filial.")
+			Return Nil
+		EndIf
+	EndIf
+
+	// Restricao de acesso aos funcionarios (expressao ADVPL sobre a SRA)
+	cExpr := AllTrim(ChkRH(FunName(), "SRA", "2"))
+	If !Empty(cExpr) .And. Upper(StrTran(cExpr, " ", "")) != ".T."
+		bSRA := &("{|| " + cExpr + "}")
+	EndIf
+
+	// Nivel do usuario para os campos (X3_NIVEL). Sem a variavel, usa o mais restrito.
+	If Type("cNivel") == "N"
+		nNivel := cNivel
+	EndIf
+Return {cUser, AllTrim(UsrRetName(cUser)), aFils, bSRA, JsonObject():New(), nNivel}
+
+//-------------------------------------------------------------------
+// O usuario pode ver o funcionario? (restricao da SRA, com cache)
+//-------------------------------------------------------------------
+Static Function fPermite(cAlias, cFil, cMat, aAc)
+	Local cFilSRA := Iif(cAlias == "SRA", cFil, xFilial("SRA", cFil))
+	Local cChave  := cFilSRA + cMat
+	Local lOk     := .F.
+	Local aArea   := {}
+
+	If aAc[AC_BSRA] == Nil
+		Return .T.
+	EndIf
+	If aAc[AC_CACHE][cChave] != Nil
+		Return aAc[AC_CACHE][cChave]
+	EndIf
+
+	aArea := GetArea()
+	DbSelectArea("SRA")
+	SRA->(DbSetOrder(1))
+	If SRA->(DbSeek(cChave))
+		lOk := Eval(aAc[AC_BSRA])
+	EndIf
+	RestArea(aArea)
+
+	aAc[AC_CACHE][cChave] := lOk
+Return lOk
+
+//-------------------------------------------------------------------
+// Tira os campos a que o usuario nao tem acesso: nivel (X3_NIVEL)
+// e, com a LGPD ativa, dados pessoais/sensiveis sem permissao.
+// Retorna {aCamposPermitidos, aCamposSemAcesso}
+//-------------------------------------------------------------------
+Static Function fCamposPermitidos(aCampos, nNivel)
+	Local aOk    := {}
+	Local aNeg   := {}
+	Local aNomes := {}
+	Local aPD    := {}
+	Local xNiv   := Nil
+	Local cCampo := ""
+	Local nI     := 0
+
+	If FindFunction("FwPDCanUse") .And. FwPDCanUse(.T.)
+		aEval(aCampos, {|x| aAdd(aNomes, AllTrim(x[1]))})
+		aPD := FwProtectedDataUtil():UsrNoAccessFieldsInList(aNomes)
+		For nI := 1 To Len(aPD)
+			aAdd(aNeg, AllTrim(Iif(ValType(aPD[nI]) == "O", aPD[nI]:cField, aPD[nI])))
+		Next nI
+	EndIf
+
+	For nI := 1 To Len(aCampos)
+		cCampo := AllTrim(aCampos[nI][1])
+		xNiv   := GetSX3Cache(cCampo, "X3_NIVEL")
+		If aScan(aNeg, cCampo) > 0
+			Loop
+		ElseIf ValType(xNiv) == "N" .And. xNiv > nNivel
+			aAdd(aNeg, cCampo)
+		Else
+			aAdd(aOk, aCampos[nI])
+		EndIf
+	Next nI
+Return {aOk, aNeg}
+
+//-------------------------------------------------------------------
+// Lista SQL das chaves de filial da tabela para as filiais permitidas
+//-------------------------------------------------------------------
+Static Function fListaFil(cAlias, aFils, cFilDe, cFilAte)
+	Local aChaves := {}
+	Local cChave  := ""
+	Local cRet    := ""
+	Local nI      := 0
+
+	For nI := 1 To Len(aFils)
+		If aFils[nI] >= cFilDe .And. aFils[nI] <= cFilAte
+			cChave := xFilial(cAlias, aFils[nI])
+			If aScan(aChaves, cChave) == 0
+				aAdd(aChaves, cChave)
+			EndIf
+		EndIf
+	Next nI
+
+	For nI := 1 To Len(aChaves)
+		cRet += Iif(nI > 1, ",", "") + "'" + aChaves[nI] + "'"
+	Next nI
+Return Iif(Empty(cRet), "'#'", cRet)
 
 //-------------------------------------------------------------------
 // Confere as competencias
@@ -154,7 +328,7 @@ Return lOk
 //-------------------------------------------------------------------
 // Gera os CSVs e o ZIP no servidor. Retorna o caminho do ZIP ou "".
 //-------------------------------------------------------------------
-Static Function fGerar(cFilDe, cFilAte, cPerDe, cPerAte, lTodos)
+Static Function fGerar(cFilDe, cFilAte, cPerDe, cPerAte, lTodos, aAc)
 	Local aTabelas := {"SRA", "SRB", "SRV", "SRC", "SRD", "SRR", "SR8", "SR3", "SRF"}
 	Local cIni     := StrZero(Val(Left(cPerDe, 4)) - 1, 4) + "12"
 	Local cDtIni   := cIni + "01"
@@ -176,8 +350,10 @@ Static Function fGerar(cFilDe, cFilAte, cPerDe, cPerAte, lTodos)
 
 	For nI := 1 To Len(aTabelas)
 		fProc("Exportando " + aTabelas[nI] + "...")
-		aRes := fExportar(aTabelas[nI], cDir, cFilDe, cFilAte, cIni, cPerAte, cDtIni, cDtFim, lTodos)
+		aRes := fExportar(aTabelas[nI], cDir, cFilDe, cFilAte, cIni, cPerAte, cDtIni, cDtFim, lTodos, aAc)
 		oTab := JsonObject():New()
+		oTab["camposSemAcesso"]    := aRes[5]
+		oTab["registrosSemAcesso"] := aRes[6]
 		If aRes[1]
 			oTab["arquivo"]       := aTabelas[nI] + ".csv"
 			oTab["linhas"]        := aRes[2]
@@ -214,6 +390,11 @@ Static Function fGerar(cFilDe, cFilAte, cPerDe, cPerAte, lTodos)
 	oManif["todosCampos"]   := lTodos
 	oManif["release"]       := GetRPORelease()
 	oManif["banco"]         := TcGetDB()
+	oManif["usuario"]       := aAc[AC_USER]
+	oManif["nomeUsuario"]   := aAc[AC_NOME]
+	oManif["filiaisPermitidas"] := Iif(Empty(aAc[AC_FILS]), "todas", fTrimArr(aAc[AC_FILS]))
+	oManif["restricaoFuncionarios"] := aAc[AC_BSRA] != Nil
+	oManif["nivelUsuario"]  := aAc[AC_NIVEL]
 	oManif["tabelas"]       := oTabs
 
 	If !fGravar(cDir + "manifest.json", oManif:ToJson())
@@ -236,9 +417,10 @@ Static Function fGerar(cFilDe, cFilAte, cPerDe, cPerAte, lTodos)
 Return cZip
 
 //-------------------------------------------------------------------
-// Exporta uma tabela. Retorna {lOk, nLinhas, aCamposAusentes, cErro}
+// Exporta uma tabela.
+// Retorna {lOk, nLinhas, aCamposAusentes, cErro, aCamposSemAcesso, nRegistrosSemAcesso}
 //-------------------------------------------------------------------
-Static Function fExportar(cAlias, cDir, cFilDe, cFilAte, cIni, cFim, cDtIni, cDtFim, lTodos)
+Static Function fExportar(cAlias, cDir, cFilDe, cFilAte, cIni, cFim, cDtIni, cDtFim, lTodos, aAc)
 	Local aStru    := {}
 	Local aCampos  := {}
 	Local aAusente := {}
@@ -257,11 +439,17 @@ Static Function fExportar(cAlias, cDir, cFilDe, cFilAte, cIni, cFim, cDtIni, cDt
 	Local xVal     := Nil
 	Local bErro    := Nil
 	Local cErro    := ""
+	Local cCpoMat  := cPref + "MAT"
+	Local aPerm    := {}
+	Local aNegados := {}
+	Local nPosFil  := 0
+	Local nPosMat  := 0
+	Local nOcultos := 0
 
 	// Tabela existe no dicionario?
 	If !ChkFile(cAlias)
 		ConOut("[DBTZAUD] " + cAlias + " nao encontrada no dicionario")
-		Return {.F., 0, {}, "tabela nao encontrada"}
+		Return {.F., 0, {}, "tabela nao encontrada", {}, 0}
 	EndIf
 	aStru := (cAlias)->(DbStruct())
 
@@ -283,13 +471,27 @@ Static Function fExportar(cAlias, cDir, cFilDe, cFilAte, cIni, cFim, cDtIni, cDt
 		Next nI
 	EndIf
 
-	If aScan(aCampos, {|x| AllTrim(x[1]) == cCpoFil}) == 0
-		Return {.F., 0, aAusente, "campo " + cCpoFil + " ausente"}
+	// Campos a que o usuario nao tem acesso ficam de fora
+	aPerm    := fCamposPermitidos(aCampos, aAc[AC_NIVEL])
+	aCampos  := aPerm[1]
+	aNegados := aPerm[2]
+
+	nPosFil := aScan(aCampos, {|x| AllTrim(x[1]) == cCpoFil})
+	nPosMat := aScan(aCampos, {|x| AllTrim(x[1]) == cCpoMat})
+	If nPosFil == 0
+		Return {.F., 0, aAusente, "campo " + cCpoFil + Iif(aScan(aNegados, cCpoFil) > 0, " sem acesso", " ausente"), aNegados, 0}
+	EndIf
+	If nPosMat == 0 .And. aScan(aStru, {|x| AllTrim(x[1]) == cCpoMat}) > 0
+		Return {.F., 0, aAusente, "campo " + cCpoMat + " sem acesso", aNegados, 0}
 	EndIf
 
-	// Filtros: filial (respeitando o compartilhamento da tabela) + janela de periodo
+	// Filtros: filiais permitidas ao usuario (respeitando o compartilhamento da tabela) + janela de periodo
 	cWhere := " D_E_L_E_T_ = ' '"
-	cWhere += " AND " + cCpoFil + " BETWEEN '" + Iif(Empty(cFilDe), " ", xFilial(cAlias, cFilDe)) + "' AND '" + xFilial(cAlias, cFilAte) + "'"
+	If Empty(aAc[AC_FILS])
+		cWhere += " AND " + cCpoFil + " BETWEEN '" + Iif(Empty(cFilDe), " ", xFilial(cAlias, cFilDe)) + "' AND '" + xFilial(cAlias, cFilAte) + "'"
+	Else
+		cWhere += " AND " + cCpoFil + " IN (" + fListaFil(cAlias, aAc[AC_FILS], cFilDe, cFilAte) + ")"
+	EndIf
 	cWhere += fFiltroPeriodo(cAlias, aStru, cIni, cFim, cDtIni, cDtFim)
 
 	cQuery := "SELECT "
@@ -298,7 +500,7 @@ Static Function fExportar(cAlias, cDir, cFilDe, cFilAte, cIni, cFim, cDtIni, cDt
 	Next nI
 	cQuery += " FROM " + RetSqlName(cAlias)
 	cQuery += " WHERE " + cWhere
-	cQuery += " ORDER BY " + cCpoFil + Iif(aScan(aCampos, {|x| AllTrim(x[1]) == cPref + "MAT"}) > 0, ", " + cPref + "MAT", "")
+	cQuery += " ORDER BY " + cCpoFil + Iif(nPosMat > 0, ", " + cCpoMat, "")
 
 	bErro := ErrorBlock({|e| cErro := e:Description, Break(e)})
 	Begin Sequence
@@ -313,13 +515,13 @@ Static Function fExportar(cAlias, cDir, cFilDe, cFilAte, cIni, cFim, cDtIni, cDt
 
 	If !Empty(cErro) .Or. Select(cTmp) == 0
 		ConOut("[DBTZAUD] " + cAlias + ": " + cErro + " | " + cQuery)
-		Return {.F., 0, aAusente, "erro na consulta: " + cErro}
+		Return {.F., 0, aAusente, "erro na consulta: " + cErro, aNegados, 0}
 	EndIf
 
 	nHdl := FCreate(cDir + cAlias + ".csv")
 	If nHdl < 0
 		(cTmp)->(DbCloseArea())
-		Return {.F., 0, aAusente, "nao foi possivel criar o arquivo (FError " + cValToChar(FError()) + ")"}
+		Return {.F., 0, aAusente, "nao foi possivel criar o arquivo (FError " + cValToChar(FError()) + ")", aNegados, 0}
 	EndIf
 
 	// Cabecalho
@@ -330,6 +532,12 @@ Static Function fExportar(cAlias, cDir, cFilDe, cFilAte, cIni, cFim, cDtIni, cDt
 	FWrite(nHdl, cLinha + CRLF)
 
 	While !(cTmp)->(Eof())
+		// Funcionario fora da restricao de acesso do usuario: nao exporta
+		If nPosMat > 0 .And. !fPermite(cAlias, (cTmp)->(FieldGet(nPosFil)), (cTmp)->(FieldGet(nPosMat)), aAc)
+			nOcultos++
+			(cTmp)->(DbSkip())
+			Loop
+		EndIf
 		cLinha := ""
 		For nI := 1 To Len(aCampos)
 			xVal := (cTmp)->(FieldGet(nI))
@@ -350,8 +558,10 @@ Static Function fExportar(cAlias, cDir, cFilDe, cFilAte, cIni, cFim, cDtIni, cDt
 	FClose(nHdl)
 	(cTmp)->(DbCloseArea())
 
-	ConOut("[DBTZAUD] " + cAlias + ": " + cValToChar(nLinhas) + " linhas")
-Return {.T., nLinhas, aAusente, ""}
+	ConOut("[DBTZAUD] " + cAlias + ": " + cValToChar(nLinhas) + " linhas" + ;
+		Iif(nOcultos > 0, ", " + cValToChar(nOcultos) + " sem acesso", "") + ;
+		Iif(Len(aNegados) > 0, ", campos sem acesso: " + ArrTokStr(aNegados, ","), ""))
+Return {.T., nLinhas, aAusente, "", aNegados, nOcultos}
 
 //-------------------------------------------------------------------
 // Filtro de periodo de cada tabela. So usa campos que existem na base.
@@ -496,6 +706,12 @@ Static Function fProc(xPasso)
 		IncProc(xPasso)
 	EndIf
 Return
+
+//-------------------------------------------------------------------
+Static Function fTrimArr(aArr)
+	Local aRet := {}
+	aEval(aArr, {|x| aAdd(aRet, AllTrim(x))})
+Return aRet
 
 //-------------------------------------------------------------------
 Static Function fNomeArq(cCaminho)

@@ -127,3 +127,9 @@ footer { color: var(--muted); font-size: 12px; padding: 20px; text-align: center
 .det-box .linha.sub { color: var(--muted); padding-left: 10px; }
 .link { background: none; border: 0; color: var(--secondary); font: 600 12px 'Inter', sans-serif; cursor: pointer; padding: 4px 0 0; text-decoration: underline; }
 .grade-param select { font-size: 13px; padding: 6px 8px; min-width: 0; width: 100%; }
+
+/* Reportar problema */
+.form-rep { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.form-rep > label:not(.chk) { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); font-weight: 600; }
+.form-rep textarea { font-family: 'Inter', sans-serif; font-size: 14px; }
+pre.previa { max-height: 320px; overflow: auto; background: #f6f8fb; border: 1px solid var(--line); border-radius: 6px; padding: 10px; font-size: 11px; white-space: pre-wrap; word-break: break-all; }

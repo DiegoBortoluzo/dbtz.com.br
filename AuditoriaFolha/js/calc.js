@@ -1043,12 +1043,12 @@
     const ano = +periodo.slice(0, 4);
     const fimMes = periodo + String(diasNoMes(ano, +periodo.slice(4, 6))).padStart(2, '0');
     const cat = s(ra.RA_CATEFD), empregado = /^1/.test(cat), aprendiz = cat === '103';
-    // Documentos
-    if (!s(ra.RA_CIC)) add('div', 'CPF não informado.'); else if (!cpfValido(ra.RA_CIC)) add('div', 'CPF com dígito verificador inválido.');
-    if (empregado) { if (!s(ra.RA_PIS)) add('atencao', 'PIS/NIS não informado (o eSocial aceita só o CPF, mas o FGTS/abono usam o NIS).'); else if (!pisValido(ra.RA_PIS)) add('div', 'PIS/NIS com dígito verificador inválido.'); }
+    // Documentos (só quando a coluna veio no arquivo: o usuário pode não ter acesso ao campo)
+    if (!('RA_CIC' in ra)) { /* sem a coluna */ } else if (!s(ra.RA_CIC)) add('div', 'CPF não informado.'); else if (!cpfValido(ra.RA_CIC)) add('div', 'CPF com dígito verificador inválido.');
+    if (empregado && 'RA_PIS' in ra) { if (!s(ra.RA_PIS)) add('atencao', 'PIS/NIS não informado (o eSocial aceita só o CPF, mas o FGTS/abono usam o NIS).'); else if (!pisValido(ra.RA_PIS)) add('div', 'PIS/NIS com dígito verificador inválido.'); }
     // Idade
     const nasc = data(ra.RA_NASC), idade = idadeEm(nasc, fimMes);
-    if (!nasc) add('atencao', 'Data de nascimento não informada.');
+    if (!nasc && 'RA_NASC' in ra) add('atencao', 'Data de nascimento não informada.');
     else {
       if (aprendiz && (idade < 14 || idade > 24)) add('div', `Aprendiz com ${idade} anos: o contrato de aprendizagem vale de 14 a 24 anos (sem limite só para pessoa com deficiência).`);
       if (!aprendiz && empregado && idade < 16) add('div', `Empregado com ${idade} anos: abaixo de 16 anos só é permitido como aprendiz (art. 7º, XXXIII da CF).`);
