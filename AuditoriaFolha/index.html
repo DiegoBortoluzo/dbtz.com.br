@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Auditoria de Folha · Protheus | DBTZ Tecnologia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a href="../" class="brand"><img src="../logo.png" alt="DBTZ Tecnologia"></a>
+      <div class="titulo">
+        <h1>Auditoria de Folha</h1>
+        <span>Conferência de INSS, IRRF e FGTS · tabelas Protheus</span>
+      </div>
+      <button class="btn ghost" id="btnParametros">Parâmetros</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="aviso-lgpd">
+      <strong>Seus dados não saem deste computador.</strong>
+      Os arquivos são lidos e processados apenas no seu navegador; nada é enviado a servidor. Ao fechar a página, tudo é descartado.
+    </div>
+
+    <!-- 1. Arquivos -->
+    <section class="card">
+      <div class="card-head">
+        <h2><span class="passo">1</span> Arquivos</h2>
+        <div class="acoes">
+          <button class="btn ghost" id="btnExemplo">Carregar exemplo fictício</button>
+          <button class="btn ghost" id="btnLimpar">Limpar</button>
+        </div>
+      </div>
+      <label class="dropzone" id="dropzone">
+        <input type="file" id="inputArquivos" accept=".zip,.csv,.txt,.xml" multiple hidden>
+        <strong>Arraste os arquivos (ZIP, XML ou CSV) aqui ou clique para escolher</strong>
+        <span>O pacote ZIP da rotina U_DBTZAUD traz todas as tabelas de uma vez. Pela Consulta Genérica, prefira XML: preserva zeros à esquerda, números e datas.</span>
+      </label>
+      <div class="tabelas" id="tabelas"></div>
+    </section>
+
+    <!-- 2. Filtros -->
+    <section class="card" id="secFiltros" hidden>
+      <div class="card-head"><h2><span class="passo">2</span> Competência</h2></div>
+      <div class="filtros">
+        <label>Cálculo<select id="fModo"><option value="mensal">Folha mensal</option><option value="13">13º salário · 2ª parcela</option></select></label>
+        <label>Período (AAAAMM)<select id="fPeriodo"></select></label>
+        <label>Filial<select id="fFilial"></select></label>
+        <label>Tabela legal<select id="fTabela"></select></label>
+        <label>Tolerância (R$)<input type="number" id="fTolerancia" step="0.01" min="0" value="0.05"></label>
+        <div class="roteiros" id="fRoteiros"></div>
+      </div>
+      <button class="btn" id="btnAuditar">Auditar folha</button>
+    </section>
+
+    <details class="card" id="cardHistorico" hidden></details>
+
+    <!-- 3. Resultado -->
+    <section id="secResultado" hidden>
+      <div class="resumo" id="resumo"></div>
+      <div class="card" id="alertasGerais" hidden></div>
+      <details class="card" id="cardFerias" hidden></details>
+      <details class="card" id="cardCadastroVerbas" hidden></details>
+      <details class="card" id="cardLancamentos" hidden></details>
+      <details class="card" id="cardComparacao" hidden></details>
+      <section class="card" id="cardGuias"></section>
+      <details class="card" id="cardPercentuais"></details>
+      <details class="card" id="verbasUsadas"></details>
+      <section class="card">
+        <div class="card-head">
+          <div class="abas" id="abas">
+            <button data-aba="inss" class="ativa">INSS</button>
+            <button data-aba="irrf">IRRF</button>
+            <button data-aba="empresa">INSS empresa</button>
+            <button data-aba="fgts">FGTS</button>
+            <button data-aba="valor13" hidden>Valor do 13º</button>
+            <button data-aba="referencias">Verbas por referência</button>
+            <button data-aba="comparacao">Mês anterior</button>
+            <button data-aba="lancamentos">Lançamentos manuais</button>
+            <button data-aba="esocial" hidden>eSocial</button>
+            <button data-aba="cadastro">Cadastro</button>
+            <button data-aba="alertas">Consistências</button>
+          </div>
+          <div class="acoes">
+            <input type="search" id="busca" placeholder="Matrícula ou nome">
+            <label class="chk"><input type="checkbox" id="soDiv" checked> Só divergências</label>
+            <button class="btn ghost" id="btnExportar" title="Funcionários do filtro atual">Exportar CSV</button>
+            <button class="btn ghost" id="btnExcel" title="Excel com resumo, funcionários, guias e quadros">Excel completo</button>
+            <button class="btn ghost" id="btnRelatorio" title="Abre o relatório para imprimir ou salvar em PDF">Relatório PDF</button>
+          </div>
+        </div>
+        <div class="tabela-wrap"><table id="grade"></table></div>
+        <p class="vazio" id="gradeVazia" hidden>Nenhum funcionário neste filtro.</p>
+      </section>
+    </section>
+  </main>
+
+  <!-- Detalhe do funcionário -->
+  <dialog id="dlgDetalhe"><div id="detalhe"></div><form method="dialog"><button class="btn">Fechar</button></form></dialog>
+
+  <!-- Mapeamento de colunas -->
+  <dialog id="dlgColunas">
+    <h2>Colunas do arquivo</h2>
+    <p class="ajuda" id="colArquivo"></p>
+    <p class="ajuda">Ligue cada campo do Protheus à coluna do CSV. Serve para arquivos exportados com a descrição do SX3 ("Nome", "Matrícula") em vez do nome do campo. O mapa fica salvo neste navegador para o mesmo cabeçalho. * = obrigatório.</p>
+    <label class="filtros" style="margin-bottom:10px"><span style="font-size:12px;color:var(--muted);font-weight:600">Tabela</span><select id="colTabela"></select></label>
+    <div class="grade-param dois" id="colCampos"></div>
+    <div class="acoes">
+      <button class="btn ghost" id="btnFecharColunas">Cancelar</button>
+      <button class="btn" id="btnSalvarColunas">Aplicar</button>
+    </div>
+  </dialog>
+
+  <!-- Parâmetros -->
+  <dialog id="dlgParametros" class="largo">
+    <h2>Parâmetros</h2>
+    <p class="ajuda">Ficam salvos neste navegador (sem dados de funcionários).</p>
+    <h3>Verbas</h3>
+    <p class="ajuda">Por padrão as verbas são encontradas pelo identificador de cálculo (RV_CODFOL) da SRV. Se informar códigos de verba (RV_COD), eles substituem a busca por identificador. Separe por vírgula.</p>
+    <div class="grade-param" id="paramVerbas"></div>
+    <h3>Verbas do 13º salário</h3>
+    <p class="ajuda">No modo 13º, as verbas são encontradas pela descrição na SRV (ex.: "INSS 13 SALARIO", "IR 13 SALARIO", "1A PARCELA 13 SALARIO"). Informe os códigos (RV_COD) se a descrição do cliente for diferente; eles substituem a busca.</p>
+    <div class="grade-param dois" id="paramVerbas13"></div>
+    <label class="chk" style="margin-top:10px"><input type="checkbox" id="paramSimpl13"> Aplicar o desconto simplificado (R$ 607,20) também no IRRF do 13º</label>
+    <h3>Valor do 13º (avos, salário e médias)</h3>
+    <p class="ajuda">Identificadores de cálculo (RV_CODFOL) usados na conferência do valor do 13º. Separe por vírgula.</p>
+    <div class="grade-param dois" id="paramValor13"></div>
+    <div class="grade-param dois" style="margin-top:10px">
+      <span>Médias: meses de janeiro até</span><select id="paramMediaAte"><option value="11">novembro</option><option value="12">dezembro</option></select>
+      <span>Médias: dividir por</span><select id="paramMediaDiv"><option value="meses">meses trabalhados no período</option><option value="12">12</option></select>
+    </div>
+    <h4 style="margin:14px 0 4px">Afastamentos da SR8</h4>
+    <p class="ajuda">Códigos do tipo de afastamento (R8_TIPOAFA). Sem código aqui, o tipo é classificado pela descrição (doença/acidente, faltas e suspensões descontam; férias e licenças remuneradas não). Mês com menos de 15 dias trabalhados não gera avo.</p>
+    <div class="grade-param dois">
+      <span>Descontam todos os dias</span><input id="paramAfastDesconta" placeholder="ex.: faltas injustificadas, suspensão">
+      <span>Descontam após 15 dias (doença, acidente)</span><input id="paramAfastDesconta15" placeholder="ex.: P1, O1">
+      <span>Não descontam (contam como trabalhado)</span><input id="paramAfastIgnora" placeholder="ex.: férias, licença-maternidade">
+    </div>
+    <h3>Verbas por referência (horas/dias × valor)</h3>
+    <p class="ajuda">Na folha mensal, confere salário (dias × salário/30), faltas, atrasos, horas extras (horas × salário-hora × percentual da verba), adicional noturno, DSR sobre horas extras, periculosidade, insalubridade e adicional por tempo de serviço. O salário-hora = (salário + verbas com "Incorp. Sal." = Sim) ÷ horas mensais (RA_HRSMES). Feriados nacionais já estão no calendário do DSR.</p>
+    <div class="grade-param dois">
+      <span>Feriados estaduais/municipais (DD/MM, separados por vírgula)</span><input id="paramFeriados" placeholder="ex.: 25/01, 09/07, 20/11">
+      <span>Salário mínimo (base da insalubridade)</span><input id="paramSalMin" inputmode="decimal" placeholder="padrão da tabela do ano">
+      <span>Adicional por tempo de serviço: % por período</span><input id="paramAtsPct" inputmode="decimal" placeholder="vazio = conta reversa (3+ funcionários)">
+    </div>
+    <div class="grade-param dois" id="paramIdsRef" style="margin-top:10px"></div>
+    <h3>Cadastro e limites legais</h3>
+    <p class="ajuda">Confere CPF e PIS (dígito), idade (aprendiz 14 a 24 anos, menor de 16, menor de 18 com adicional noturno/periculosidade/insalubridade), aprendiz com hora extra, salário abaixo do mínimo proporcional à jornada, dependentes de IR fora da idade, salário-família, consignado acima da margem e vale-transporte acima de 6% do salário. Valores de salário-família de 2026: cota R$ 67,54 e limite R$ 1.980,38 (Portaria MPS/MF 13/2026).</p>
+    <div class="grade-param dois">
+      <span>Salário-família: cota por dependente</span><input id="paramSfCota" inputmode="decimal" placeholder="padrão do ano">
+      <span>Salário-família: limite de remuneração</span><input id="paramSfLimite" inputmode="decimal" placeholder="padrão do ano">
+      <span>Margem do consignado (%)</span><input id="paramMargem" inputmode="decimal" placeholder="35">
+    </div>
+    <h3>Lançamentos fora do cálculo (origem)</h3>
+    <p class="ajuda">Usa a coluna Origem do movimento (RC_TIPO2/RD_TIPO2). Lançamento informado em verba de imposto ou base fica divergente; informado em outras verbas, atenção. Gerado por outra rotina só pede atenção em verba de IR/INSS; as rotinas padrão (férias, 13º) são informativas.</p>
+    <div class="grade-param dois">
+      <span>Origens digitadas (manuais)</span><input id="paramOrigManuais" placeholder="I">
+      <span>Origens de rotinas padrão (informativas)</span><input id="paramOrigRotinas" placeholder="K, F, P, S, R">
+      <span>Verbas sensíveis adicionais (RV_COD)</span><input id="paramOrigSensiveis" placeholder="ex.: 85, 579">
+    </div>
+    <h3>Comparação com o mês anterior</h3>
+    <p class="ajuda">Aponta verbas novas, verbas que deixaram de ser pagas e mudanças de valor acima dos limites abaixo (as duas condições juntas). INSS e IRRF ficam de fora, pois já são recalculados. Verbas de férias, 13º e rescisão aparecem como informativas.</p>
+    <div class="grade-param dois">
+      <span>Variação mínima (%)</span><input id="paramCmpPct" inputmode="decimal" placeholder="10">
+      <span>Variação mínima (R$)</span><input id="paramCmpMin" inputmode="decimal" placeholder="50">
+      <span>Verbas a ignorar (RV_COD)</span><input id="paramCmpIgnorar" placeholder="ex.: 581, 799">
+    </div>
+    <h3>INSS parte empresa</h3>
+    <p class="ajuda">Sem regra aqui, o percentual esperado é o praticado na folha (o mais frequente no centro de custo e, na falta, na filial); quem foge dele aparece como divergente. Para fixar percentuais, uma regra por linha: <code>filial;centro de custo;% empresa;% RAT ajustado (RAT × FAP);% terceiros</code>. Use * para "qualquer". Ex.: <code>*;*;20;1;5,8</code> e <code>01;150;20;2;5,8</code>.</p>
+    <textarea id="paramEncargos" rows="4" spellcheck="false" placeholder="*;*;20;1;5,8"></textarea>
+    <div class="grade-param dois" id="paramIdsEmpresa" style="margin-top:10px"></div>
+    <h3>Tabelas legais (JSON)</h3>
+    <p class="ajuda">INSS: [limite, alíquota]. IRRF: [limite, alíquota, parcela a deduzir], última faixa com limite null. Confira sempre com a legislação vigente.</p>
+    <textarea id="paramTabelas" rows="16" spellcheck="false"></textarea>
+    <p class="erro" id="paramErro"></p>
+    <div class="acoes">
+      <button class="btn ghost" id="btnRestaurar">Restaurar padrão</button>
+      <button class="btn ghost" id="btnFecharParam">Cancelar</button>
+      <button class="btn" id="btnSalvarParam">Salvar</button>
+    </div>
+  </dialog>
+
+  <footer class="wrap">DBTZ Tecnologia · Consultoria Protheus RH. Ferramenta de apoio à conferência: não substitui a análise do profissional responsável.</footer>
+
+  <script src="js/calc.js"></script>
+  <script src="js/csv.js"></script>
+  <script src="js/exemplo.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

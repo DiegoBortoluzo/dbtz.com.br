@@ -287,14 +287,14 @@
                 max-width: 100%;
                 margin: 0;
                 min-height: 100vh;
-                height: 100vh;
+                height: auto;
                 display: flex;
             }
             .sidebar {
                 padding: 25px 20px;
             }
             .main-content {
-                padding: 25px 25px; 
+                padding: 18px 22px; 
             }
             .profile-header {
                 margin-bottom: 15px;
@@ -322,14 +322,14 @@
                 padding-bottom: 5px;
             }
             .objective {
-                margin-bottom: 15px;
+                margin-bottom: 10px;
             }
             .objective p {
                 font-size: 9.5pt;
                 line-height: 1.3;
             }
             .experience-item {
-                margin-bottom: 12px; 
+                margin-bottom: 8px; 
                 padding-left: 15px;
             }
             .exp-header {
@@ -346,9 +346,9 @@
                 margin-top: 2px;
             }
             .exp-details li {
-                font-size: 9pt;
-                margin-bottom: 3px;
-                line-height: 1.25;
+                font-size: 8.5pt;
+                margin-bottom: 2px;
+                line-height: 1.2;
             }
             .btn-export {
                 display: none !important;
@@ -368,6 +368,13 @@
                 top: auto;
                 right: 20px;
             }
+        }
+
+        /* Garante layout em 2 colunas na impressão (mesmo em telas estreitas) */
+        @media print {
+            .cv-container { flex-direction: row !important; }
+            .sidebar { width: 35% !important; }
+            .main-content { width: 65% !important; }
         }
     </style>
 </head>
@@ -395,7 +402,7 @@
 
             <h3 class="section-title-sidebar"><i class="fas fa-address-book"></i> Contato</h3>
             <ul class="contact-list">
-                <li><i class="fas fa-phone-alt"></i> <a href="https://api.whatsapp.com/send?phone=5519999195243">(19) 9 9919-5243</li>
+                <li><i class="fas fa-phone-alt"></i> <a href="https://api.whatsapp.com/send?phone=5519999195243">(19) 9 9919-5243</a></li>
                 <li><i class="fas fa-envelope"></i> <a href="mailto:diego.bortoluzo@gmail.com">diego.bortoluzo@gmail.com</a></li>
 				<li><i class="fas fa-envelope"></i> <a href="mailto:diego.bortoluzo@dbtz.com.br">diego.bortoluzo@dbtz.com.br</a></li>
                 <li><i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/diego-bortoluzo" target="_blank">in/diego-bortoluzo</a></li>
@@ -427,7 +434,6 @@
             <div class="experience">
                 <h2 class="section-title"><i class="fas fa-briefcase"></i> Experiência Profissional</h2>
 
-                <!-- NOVA EXPERIÊNCIA ADICIONADA AQUI -->
                 <div class="experience-item">
                     <div class="exp-header">
                         <div class="exp-title">Sócio Proprietário | Consultoria Protheus</div>
@@ -435,8 +441,9 @@
                         <div class="exp-date">Agosto/2026 – Atual</div>
                     </div>
                     <ul class="exp-details">
-                        <li>Atuação consultiva especializada no ecossistema Protheus e terceirização (BPO) de rotinas de RH e Folha de Pagamento.</li>
-                        <li>Desenvolvimento de sistemas e soluções Web sob demanda (utilizando stack moderno como Node.js, Express, Prisma, Supabase e PostgreSQL), focando na automação e produtividade das operações dos clientes.</li>
+                        <li>Consultoria especializada em Protheus e BPO de rotinas de RH e Folha de Pagamento.</li>
+                        <li>Desenvolvimento de software e sistemas Web sob demanda (Node.js, Express, Prisma, Supabase, PostgreSQL), com uso de IA na criação de agentes, automação de processos (n8n) e criação de rotinas, focando na produtividade dos clientes.</li>
+                        <li>Gestão de projetos (metodologia tradicional preditiva e ágil/Scrum), agendamento de consultores, status reports e documentação completa.</li>
                     </ul>
                 </div>
 
@@ -447,13 +454,10 @@
                         <div class="exp-date">Junho/2017 – Atual</div>
                     </div>
                     <ul class="exp-details">
-                        <li>Atendimento exclusivo em processos de RH com foco em Gestão de Pessoal, Ponto Eletrônico e eSocial.</li>
-                        <li>Atendimento, Suporte, Treinamento e Orientações práticas a usuários.</li>
-                        <li>Desenvolvimento e implementação de novas rotinas e funcionalidades conforme as necessidades dos clientes e atendimento a demandas legais.</li>
-                        <li>Desenvolvimento de consultas e administração de banco de dados (SQL).</li>
-                        <li>Migração e Implantação do sistema.</li>
-                        <li>Atualização completa do sistema (atualizações de versões e releases).</li>
-                        <li>Conhecimentos na linguagem de programação ADVPL.</li>
+                        <li>Atendimento exclusivo em RH: Gestão de Pessoal, Ponto Eletrônico e eSocial; suporte, treinamento e orientação a usuários.</li>
+                        <li>Implantação, migração e atualização do sistema (versões e releases).</li>
+                        <li>Desenvolvimento de rotinas e consultas SQL conforme demandas dos clientes e legais; conhecimento em ADVPL.</li>
+                        <li>Gestão de projetos (metodologia tradicional preditiva e ágil/Scrum), agendamento de consultores, status reports e documentação completa.</li>
                     </ul>
                 </div>
 
@@ -464,8 +468,7 @@
                         <div class="exp-date">Janeiro/2014 – Dezembro/2017</div>
                     </div>
                     <ul class="exp-details">
-                        <li>Gestão completa da empresa, prestando consultoria a diversos clientes nas atividades de manutenção e implementação.</li>
-                        <li>Gestão de equipe de consultores alocados em clientes.</li>
+                        <li>Gestão da empresa e da equipe de consultores alocados em clientes.</li>
                         <li>Prospecção comercial de novos clientes e projetos.</li>
                     </ul>
                 </div>
@@ -477,23 +480,21 @@
                         <div class="exp-date">Junho/2009 – Dezembro/2013</div>
                     </div>
                     <ul class="exp-details">
-                        <li>Administração e suporte no ERP Protheus(Totvs) nos módulos de Recursos Humanos.</li>
+                        <li>Administração e suporte do ERP Protheus (Totvs) nos módulos de Recursos Humanos.</li>
                     </ul>
-				</div>
-				
-				<div class="experience-item">
+                </div>
+
+                <div class="experience-item">
                     <div class="exp-header">
                         <div class="exp-title">Assistente de Departamento Pessoal</div>
                         <div class="exp-company">Grupo Petrópolis, Boituva/SP</div>
                         <div class="exp-date">Janeiro/2007 – Junho/2009</div>
                     </div>
                     <ul class="exp-details">
-                        <li>Administração, tratamento de exceções e lançamentos de dados no sistema de ponto eletrônico.</li>
-                        <li>Processamento, cálculo e conferência minuciosa da folha de pagamento.</li>
-                        <li>Apuração de encargos sociais e impostos trabalhistas, com geração e validação das guias de recolhimento.</li>
+                        <li>Ponto eletrônico, cálculo e conferência da folha de pagamento.</li>
+                        <li>Apuração de encargos e impostos trabalhistas, com geração e validação das guias.</li>
                     </ul>
                 </div>
-
             </div>
         </div>
     </div>

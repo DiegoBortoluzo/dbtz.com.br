@@ -1,0 +1,4 @@
+# CSVs reais de clientes nunca vão para o git
+*
+!.gitignore
+!LEIA-ME.txt

@@ -1,0 +1,2 @@
+Coloque aqui os CSVs exportados do Protheus (SRA, SRB, SRC, SRR, SRF, SRV).
+Esta pasta é ignorada pelo git: os arquivos não vão para o GitHub nem para o site.
