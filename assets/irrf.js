@@ -1,4 +1,4 @@
-/* Calculadora IRRF · DBTZ Tecnologia
+/* Calculadora IRRF · dBtz Tecnologia
  * Motor de cálculo puro (sem DOM). Funciona no navegador (window.IRRF) e no Node (module.exports).
  */
 (function (root) {

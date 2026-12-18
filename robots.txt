@@ -1,5 +1,5 @@
 User-agent: *
-# Sites de clientes e modelos (não são conteúdo da DBTZ)
+# Sites de clientes e modelos (não são conteúdo da dBtz)
 Disallow: /oficina/
 # Piloto do app de quadras
 Disallow: /VaiDarPlay/

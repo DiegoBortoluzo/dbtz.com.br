@@ -1,4 +1,4 @@
-# DBTZ Tecnologia
+# dBtz Tecnologia
 
 > Consultoria especializada em TOTVS Microsiga Protheus nos módulos de RH (Gestão de Pessoal, Ponto Eletrônico e eSocial), BPO de Folha de Pagamento, desenvolvimento de sistemas web e automação com IA. Liderada por Diego Bortoluzo, com vivência de Departamento Pessoal desde 2007 e de Protheus desde 2009. Atendimento 100% remoto para todo o Brasil.
 
@@ -12,7 +12,7 @@ Informações-chave:
 
 ## Páginas
 
-- [Página inicial](https://dbtz.com.br/): quem é a DBTZ, serviços, competências, ferramentas e contato.
+- [Página inicial](https://dbtz.com.br/): quem é a dBtz, serviços, competências, ferramentas e contato.
 
 ## Serviços
 

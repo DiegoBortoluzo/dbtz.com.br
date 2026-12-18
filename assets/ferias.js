@@ -1,4 +1,4 @@
-/* Ferramentas DBTZ · motor de cálculo de férias (CLT)
+/* Ferramentas dBtz · motor de cálculo de férias (CLT)
  * Puro (sem DOM). Depende de irrf.js (window.IRRF ou require).
  */
 (function (root) {

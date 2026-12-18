@@ -195,7 +195,7 @@ A licença das seções 3 a 5 só impede o compartilhamento casual: quem editar 
 ### 11.4 Cálculo no servidor com dados pseudonimizados
 - A página troca nome, CPF e matrícula por códigos aleatórios, envia só verbas e valores, recebe o resultado e desfaz a troca localmente.
 - Efeito: o algoritmo nunca é distribuído. É a única proteção forte de verdade.
-- Contra: quebra a promessa de que "nada sai do navegador". Pela LGPD, dado pseudonimizado continua sendo pessoal, então a DBTZ vira operadora e precisa de contrato de tratamento. Tem custo de infraestrutura.
+- Contra: quebra a promessa de que "nada sai do navegador". Pela LGPD, dado pseudonimizado continua sendo pessoal, então a dBtz vira operadora e precisa de contrato de tratamento. Tem custo de infraestrutura.
 - Só como uma eventual "versão nuvem" separada.
 
 ### Ordem recomendada

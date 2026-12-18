@@ -1,4 +1,4 @@
-/* Ferramentas DBTZ · motor de cálculo do 13º salário (Lei 4.090/1962 e Lei 4.749/1965)
+/* Ferramentas dBtz · motor de cálculo do 13º salário (Lei 4.090/1962 e Lei 4.749/1965)
  * Puro (sem DOM). Depende de irrf.js (window.IRRF ou require).
  */
 (function (root) {

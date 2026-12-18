@@ -1,4 +1,4 @@
-/* Ferramentas DBTZ · utilitários de interface compartilhados */
+/* Ferramentas dBtz · utilitários de interface compartilhados */
 (function (root) {
   'use strict';
   const fmt = (v) => (v == null || isNaN(v) ? '' : Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));

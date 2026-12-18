@@ -1,4 +1,4 @@
-/* Ferramentas DBTZ · motor de cálculo da rescisão do contrato de trabalho (CLT)
+/* Ferramentas dBtz · motor de cálculo da rescisão do contrato de trabalho (CLT)
  * Puro (sem DOM). Depende de irrf.js (window.IRRF ou require).
  */
 (function (root) {

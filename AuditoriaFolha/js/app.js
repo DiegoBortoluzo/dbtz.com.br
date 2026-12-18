@@ -372,7 +372,7 @@
       body{font:12px/1.4 system-ui,Segoe UI,Arial,sans-serif;color:#1f2937;margin:24px} h1{font-size:20px;margin:0} h2{font-size:15px;margin:22px 0 6px;border-bottom:1px solid #d1d5db;padding-bottom:3px}
       table{border-collapse:collapse;width:100%;margin:4px 0 10px} th,td{border:1px solid #e5e7eb;padding:3px 6px;text-align:left;vertical-align:top} th{background:#f3f4f6} td:nth-child(n+2){white-space:nowrap}
       .sub{color:#6b7280;margin:2px 0 14px} ul{margin:0;padding-left:16px} @media print{body{margin:10mm} h2{break-after:avoid} tr{break-inside:avoid}}
-      </style></head><body><h1>Auditoria de folha de pagamento</h1><p class="sub">${esc(descricaoAuditoria())} · gerado em ${new Date().toLocaleString('pt-BR')} · ${res.funcionarios.length} funcionário(s) · DBTZ Tecnologia</p>`;
+      </style></head><body><h1>Auditoria de folha de pagamento</h1><p class="sub">${esc(descricaoAuditoria())} · gerado em ${new Date().toLocaleString('pt-BR')} · ${res.funcionarios.length} funcionário(s) · dBtz Tecnologia</p>`;
     html += sec('Resumo', tabela(['Seção', 'Protheus', 'Recalculado', 'Diferença', 'OK', 'Atenção', 'Divergentes'], linhasResumo().map((x) => [x.secao, x.sistema ?? '', x.calculado ?? '', x.dif ?? '', x.ok, x.atencao, x.div])));
     if (estado.totais) {
       const t = estado.totais.total, g = res.modo === '13' ? t.anual13 : t.mensal;
