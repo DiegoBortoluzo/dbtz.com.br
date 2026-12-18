@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tabela 03 do eSocial: Natureza das Rubricas | dBtz</title>
+  <meta name="description" content="Consulte a Tabela 03 do eSocial (natureza das rubricas) com busca por código ou palavra e valide as incidências de INSS, IRRF e FGTS das suas rubricas por CSV.">
+  <meta name="keywords" content="tabela 03 esocial, natureza das rubricas esocial, natureza da rubrica, S-1010, tabela de rubricas esocial, codIncCP, codIncIRRF, codIncFGTS, tabela 21 esocial, incidência rubrica esocial">
+  <meta name="author" content="dBtz Tecnologia">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://dbtz.com.br/Tabela03eSocial/">
+  <meta name="theme-color" content="#061a3b">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="dBtz Tecnologia">
+  <meta property="og:title" content="Tabela 03 do eSocial: Natureza das Rubricas">
+  <meta property="og:description" content="Busca rápida nas naturezas de rubricas e validação do cadastro de rubricas (S-1010) por CSV.">
+  <meta property="og:url" content="https://dbtz.com.br/Tabela03eSocial/">
+  <meta property="og:image" content="https://dbtz.com.br/logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Tabela 03 do eSocial: Natureza das Rubricas">
+  <meta name="twitter:description" content="Busca nas naturezas de rubricas e validação do S-1010 por CSV.">
+  <meta name="twitter:image" content="https://dbtz.com.br/logo.png">
+  <link rel="icon" href="../logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/ferramentas.css">
+  <style>
+    .busca-t03 { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 12px; margin-bottom: 10px; }
+    .busca-t03 input[type=search] { font-size: 16px; }
+    .opc-t03 { display: flex; gap: 8px 18px; flex-wrap: wrap; margin-bottom: 12px; }
+    .contagem { font-size: 13px; color: var(--muted); margin: 6px 0 10px; }
+    .nat { border-top: 1px solid var(--line); padding: 12px 0; display: grid; grid-template-columns: 64px 1fr; gap: 4px 14px; }
+    .nat .cod { font-weight: 700; font-size: 17px; color: var(--primary); }
+    .nat .cod a { color: inherit; text-decoration: none; }
+    .nat h3 { margin: 0; font-size: 15.5px; }
+    .nat p { margin: 4px 0 0; font-size: 14px; color: #33404f; }
+    .nat .meta { font-size: 12.5px; color: var(--muted); margin-top: 6px; display: flex; gap: 6px 14px; flex-wrap: wrap; }
+    .nat .meta b { color: var(--primary); font-weight: 600; }
+    .nat mark { background: #fff1b8; padding: 0 1px; }
+    .tag.enc { background: #f2f4f7; color: #5f6b7a; }
+    #tabEstatica tr.encerrada td, #tab21 tr.encerrada td { color: #8a94a3; }
+    #tabEstatica td span { font-size: 13px; color: var(--muted); }
+    tr.grupo-tab td { background: #f4f7fb; font-weight: 700; color: var(--primary); }
+    .val-erros { margin: 0; padding-left: 18px; font-size: 13px; }
+    .val-erros li.e { color: #b42318; }
+    .val-erros li.a { color: #8a6d00; }
+    @media (max-width: 640px) { .busca-t03 { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://dbtz.com.br/Tabela03eSocial/#app",
+        "name": "Consulta da Tabela 03 do eSocial e validação de rubricas",
+        "url": "https://dbtz.com.br/Tabela03eSocial/",
+        "description": "Consulta das naturezas de rubricas da folha de pagamento (Tabela 03 do eSocial) com busca por código ou palavra, filtros por grupo e vigência, e validação em lote do cadastro de rubricas (S-1010): natureza, tipo e códigos de incidência de INSS, IRRF (Tabela 21) e FGTS.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Qualquer navegador",
+        "inLanguage": "pt-BR",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" },
+        "featureList": [
+          "Busca por código ou palavras nas 212 naturezas da Tabela 03",
+          "Vigência e naturezas encerradas",
+          "Validação das incidências de INSS, IRRF e FGTS conforme o leiaute do S-1010",
+          "Validação em lote do cadastro de rubricas por CSV"
+        ],
+        "publisher": { "@id": "https://dbtz.com.br/#org" }
+      },
+      { "@type": "Organization", "@id": "https://dbtz.com.br/#org", "name": "dBtz Tecnologia", "url": "https://dbtz.com.br/", "logo": "https://dbtz.com.br/logo.png" },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "dBtz Tecnologia", "item": "https://dbtz.com.br/" },
+          { "@type": "ListItem", "position": 2, "name": "Ferramentas", "item": "https://dbtz.com.br/#ferramentas" },
+          { "@type": "ListItem", "position": 3, "name": "Tabela 03 do eSocial", "item": "https://dbtz.com.br/Tabela03eSocial/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "O que é a Tabela 03 do eSocial?",
+            "acceptedAnswer": { "@type": "Answer", "text": "É a tabela de natureza das rubricas da folha de pagamento. Cada rubrica cadastrada no evento S-1010 precisa ser vinculada a um código dessa tabela, que diz ao governo o que aquela verba representa (salário, horas extras, férias, descontos, etc.)." } },
+          { "@type": "Question", "name": "A natureza da rubrica define a incidência de INSS, IRRF e FGTS?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Não diretamente. As incidências são informadas em campos próprios do S-1010 (codIncCP, codIncIRRF e codIncFGTS) e são de responsabilidade da empresa. A natureza é usada pelo governo para cruzar as informações e por algumas regras de validação, como a que limita os códigos 15 e 16 de INSS a certas naturezas." } },
+          { "@type": "Question", "name": "O que significam os códigos 15 e 16 de incidência de INSS?",
+            "acceptedAnswer": { "@type": "Answer", "text": "São bases exclusivas do segurado (mensal e 13º): valores que entram no salário de contribuição do trabalhador, mas não na base da contribuição patronal. Só são aceitos para as naturezas marcadas na Tabela 03." } },
+          { "@type": "Question", "name": "O que fazer quando uma natureza é encerrada?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Envie uma alteração da rubrica no S-1010 com novo período de validade, vinculando a natureza substituta indicada pelo eSocial. Os períodos anteriores continuam válidos com a natureza antiga." } },
+          { "@type": "Question", "name": "Como validar o cadastro de rubricas da minha empresa?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Exporte as rubricas com natureza, tipo e códigos de incidência para um CSV no layout desta página e importe no validador. Ele aponta naturezas inexistentes ou encerradas, códigos inválidos e combinações recusadas pelo eSocial." } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topo">
+    <div class="wrap bar">
+      <a href="../" class="brand" aria-label="dBtz Tecnologia, página inicial"><img src="../logo.png" alt="dBtz Tecnologia" width="120" height="46"></a>
+      <nav aria-label="Seções da página">
+        <a href="#consulta">Consulta</a>
+        <a href="#lote">Validar rubricas</a>
+        <a href="#codigos">Códigos de incidência</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a href="../#ferramentas" class="cta">Outras ferramentas</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="wrap">
+      <ol class="breadcrumb">
+        <li><a href="../">Início</a></li>
+        <li><a href="../#ferramentas">Ferramentas</a></li>
+        <li aria-current="page">Tabela 03 do eSocial</li>
+      </ol>
+      <h1>Tabela 03 do eSocial: natureza das rubricas</h1>
+      <p>Encontre a <strong>natureza da rubrica</strong> certa em segundos, por código ou por palavra, e <strong>valide o cadastro de rubricas</strong> (S-1010) da sua empresa: natureza, tipo e códigos de incidência de <strong>INSS, IRRF e FGTS</strong>, conforme as regras do leiaute.</p>
+      <div class="selos"><span>Fonte oficial: leiaute <span id="versaoTab">S-1.3, NT 06/2026 rev.</span></span><span>212 naturezas</span><span>Validação do S-1010 por CSV</span><span>Dados não saem do navegador</span></div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section class="card" id="consulta" aria-labelledby="t-cons">
+      <h2 id="t-cons">Consultar naturezas de rubricas</h2>
+      <div class="busca-t03">
+        <div class="campo"><label for="bTermo">Código ou palavras</label><input type="search" id="bTermo" placeholder="Ex.: 1003, horas extras, vale-transporte, pensão" autocomplete="off"></div>
+        <div class="campo"><label for="bGrupo">Grupo</label><select id="bGrupo"><option value="">Todos os grupos</option></select></div>
+      </div>
+      <div class="opc-t03">
+        <label class="chk"><input type="checkbox" id="bEnc"> Incluir naturezas encerradas</label>
+        <label class="chk"><input type="checkbox" id="bSeg"> Só as que aceitam INSS 15/16 (exclusiva do segurado)</label>
+      </div>
+      <div class="contagem" id="bContagem"></div>
+      <div id="bResultado"></div>
+    </section>
+
+    <section class="card" id="lote" aria-labelledby="t-lote">
+      <h2 id="t-lote">Validar o cadastro de rubricas (S-1010) por CSV</h2>
+      <p class="sub">Exporte as rubricas do seu sistema de folha com natureza, tipo e incidências e confira tudo antes de enviar ao eSocial.</p>
+      <div class="aviso-lgpd"><strong>Seus dados não saem deste computador.</strong> O arquivo é lido e processado apenas no seu navegador; nada é enviado a servidor.</div>
+      <div class="acoes" style="margin-bottom:14px">
+        <a class="btn" href="modelo-validacao-rubricas.csv" download>Baixar modelo do CSV</a>
+        <button type="button" class="btn ghost" id="btnExemploLote">Carregar exemplo</button>
+        <a class="btn ghost" href="#layout-csv">Ver layout das colunas</a>
+      </div>
+      <label class="dropzone" id="dropzone">
+        <input type="file" id="inputCsv" accept=".csv,.txt,text/csv" hidden>
+        <strong>Arraste o arquivo CSV aqui ou clique para escolher</strong>
+        <span>Separador ponto e vírgula ou vírgula</span>
+      </label>
+      <div id="loteResultado" hidden>
+        <p id="loteArquivo" class="aviso" style="margin:0"></p>
+        <div class="resumo" id="loteResumo"></div>
+        <div class="barra-lote">
+          <div class="acoes">
+            <input type="search" id="loteBusca" placeholder="Buscar rubrica" style="width:240px" aria-label="Buscar no lote">
+            <label class="chk"><input type="checkbox" id="loteSoDiv"> Só erros e alertas</label>
+          </div>
+          <button type="button" class="btn ghost" id="btnExportar">Exportar resultado (CSV)</button>
+        </div>
+        <div class="tabela-wrap"><table class="grade" id="loteGrade"></table></div>
+      </div>
+    </section>
+
+    <div class="conteudo">
+      <article>
+        <section class="card" id="codigos">
+          <h2>Códigos de incidência do S-1010</h2>
+          <h3>Tipo de rubrica (tpRubr)</h3>
+          <table class="tab"><thead><tr><th class="c">Código</th><th>Tipo</th></tr></thead><tbody>
+            <tr><td class="c">1</td><td>Vencimento, provento ou pensão</td></tr><tr><td class="c">2</td><td>Desconto</td></tr>
+            <tr><td class="c">3</td><td>Informativa</td></tr><tr><td class="c">4</td><td>Informativa dedutora</td></tr>
+          </tbody></table>
+          <h3>Incidência de INSS (codIncCP)</h3>
+          <div class="tabela-wrap" style="max-height:none"><table class="tab" style="margin:0"><thead><tr><th class="c">Código</th><th>Significado</th></tr></thead><tbody>
+            <tr><td class="c">00</td><td>Não é base de cálculo</td></tr>
+            <tr><td class="c">01</td><td>Não é base de cálculo em função de acordos internacionais de previdência social</td></tr>
+            <tr><td class="c">11 · 12</td><td>Base de cálculo (salário de contribuição): mensal · 13º salário</td></tr>
+            <tr><td class="c">13 · 14</td><td>Base exclusiva do empregador: mensal · 13º salário</td></tr>
+            <tr><td class="c">15 · 16</td><td>Base exclusiva do segurado: mensal · 13º salário (só para naturezas marcadas na Tabela 03)</td></tr>
+            <tr><td class="c">21 · 22</td><td>Salário-maternidade pago pelo empregador: mensal · 13º salário</td></tr>
+            <tr><td class="c">25 · 26</td><td>Salário-maternidade pago pelo INSS: mensal · 13º salário</td></tr>
+            <tr><td class="c">31 · 32</td><td>Contribuição descontada do segurado: mensal · 13º salário</td></tr>
+            <tr><td class="c">34 · 35</td><td>Contribuição descontada: SEST · SENAT</td></tr>
+            <tr><td class="c">51</td><td>Salário-família</td></tr>
+            <tr><td class="c">91 a 98</td><td>Incidência suspensa por decisão judicial (exige processo no S-1070)</td></tr>
+          </tbody></table></div>
+          <h3>Incidência de FGTS (codIncFGTS)</h3>
+          <table class="tab"><thead><tr><th class="c">Código</th><th>Significado</th></tr></thead><tbody>
+            <tr><td class="c">00</td><td>Não é base de cálculo do FGTS</td></tr>
+            <tr><td class="c">11</td><td>Base de cálculo do FGTS mensal</td></tr>
+            <tr><td class="c">12</td><td>Base de cálculo do FGTS 13º salário</td></tr>
+            <tr><td class="c">21</td><td>Base de cálculo do FGTS aviso prévio indenizado</td></tr>
+            <tr><td class="c">31</td><td>Desconto eConsignado (obrigatório e exclusivo da natureza 9253)</td></tr>
+            <tr><td class="c">91 · 92 · 93</td><td>Incidência suspensa por decisão judicial: mensal · 13º · aviso prévio indenizado</td></tr>
+          </tbody></table>
+          <h3 id="tabela-21">Incidência de IRRF (codIncIRRF): Tabela 21</h3>
+          <div class="tabela-wrap"><table class="tab" id="tab21" style="margin:0"><thead><tr><th class="c">Código</th><th>Significado</th><th>Vigência</th></tr></thead><tbody>
+<!--T21:INICIO-->
+<tr class="encerrada"><td>0</td><td>Rendimento não tributável</td><td>até 30/06/2021</td></tr>
+<tr class="encerrada"><td>1</td><td>Rendimento não tributável em função de acordos internacionais de bitributação</td><td>até 30/06/2021</td></tr>
+<tr><td>9</td><td>Verba transitada pela folha de pagamento de natureza diversa de rendimento ou retenção/isenção/dedução de IR (exemplo: desconto de convênio farmácia, desconto de consignações, etc.)</td><td>vigente</td></tr>
+<tr class="grupo-tab"><td colspan="3">Rendimento tributável (base de cálculo do IR)</td></tr>
+<tr><td>11</td><td>Remuneração mensal</td><td>vigente</td></tr>
+<tr><td>12</td><td>13º salário</td><td>vigente</td></tr>
+<tr><td>13</td><td>Férias</td><td>vigente</td></tr>
+<tr><td>14</td><td>PLR</td><td>vigente</td></tr>
+<tr class="encerrada"><td>15</td><td>Rendimentos Recebidos Acumuladamente - RRA</td><td>até 30/06/2021</td></tr>
+<tr class="grupo-tab"><td colspan="3">Retenção do IRRF efetuada sobre</td></tr>
+<tr><td>31</td><td>Remuneração mensal</td><td>vigente</td></tr>
+<tr><td>32</td><td>13º salário</td><td>vigente</td></tr>
+<tr><td>33</td><td>Férias</td><td>vigente</td></tr>
+<tr><td>34</td><td>PLR</td><td>vigente</td></tr>
+<tr class="encerrada"><td>35</td><td>Rendimentos Recebidos Acumuladamente - RRA</td><td>até 30/06/2021</td></tr>
+<tr class="grupo-tab"><td colspan="3">Dedução do rendimento tributável do IRRF</td></tr>
+<tr><td>41</td><td>Previdência Social Oficial - PSO - Remuneração mensal</td><td>vigente</td></tr>
+<tr><td>42</td><td>PSO - 13º salário</td><td>vigente</td></tr>
+<tr><td>43</td><td>PSO - Férias</td><td>vigente</td></tr>
+<tr class="encerrada"><td>44</td><td>PSO - RRA</td><td>até 30/06/2021</td></tr>
+<tr><td>46</td><td>Previdência complementar - Salário mensal</td><td>vigente</td></tr>
+<tr><td>47</td><td>Previdência complementar - 13º salário</td><td>vigente</td></tr>
+<tr><td>48</td><td>Previdência complementar - Férias</td><td>vigente</td></tr>
+<tr><td>51</td><td>Pensão alimentícia - Remuneração mensal</td><td>vigente</td></tr>
+<tr><td>52</td><td>Pensão alimentícia - 13º salário</td><td>vigente</td></tr>
+<tr><td>53</td><td>Pensão alimentícia - Férias</td><td>vigente</td></tr>
+<tr><td>54</td><td>Pensão alimentícia - PLR</td><td>vigente</td></tr>
+<tr class="encerrada"><td>55</td><td>Pensão alimentícia - RRA</td><td>até 30/06/2021</td></tr>
+<tr><td>61</td><td>Fundo de Aposentadoria Programada Individual - FAPI - Remuneração mensal</td><td>vigente</td></tr>
+<tr><td>62</td><td>Fundo de Aposentadoria Programada Individual - FAPI - 13º salário</td><td>vigente</td></tr>
+<tr><td>63</td><td>Fundação de previdência complementar do servidor público - Remuneração mensal</td><td>vigente</td></tr>
+<tr><td>64</td><td>Fundação de previdência complementar do servidor público - 13º salário</td><td>vigente</td></tr>
+<tr><td>65</td><td>Fundação de previdência complementar do servidor público - Férias</td><td>vigente</td></tr>
+<tr><td>66</td><td>Fundo de Aposentadoria Programada Individual - FAPI - Férias</td><td>vigente</td></tr>
+<tr><td>68</td><td>Desconto simplificado mensal</td><td>vigente</td></tr>
+<tr class="grupo-tab"><td colspan="3">Dedução do rendimento tributável para uso exclusivo na Declaração de Ajuste Anual</td></tr>
+<tr><td>67</td><td>Plano privado coletivo de assistência à saúde</td><td>vigente</td></tr>
+<tr class="grupo-tab"><td colspan="3">Rendimento não tributável ou isento do IRRF</td></tr>
+<tr><td>70</td><td>Parcela isenta 65 anos - Remuneração mensal</td><td>vigente</td></tr>
+<tr><td>71</td><td>Parcela isenta 65 anos - 13º salário</td><td>vigente</td></tr>
+<tr><td>72</td><td>Diárias</td><td>vigente</td></tr>
+<tr><td>73</td><td>Ajuda de custo</td><td>vigente</td></tr>
+<tr><td>74</td><td>Indenização e rescisão de contrato, inclusive a título de PDV e acidentes de trabalho</td><td>vigente</td></tr>
+<tr><td>75</td><td>Abono pecuniário</td><td>vigente</td></tr>
+<tr><td>76</td><td>Rendimento de beneficiário com moléstia grave ou acidente em serviço - Remuneração mensal</td><td>vigente</td></tr>
+<tr><td>77</td><td>Rendimento de beneficiário com moléstia grave ou acidente em serviço - 13º salário</td><td>vigente</td></tr>
+<tr class="encerrada"><td>78</td><td>Valores pagos a titular ou sócio de microempresa ou empresa de pequeno porte, exceto pró-labore e aluguéis</td><td>até 30/06/2021</td></tr>
+<tr><td>700</td><td>Auxílio moradia</td><td>vigente</td></tr>
+<tr><td>701</td><td>Parte não tributável do valor de serviço de transporte de passageiros ou cargas</td><td>vigente</td></tr>
+<tr><td>702</td><td>Bolsa médico residente - remuneração mensal</td><td>vigente</td></tr>
+<tr><td>703</td><td>Bolsa médico residente - 13º salário</td><td>vigente</td></tr>
+<tr><td>704</td><td>Juros de mora recebidos, devidos pelo atraso no pagamento de remuneração por exercício de emprego, cargo ou função</td><td>vigente</td></tr>
+<tr><td>79</td><td>Outras isenções (o nome da rubrica deve ser claro para identificação da natureza dos valores)</td><td>vigente</td></tr>
+<tr class="grupo-tab"><td colspan="3">Demandas judiciais</td></tr>
+<tr class="encerrada"><td>81</td><td>Depósito judicial</td><td>até 30/06/2021</td></tr>
+<tr class="encerrada"><td>82</td><td>Compensação judicial do ano-calendário</td><td>até 30/06/2021</td></tr>
+<tr class="encerrada"><td>83</td><td>Compensação judicial de anos anteriores</td><td>até 30/06/2021</td></tr>
+<tr class="grupo-tab"><td colspan="3">Exigibilidade suspensa - Rendimento tributável (base de cálculo do IR)</td></tr>
+<tr class="encerrada"><td>91</td><td>Remuneração mensal</td><td>até 30/06/2021</td></tr>
+<tr class="encerrada"><td>92</td><td>13º salário</td><td>até 30/06/2021</td></tr>
+<tr class="encerrada"><td>93</td><td>Férias</td><td>até 30/06/2021</td></tr>
+<tr class="encerrada"><td>94</td><td>PLR</td><td>até 30/06/2021</td></tr>
+<tr class="encerrada"><td>95</td><td>RRA</td><td>até 30/06/2021</td></tr>
+<tr><td>9011</td><td>Remuneração mensal</td><td>vigente</td></tr>
+<tr><td>9012</td><td>13º salário</td><td>vigente</td></tr>
+<tr><td>9013</td><td>Férias</td><td>vigente</td></tr>
+<tr><td>9014</td><td>PLR</td><td>vigente</td></tr>
+<tr class="grupo-tab"><td colspan="3">Exigibilidade suspensa - Retenção do IRRF efetuada sobre</td></tr>
+<tr><td>9031</td><td>Remuneração mensal</td><td>vigente</td></tr>
+<tr><td>9032</td><td>13º salário</td><td>vigente</td></tr>
+<tr><td>9033</td><td>Férias</td><td>vigente</td></tr>
+<tr><td>9034</td><td>PLR</td><td>vigente</td></tr>
+<tr><td>9831</td><td>Depósito judicial - Mensal</td><td>vigente</td></tr>
+<tr><td>9832</td><td>Depósito judicial - 13º salário</td><td>vigente</td></tr>
+<tr><td>9833</td><td>Depósito judicial - Férias</td><td>vigente</td></tr>
+<tr><td>9834</td><td>Depósito judicial - PLR</td><td>vigente</td></tr>
+<tr class="grupo-tab"><td colspan="3">Exigibilidade suspensa - Dedução da base de cálculo do IRRF</td></tr>
+<tr><td>9041</td><td>Previdência Social Oficial - PSO - Remuneração mensal</td><td>vigente</td></tr>
+<tr><td>9042</td><td>PSO - 13º salário</td><td>vigente</td></tr>
+<tr><td>9043</td><td>PSO - Férias</td><td>vigente</td></tr>
+<tr><td>9046</td><td>Previdência complementar - Salário mensal</td><td>vigente</td></tr>
+<tr><td>9047</td><td>Previdência complementar - 13º salário</td><td>vigente</td></tr>
+<tr><td>9048</td><td>Previdência complementar - Férias</td><td>vigente</td></tr>
+<tr><td>9051</td><td>Pensão alimentícia - Remuneração mensal</td><td>vigente</td></tr>
+<tr><td>9052</td><td>Pensão alimentícia - 13º salário</td><td>vigente</td></tr>
+<tr><td>9053</td><td>Pensão alimentícia - Férias</td><td>vigente</td></tr>
+<tr><td>9054</td><td>Pensão alimentícia - PLR</td><td>vigente</td></tr>
+<tr><td>9061</td><td>Fundo de Aposentadoria Programada Individual - FAPI - Remuneração mensal</td><td>vigente</td></tr>
+<tr><td>9062</td><td>Fundo de Aposentadoria Programada Individual - FAPI - 13º salário</td><td>vigente</td></tr>
+<tr><td>9063</td><td>Fundação de previdência complementar do servidor público - Remuneração mensal</td><td>vigente</td></tr>
+<tr><td>9064</td><td>Fundação de previdência complementar do servidor público - 13º salário</td><td>vigente</td></tr>
+<tr><td>9065</td><td>Fundação de previdência complementar do servidor público - Férias</td><td>vigente</td></tr>
+<tr><td>9066</td><td>Fundo de Aposentadoria Programada Individual - FAPI - Férias</td><td>vigente</td></tr>
+<tr><td>9067</td><td>Plano privado coletivo de assistência à saúde</td><td>vigente</td></tr>
+<tr class="grupo-tab"><td colspan="3">Compensação judicial</td></tr>
+<tr><td>9082</td><td>Compensação judicial do ano-calendário</td><td>vigente</td></tr>
+<tr><td>9083</td><td>Compensação judicial de anos anteriores</td><td>vigente</td></tr>
+<!--T21:FIM-->
+          </tbody></table></div>
+        </section>
+
+        <section class="card" id="tabela-completa">
+          <h2>Tabela 03 completa: natureza das rubricas da folha de pagamento</h2>
+          <p>Lista oficial das naturezas, com vigência e a indicação das que aceitam os códigos 15 e 16 de INSS (exclusiva do segurado). Para buscar, use a <a href="#consulta">consulta</a> acima.</p>
+          <div class="tabela-wrap"><table class="tab" id="tabEstatica" style="margin:0"><thead><tr><th>Código</th><th>Natureza e descrição</th><th>Início</th><th>Término</th><th class="c">INSS 15/16</th></tr></thead><tbody>
+<!--T03:INICIO-->
+<tr id="n1000"><td>1000</td><td><strong>Salário, vencimento, soldo</strong><br><span>Corresponde ao salário básico contratual do empregado contratado de acordo com a CLT e o vencimento mensal do servidor público e do militar</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1001"><td>1001</td><td><strong>Subsídio</strong><br><span>Corresponde à remuneração paga na forma de subsídio</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1002-20240430" class="encerrada"><td>1002</td><td><strong>Descanso semanal remunerado - DSR</strong><br><span>Valor correspondente a um dia de trabalho incidente sobre as verbas de natureza variável, tais como: horas extras, adicional noturno, produção, comissão, etc.</span></td><td>01/01/2014</td><td>30/04/2024</td><td class="c">Não</td></tr>
+<tr id="n1003"><td>1003</td><td><strong>Horas extraordinárias</strong><br><span>Valor correspondente à hora extraordinária de trabalho, acrescido de percentual de no mínimo 50%</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1004"><td>1004</td><td><strong>Horas extraordinárias - Banco de horas</strong><br><span>Valor correspondente a pagamento das horas extraordinárias, inicialmente destinadas para o banco de horas e que não foram compensadas</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1005"><td>1005</td><td><strong>Direito de arena</strong><br><span>Valores relativos a direito de arena decorrente do espetáculo, devidos ao atleta</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1006"><td>1006</td><td><strong>Intervalos intra e inter jornadas não concedidos</strong><br><span>Valores relativos a intervalos não concedidos de intrajornada ou interjornada</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1007"><td>1007</td><td><strong>Luvas e premiações</strong><br><span>Valores correspondentes a prêmios e luvas, devidos ao atleta</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1009"><td>1009</td><td><strong>Salário-família - Complemento</strong><br><span>Valor excedente ao do fixado pela previdência social para o salário-família</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1010"><td>1010</td><td><strong>Salário in natura - Pagos em bens ou serviços</strong><br><span>Salário in natura, também conhecido por salário utilidade, correspondente a remunerações pagas em bens ou serviços</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1011"><td>1011</td><td><strong>Sobreaviso e prontidão</strong><br><span>Valor correspondente a um percentual da hora normal de trabalho</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1012"><td>1012</td><td><strong>Descanso semanal remunerado - DSR e feriado</strong><br><span>Valores correspondentes a DSR e feriado:a) devidos a trabalhadores cuja remuneração não inclua o pagamento do descanso semanal remunerado (horistas, diaristas, semanalistas etc.);b) incidentes sobre parcelas salariais de natureza variável, tais como tarefa, horas extras, adicional noturno, produção, comissão etc.;c) devidos a trabalhadores que prestaram serviços nos dias de repouso semanal e feriado</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1015"><td>1015</td><td><strong>Adiantamento de férias</strong><br><span>Valor correspondente ao pagamento do adiantamento da remuneração de férias, inclusive do terço constitucional</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1016-20251231" class="encerrada"><td>1016</td><td><strong>Férias</strong><br><span>Valor correspondente à remuneração devida na época da concessão das férias, inclusive o adiantamento de férias. Nessa natureza deve ser classificado também o valor pago mensalmente ao trabalhador avulso e ao empregado com contrato de trabalho intermitente, a título de férias</span></td><td>01/01/2014</td><td>31/12/2025</td><td class="c">Não</td></tr>
+<tr id="n1016"><td>1016</td><td><strong>Férias</strong><br><span>Valor correspondente à remuneração devida na época da concessão das férias. Nessa natureza deve ser classificado também o valor pago mensalmente ao trabalhador avulso e ao empregado com contrato de trabalho intermitente, a título de férias</span></td><td>01/01/2026</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1017-20251231" class="encerrada"><td>1017</td><td><strong>Terço constitucional de férias</strong><br><span>Valor correspondente ao terço constitucional de férias relativo à remuneração devida na época da concessão das férias, inclusive o adiantamento de férias. Nessa natureza deve ser classificado também o valor pago mensalmente ao trabalhador avulso e ao empregado com contrato de trabalho intermitente, a título de terço constitucional de férias</span></td><td>01/01/2014</td><td>31/12/2025</td><td class="c">Sim</td></tr>
+<tr id="n1017"><td>1017</td><td><strong>Terço constitucional de férias</strong><br><span>Valor correspondente ao terço constitucional de férias relativo à remuneração devida na época da concessão das férias. Nessa natureza deve ser classificado também o valor pago mensalmente ao trabalhador avulso e ao empregado com contrato de trabalho intermitente, a título de terço constitucional de férias</span></td><td>01/01/2026</td><td>—</td><td class="c">Sim</td></tr>
+<tr id="n1018"><td>1018</td><td><strong>Férias - Abono ou gratificação de férias superior a 20 dias</strong><br><span>Remuneração a título de abono de férias, desde que excedente a 20 (vinte) dias do salário e concedido em virtude de cláusula contratual, do regulamento da empresa, de convenção ou acordo coletivo, como por exemplo, o art. 144 da CLT</span></td><td>01/01/2014</td><td>—</td><td class="c">Sim</td></tr>
+<tr id="n1019"><td>1019</td><td><strong>Terço constitucional de férias - Abono ou gratificação de férias superior a 20 dias</strong><br><span>Terço constitucional de férias incidente sobre remuneração a título de abono de férias, desde que excedente a 20 (vinte) dias do salário e concedido em virtude de cláusula contratual, do regulamento da empresa, de convenção ou acordo coletivo, como por exemplo, o art. 144 da CLT</span></td><td>01/01/2014</td><td>—</td><td class="c">Sim</td></tr>
+<tr id="n1020-20230430" class="encerrada"><td>1020</td><td><strong>Férias</strong><br><span>Valor correspondente à remuneração a que faz jus na época da concessão das férias e o adicional constitucional a que o trabalhador adquiriu direito, inclusive o adiantamento de férias, quando pagas antecipadamente – nessa opção deve ser classificado também o valor pago mensalmente ao trabalhador avulso e ao empregado com contrato de trabalho intermitente, a título de férias</span></td><td>01/01/2014</td><td>30/04/2023</td><td class="c">Não</td></tr>
+<tr id="n1021-20230430" class="encerrada"><td>1021</td><td><strong>Férias - Abono ou gratificação de férias superior a 20 dias</strong><br><span>Remuneração a título de abono de férias, desde que excedente a 20 (vinte) dias do salário e concedido em virtude de cláusula contratual, do regulamento da empresa, de convenção ou acordo coletivo, como por exemplo, o art. 144 da CLT</span></td><td>01/01/2014</td><td>30/04/2023</td><td class="c">Sim</td></tr>
+<tr id="n1022"><td>1022</td><td><strong>Férias - Abono ou gratificação de férias não excedente a 20 dias</strong><br><span>Remuneração a título de abono de férias, incluído o terço constitucional de férias, desde que não excedente a 20 (vinte) dias do salário e concedido em virtude de cláusula contratual, do regulamento da empresa, de convenção ou acordo coletivo, como por exemplo o art. 144 da CLT</span></td><td>01/01/2014</td><td>—</td><td class="c">Sim</td></tr>
+<tr id="n1023"><td>1023</td><td><strong>Férias - Abono pecuniário</strong><br><span>Valor correspondente a conversão em dinheiro de parte dos dias de férias a que o trabalhador adquiriu direito, inclusive o adicional constitucional</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1024"><td>1024</td><td><strong>Férias - Dobro na vigência do contrato</strong><br><span>Valor correspondente a remuneração a que faz jus na época da concessão das férias, concedidas após o prazo de concessão, inclusive o adicional constitucional</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1040"><td>1040</td><td><strong>Licença-prêmio</strong><br><span>Valor relativo a licença-prêmio, em decorrência de afastamento do trabalho</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1041"><td>1041</td><td><strong>Licença-prêmio indenizada</strong><br><span>Valor correspondente à conversão em dinheiro da licença-prêmio</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1050"><td>1050</td><td><strong>Remuneração de dias de afastamento</strong><br><span>Remuneração de dias nos quais o trabalhador esteja afastado do trabalho sem prejuízo de sua remuneração</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1080"><td>1080</td><td><strong>Stock option</strong><br><span>Remuneração pelo exercício de opção de compra de ações da empresa</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1099"><td>1099</td><td><strong>Outras verbas salariais</strong><br><span>Outras verbas salariais/remuneratórias não previstas nos demais itens</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1201"><td>1201</td><td><strong>Adicional de função / cargo confiança</strong><br><span>Adicional ou gratificação concedida em virtude de cargo ou função de confiança</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1202"><td>1202</td><td><strong>Adicional de insalubridade</strong><br><span>Adicional por serviços em condições de insalubridade</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1203"><td>1203</td><td><strong>Adicional de periculosidade</strong><br><span>Adicional por serviços em condições perigosas</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1204"><td>1204</td><td><strong>Adicional de transferência</strong><br><span>Adicional em razão de transferência de trabalhador, enquanto durar a transferência</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1205"><td>1205</td><td><strong>Adicional noturno</strong><br><span>Adicional por trabalho em horário noturno</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1206"><td>1206</td><td><strong>Adicional por tempo de serviço</strong><br><span>Adicional em virtude do tempo de serviço (anuênio, quinquênio, etc.)</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1207"><td>1207</td><td><strong>Comissões, porcentagens, produção</strong><br><span>Valor correspondente a contraprestação de serviço, normalmente baseada em um percentual sobre as vendas totais desse trabalhador</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1208"><td>1208</td><td><strong>Gueltas ou gorjetas - Repassadas por fornecedores ou clientes</strong><br><span>Valores pagos diretamente por fornecedores a trabalhador a título de incentivos de vendas (gueltas) ou por clientes a título de recompensa por bons serviços prestados (gorjetas)</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1209"><td>1209</td><td><strong>Gueltas ou gorjetas - Repassadas pelo empregador</strong><br><span>Valores pagos relativos a gueltas ou gorjetas, por meio de repasse ao empregador</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1210"><td>1210</td><td><strong>Gratificação por acordo ou convenção coletiva</strong><br><span>Verba estabelecida em acordo ou convenção coletiva de trabalho</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1211"><td>1211</td><td><strong>Gratificações</strong><br><span>Verba não estabelecida em acordo ou convenção coletiva, mas paga para o empregado em decorrência de ajuste entre as partes ou por liberalidade do empregador, como por exemplo produtividade, assiduidade, etc.</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1212"><td>1212</td><td><strong>Gratificações ou outras verbas de natureza permanente</strong><br><span>Órgão público - Parcelas remuneratórias reconhecidamente inerentes às funções do cargo efetivo, cujo valor integra a remuneração do cargo efetivo</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1213"><td>1213</td><td><strong>Gratificações ou outras verbas de natureza transitória</strong><br><span>Órgão público - Parcelas remuneratórias vinculadas à atividade cujo recebimento dependa de avaliação de desempenho ou determinadas condições</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1214"><td>1214</td><td><strong>Adicional de penosidade</strong><br><span>Adicional pela realização de atividade árdua que exija do trabalhador esforço, atenção ou vigilância acima do comum</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1215"><td>1215</td><td><strong>Adicional de unidocência</strong><br><span>Adicional de unidocência para professores de 1ª a 4ª série</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1216"><td>1216</td><td><strong>Adicional de localidade</strong><br><span>Adicional pela realização de atividade em localidade transfronteiriça</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1217"><td>1217</td><td><strong>Gratificação de curso/concurso</strong><br><span>Verba de natureza remuneratória por atividade exercida em curso/concurso</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1225"><td>1225</td><td><strong>Quebra de caixa</strong><br><span>Valor destinado a cobrir os riscos assumidos por quem trabalha com manuseio de valores, para compensar eventuais descontos ou diferenças de numerários</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1230"><td>1230</td><td><strong>Remuneração do dirigente sindical</strong><br><span>Remuneração paga ao trabalhador afastado, durante o exercício da atividade sindical</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1299"><td>1299</td><td><strong>Outros adicionais</strong><br><span>Valores relativos a outros adicionais não previstos nos demais itens</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1300"><td>1300</td><td><strong>PLR - Participação em Lucros ou Resultados</strong><br><span>Valor correspondente a participação em lucros ou resultados da empresa, de acordo com lei específica</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1350"><td>1350</td><td><strong>Bolsa de estudo - Estagiário</strong><br><span>Valor devido ao estagiário em atividades práticas de complementação do currículo escolar, inclusive os valores pagos a título de recesso remunerado - Lei 11.788/2008</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1351"><td>1351</td><td><strong>Bolsa de estudo - Médico residente</strong><br><span>Bolsa de estudo ao médico residente</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1352"><td>1352</td><td><strong>Bolsa de estudo ou pesquisa</strong><br><span>Remuneração a professores, pesquisadores e demais profissionais com a finalidade de estudos ou pesquisa, exceto pagamentos a estagiário e médico-residente</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1401"><td>1401</td><td><strong>Abono</strong><br><span>Qualquer abono concedido de forma espontânea ou em virtude de acordo ou convenção coletiva, norma, etc.</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1402"><td>1402</td><td><strong>Abono PIS/PASEP</strong><br><span>Abono e/ou rendimento do PIS/PASEP repassado pelo empregador ou órgão público</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1403"><td>1403</td><td><strong>Abono legal</strong><br><span>As importâncias recebidas a título de ganhos eventuais e os abonos expressamente desvinculados do salário, por força da lei</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1404"><td>1404</td><td><strong>Auxílio babá</strong><br><span>Valor relativo a reembolso de despesas com babá, limitado ao menor salário de contribuição mensal e condicionado à comprovação do registro na carteira de trabalho e previdência social da empregada, do pagamento da remuneração e do recolhimento da contribuição previdenciária, pago em conformidade com a legislação trabalhista, observado o limite máximo de 6 (seis) anos de idade da criança (caso haja previsão em acordo coletivo da categoria, este limite de idade poderá ser maior)</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1405"><td>1405</td><td><strong>Assistência médica</strong><br><span>Valor pago diretamente ao trabalhador a título de assistência médica ou odontológica, inclusive o reembolso de despesas com medicamentos, óculos, aparelhos ortopédicos, despesas médico-hospitalares e outras similares</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1406"><td>1406</td><td><strong>Auxílio-creche</strong><br><span>O reembolso creche pago em conformidade com a legislação trabalhista, observado o limite máximo de 6 (seis) anos de idade da criança, quando devidamente comprovadas as despesas realizadas. Caso haja previsão em acordo coletivo da categoria, este limite de idade poderá ser maior.</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1407"><td>1407</td><td><strong>Auxílio-educação</strong><br><span>Valor relativo a plano educacional, ou bolsa de estudo, que vise à educação básica de trabalhadores e seus dependentes e, desde que vinculada às atividades desenvolvidas pela empresa, à educação profissional e tecnológica de trabalhadores, nos termos da Lei 9.394/1996, e:1) não seja utilizado em substituição de parcela salarial;2) o valor mensal do plano educacional ou bolsa de estudo, considerado individualmente, não ultrapasse 5% (cinco por cento) da remuneração do segurado a que se destina ou o valor correspondente a uma vez e meia o valor do limite mínimo mensal do salário de contribuição, o que for maior</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1409"><td>1409</td><td><strong>Salário-família</strong><br><span>Valor do salário-família, conforme definição legal aplicável</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1410"><td>1410</td><td><strong>Auxílio - Locais de difícil acesso</strong><br><span>Valor correspondente a transporte, habitação e alimentação fornecido ao trabalhador contratado para prestar serviço em localidade distante da sua residência, em canteiro de obras ou local que, por força da atividade, exija deslocamento e estada</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1411"><td>1411</td><td><strong>Auxílio-natalidade</strong><br><span>Valor relativo ao nascimento do filho de servidor público, previsto em lei</span></td><td>01/01/2014</td><td>—</td><td class="c">Sim</td></tr>
+<tr id="n1412"><td>1412</td><td><strong>Abono permanência</strong><br><span>Valor relativo ao abono de permanência, de acordo com a CF/1988</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1601"><td>1601</td><td><strong>Ajuda de custo - Aeronauta</strong><br><span>Adicional mensal recebidos pelo aeronauta, nos termos da Lei 5.929/1973</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1602"><td>1602</td><td><strong>Ajuda de custo de transferência</strong><br><span>Ajuda de custo em parcela única, em razão de transferência de local de trabalho</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1603"><td>1603</td><td><strong>Ajuda de custo</strong><br><span>Ajuda de custo paga ao trabalhador</span></td><td>01/05/2018</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1604-20190331" class="encerrada"><td>1604</td><td><strong>Ajuda de custo - Acima de 50% da remuneração mensal</strong><br><span>Ajuda de custo paga ao trabalhador, superior a 50% da sua remuneração mensal</span></td><td>01/05/2018</td><td>31/03/2019</td><td class="c">Não</td></tr>
+<tr id="n1619"><td>1619</td><td><strong>Ajuda compensatória - Programa Emergencial de Manutenção do Emprego e da Renda</strong><br><span>Ajuda compensatória paga pelo empregador ao empregado durante período de suspensão do contrato de trabalho ou redução proporcional de salário e jornada</span></td><td>01/04/2020</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1620"><td>1620</td><td><strong>Ressarcimento de despesas pelo uso de veículo próprio</strong><br><span>Ressarcimento de despesas ao trabalhador, pela utilização de veículo de sua propriedade</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1621"><td>1621</td><td><strong>Ressarcimento de despesas de viagem, exceto despesas com veículos</strong><br><span>Ressarcimento de despesas pagas com recursos do trabalhador em viagens a trabalho</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1623"><td>1623</td><td><strong>Ressarcimento de provisão</strong><br><span>Ressarcimento de desconto efetuado em recibos de férias relativo a provisão de contribuição previdenciária</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1629"><td>1629</td><td><strong>Ressarcimento de outras despesas</strong><br><span>Ressarcimento de outras despesas pagas pelo trabalhador, não previstas nos demais itens</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1650"><td>1650</td><td><strong>Diárias de viagem</strong><br><span>Diárias de viagem ao trabalhador</span></td><td>01/05/2018</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1651-20180430" class="encerrada"><td>1651</td><td><strong>Diárias de viagem - Até 50% do salário</strong><br><span>Diárias de viagem ao trabalhador, desde que não exceda a 50% do seu salário-base mensal</span></td><td>01/01/2014</td><td>30/04/2018</td><td class="c">Não</td></tr>
+<tr id="n1652-20180430" class="encerrada"><td>1652</td><td><strong>Diárias de viagem - Acima de 50% do salário</strong><br><span>Diárias de viagem superior a 50% do salário-base mensal</span></td><td>01/01/2014</td><td>30/04/2018</td><td class="c">Não</td></tr>
+<tr id="n1799"><td>1799</td><td><strong>Alimentação concedida em pecúnia com caráter indenizatório</strong><br><span>Auxílio-alimentação ou alimentação concedida sob a forma de pecúnia com natureza indenizatória por força de lei</span></td><td>01/01/2014</td><td>—</td><td class="c">Sim</td></tr>
+<tr id="n1800-20251231" class="encerrada"><td>1800</td><td><strong>Alimentação concedida em pecúnia</strong><br><span>Alimentação concedida sob a forma de pecúnia</span></td><td>01/01/2014</td><td>31/12/2025</td><td class="c">Sim</td></tr>
+<tr id="n1800"><td>1800</td><td><strong>Alimentação concedida em pecúnia com caráter salarial</strong><br><span>Alimentação concedida sob a forma de pecúnia com natureza salarial</span></td><td>01/01/2026</td><td>—</td><td class="c">Sim</td></tr>
+<tr id="n1801-20210630" class="encerrada"><td>1801</td><td><strong>Alimentação</strong><br><span>Auxílio-alimentação</span></td><td>01/01/2014</td><td>30/06/2021</td><td class="c">Sim</td></tr>
+<tr id="n1802"><td>1802</td><td><strong>Etapas (marítimos)</strong><br><span>Auxílio-alimentação ao trabalhador marítimo</span></td><td>01/01/2014</td><td>—</td><td class="c">Sim</td></tr>
+<tr id="n1805"><td>1805</td><td><strong>Moradia</strong><br><span>Auxílio-moradia</span></td><td>01/01/2014</td><td>—</td><td class="c">Sim</td></tr>
+<tr id="n1806"><td>1806</td><td><strong>Alimentação em ticket ou cartão, vinculada ao PAT</strong><br><span>Alimentação concedida sob a forma de ticket ou cartão, por empresa vinculada ao Programa de Alimentação do Trabalhador - PAT</span></td><td>01/01/2014</td><td>—</td><td class="c">Sim</td></tr>
+<tr id="n1807"><td>1807</td><td><strong>Alimentação em ticket ou cartão, não vinculada ao PAT</strong><br><span>Alimentação concedida sob a forma de ticket ou cartão, por empresa não vinculada ao PAT</span></td><td>01/01/2014</td><td>—</td><td class="c">Sim</td></tr>
+<tr id="n1808"><td>1808</td><td><strong>Cesta básica ou refeição, vinculada ao PAT</strong><br><span>Alimentação concedida sob a forma de cesta básica ou refeição, por empresa vinculada ao PAT</span></td><td>01/01/2014</td><td>—</td><td class="c">Sim</td></tr>
+<tr id="n1809"><td>1809</td><td><strong>Cesta básica ou refeição, não vinculada ao PAT</strong><br><span>Alimentação concedida sob a forma de cesta básica ou refeição, por empresa não vinculada ao PAT</span></td><td>01/01/2014</td><td>—</td><td class="c">Sim</td></tr>
+<tr id="n1810-20251231" class="encerrada"><td>1810</td><td><strong>Transporte</strong><br><span>Auxílio-transporte ou vale-transporte</span></td><td>01/01/2014</td><td>31/12/2025</td><td class="c">Sim</td></tr>
+<tr id="n1810"><td>1810</td><td><strong>Vale-transporte ou auxílio-transporte com caráter indenizatório</strong><br><span>Vale-transporte ou auxílio-transporte com natureza indenizatória por força de lei</span></td><td>01/01/2026</td><td>—</td><td class="c">Sim</td></tr>
+<tr id="n1811"><td>1811</td><td><strong>Auxílio-transporte ou auxílio-combustível com caráter salarial</strong><br><span>Auxílio-transporte, pago em pecúnia ou de outra forma, com natureza salarial</span></td><td>01/01/2014</td><td>—</td><td class="c">Sim</td></tr>
+<tr id="n1899"><td>1899</td><td><strong>Outros auxílios</strong><br><span>Valores relativos a outros auxílios não previstos nos demais itens</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n1901"><td>1901</td><td><strong>Juros e/ou atualização monetária</strong><br><span>Juros e/ou atualização monetária devidos pelo atraso no pagamento de valores por exercício de emprego, cargo ou função</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n2501"><td>2501</td><td><strong>Prêmios</strong><br><span>Liberalidades concedidas pelo empregador em forma de bens, serviços ou valor em dinheiro a empregado ou a grupo de empregados, em razão de desempenho superior ao ordinariamente esperado no exercício de suas atividades</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n2502-20190331" class="encerrada"><td>2502</td><td><strong>Liberalidades concedidas em mais de duas parcelas anuais</strong><br><span>Liberalidades concedidas pelo empregador em forma de bens, serviços ou valor em dinheiro a empregado ou a grupo de empregados, em razão de desempenho superior ao ordinariamente esperado no exercício de suas atividades, em mais de duas parcelas anuais</span></td><td>01/05/2018</td><td>31/03/2019</td><td class="c">Não</td></tr>
+<tr id="n2510"><td>2510</td><td><strong>Direitos autorais e intelectuais</strong><br><span>Valor correspondente a participação em produção científica, intelectual ou artística</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n2801"><td>2801</td><td><strong>Quarentena remunerada</strong><br><span>Valor equivalente a remuneração se em exercício estivesse, devida ao trabalhador desligado, em período de quarentena</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n2901"><td>2901</td><td><strong>Empréstimos</strong><br><span>Empréstimos ao trabalhador para posterior desconto</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n2902-20210731" class="encerrada"><td>2902</td><td><strong>Vestuário e equipamentos</strong><br><span>Valor correspondente a vestuários, equipamentos e outros acessórios fornecidos ao trabalhador e utilizados no local de trabalho para prestação dos respectivos serviços</span></td><td>01/01/2014</td><td>31/07/2021</td><td class="c">Não</td></tr>
+<tr id="n2903"><td>2903</td><td><strong>Vestuário e equipamentos</strong><br><span>Valor correspondente a vestuários, equipamentos e outros acessórios quando esses se constituírem em salário utilidade</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n2920-20210731" class="encerrada"><td>2920</td><td><strong>Reembolsos diversos</strong><br><span>Valor relativo a reembolsos diversos referentes a descontos indevidos efetuados em competências anteriores</span></td><td>01/01/2014</td><td>31/07/2021</td><td class="c">Não</td></tr>
+<tr id="n2930"><td>2930</td><td><strong>Insuficiência de saldo</strong><br><span>Valor lançado em folha de pagamento para cobertura de excesso de descontos em relação a vencimentos, tanto o valor do vencimento no mês em que houver a insuficiência de saldo, como o respectivo desconto no(s) mês(es) posteriores</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n2999"><td>2999</td><td><strong>Arredondamentos</strong><br><span>Valor lançado em folha de pagamento, não superior a 99 centavos, relativo a arrendamentos</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n3501"><td>3501</td><td><strong>Remuneração por prestação de serviços</strong><br><span>Remuneração (inclusive adiantamentos) a contribuintes individuais, inclusive honorários, em trabalhos de natureza eventual e sem vínculo trabalhista</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n3505"><td>3505</td><td><strong>Retiradas (pró-labore) de diretores empregados</strong><br><span>Pró-labore ou retirada (remuneração) a diretores empregados (CLT)</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n3506"><td>3506</td><td><strong>Retiradas (pró-labore) de diretores não empregados</strong><br><span>Pró-labore ou retirada (remuneração) a diretores não empregados</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n3508"><td>3508</td><td><strong>Retiradas (pró-labore) de proprietários ou sócios</strong><br><span>Pró-labore ou retirada (remuneração) a proprietários ou sócios da empresa</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n3509"><td>3509</td><td><strong>Honorários a conselheiros</strong><br><span>Valor correspondente a honorários pagos a membros de conselho</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n3510"><td>3510</td><td><strong>Gratificação (jeton)</strong><br><span>Valor correspondente a gratificação (jeton) por comparecimento a sessões ou reuniões</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n3511"><td>3511</td><td><strong>Gratificação eleitoral</strong><br><span>Valor correspondente ao exercício da atividade pelo juiz eleitoral</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n3520"><td>3520</td><td><strong>Remuneração de cooperado</strong><br><span>Remuneração a cooperado vinculado a cooperativa de trabalho</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n3525"><td>3525</td><td><strong>Côngruas, prebendas e afins</strong><br><span>Valores pagos a ministros de confissão religiosa e que independem de natureza e da quantidade do trabalho executado</span></td><td>01/05/2018</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n4010"><td>4010</td><td><strong>Complementação salarial de auxílio-doença</strong><br><span>Complementação salarial de auxílio-doença ao trabalhador afastado por acidente de trabalho ou por doença</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n4011"><td>4011</td><td><strong>Complemento de salário-mínimo - RPPS</strong><br><span>Valor correspondente à diferença entre o salário-mínimo e o valor do vencimento do cargo efetivo pago a servidor público vinculado a Regime Próprio de Previdência Social - RPPS</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n4050"><td>4050</td><td><strong>Salário-maternidade</strong><br><span>Remuneração mensal da trabalhadora empregada durante a licença maternidade, quando paga pelo contratante ou órgão público</span></td><td>01/01/2014</td><td>—</td><td class="c">Sim</td></tr>
+<tr id="n4051"><td>4051</td><td><strong>Salário-maternidade - 13° salário</strong><br><span>Valor correspondente ao 13° salário pago pelo contratante ou órgão público, no período de licença maternidade</span></td><td>01/01/2014</td><td>—</td><td class="c">Sim</td></tr>
+<tr id="n5001"><td>5001</td><td><strong>13º salário</strong><br><span>Valor relativo ao 13° salário de trabalhador, inclusive as médias de 13° salário (horas extras, adicional noturno, etc.), exceto se relativo à primeira parcela ou se pago em rescisão contratual – nessa opção deve ser classificado também o valor pago mensalmente ao trabalhador avulso e ao empregado com contrato de trabalho intermitente, a título de 13° salário</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n5005"><td>5005</td><td><strong>13° salário complementar</strong><br><span>Valor do 13° salário complementar relativo a diferenças apuradas não consideradas na folha de fechamento do 13° salário</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n5501"><td>5501</td><td><strong>Adiantamento de salário</strong><br><span>Valor relativo a adiantamento, antecipação ou pagamento parcial de folha de salários</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n5504"><td>5504</td><td><strong>13º salário - Adiantamento</strong><br><span>Valor relativo a adiantamento do 13° salário</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n5510"><td>5510</td><td><strong>Adiantamento de benefícios previdenciários</strong><br><span>Valor relativo a adiantamento de benefícios a serem pagos pela Previdência Social Oficial</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n6000"><td>6000</td><td><strong>Saldo de salários na rescisão contratual</strong><br><span>Valor correspondente aos dias trabalhados no mês da rescisão contratual</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n6001"><td>6001</td><td><strong>13º salário relativo ao aviso prévio indenizado</strong><br><span>Valor correspondente ao 13° salário incidente sobre o aviso prévio indenizado</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n6002"><td>6002</td><td><strong>13° salário proporcional na rescisão</strong><br><span>Valor correspondente ao 13° salário proporcional pago na rescisão do contrato de trabalho, exceto o pago sobre o aviso prévio indenizado</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n6003"><td>6003</td><td><strong>Indenização compensatória do aviso prévio</strong><br><span>Valor da maior remuneração do trabalhador, correspondente ao número de dias relativo ao aviso prévio, calculado de acordo com o tempo de serviço do empregado</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n6004"><td>6004</td><td><strong>Férias - Dobro na rescisão</strong><br><span>Valor correspondente a remuneração a que faz jus a época da rescisão contratual, correspondente a férias não concedidas no prazo legal, inclusive o adicional constitucional</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n6006"><td>6006</td><td><strong>Férias proporcionais</strong><br><span>Valor correspondente a 1/12 avos da remuneração a que faz jus a época da rescisão contratual, fração superior a 14 dias por mês de trabalho e a projeção do aviso prévio indenizado, inclusive o adicional constitucional</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n6007"><td>6007</td><td><strong>Férias vencidas na rescisão</strong><br><span>Valor correspondente a remuneração a que faz jus a época da rescisão contratual, correspondente a férias vencidas, mas dentro do prazo concessivo, inclusive o adicional constitucional</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n6101"><td>6101</td><td><strong>Indenização compensatória - Multa rescisória 20 ou 40% (CF/88)</strong><br><span>Valor correspondente à indenização por demissão sem justa causa, por culpa recíproca ou força maior (ambas reconhecidas pela Justiça do Trabalho) ou por acordo entre empregado e empregador, quando da rescisão do contrato de trabalho; ou correspondente à antecipação da multa rescisória do FGTS paga ao empregado com contrato Verde e Amarelo</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n6102"><td>6102</td><td><strong>Indenização do art. 9º da Lei 7.238/1984</strong><br><span>Valor correspondente a indenização quando a dispensa ocorrer sem justa causa dentro dos trinta dias que antecedem a data base</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n6103"><td>6103</td><td><strong>Indenização do art. 14 da Lei 5.889/1973</strong><br><span>Valor correspondente a indenização do tempo de serviço ao safrista, importância correspondente a 1/12 (um doze avos) do salário mensal, por mês de serviço ou fração superior a 14 (quatorze) dias</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n6104"><td>6104</td><td><strong>Indenização do art. 479 da CLT</strong><br><span>Valor correspondente a metade da remuneração devida ate o termino do contrato a prazo determinado em caso de rescisão antecipada</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n6105"><td>6105</td><td><strong>Indenização recebida a título de incentivo a demissão</strong><br><span>Valor correspondente a incentivo a demissão em Programas de Demissão Voluntária - PDV</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n6106"><td>6106</td><td><strong>Multa do art. 477 da CLT</strong><br><span>Valor devido ao trabalhador por atraso no pagamento de rescisão do contrato de trabalho (art. 477 da CLT, § 8º)</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n6107"><td>6107</td><td><strong>Indenização por quebra de estabilidade</strong><br><span>Valor correspondente a indenização por desligamento durante período de estabilidade legal, ou estabilidade derivada de acordo ou convenção coletiva de trabalho</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n6108"><td>6108</td><td><strong>Tempo de espera do motorista profissional</strong><br><span>Valor correspondente ao tempo de espera do motorista profissional</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n6119"><td>6119</td><td><strong>Indenização rescisória - Programa Emergencial de Manutenção do Emprego e da Renda</strong><br><span>Indenização pela dispensa sem justa causa que ocorrer durante o período de garantia provisória no emprego de que trata o Programa Emergencial de Manutenção do Emprego e da Renda</span></td><td>01/04/2020</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n6129"><td>6129</td><td><strong>Outras verbas não remuneratórias (indenizatórias ou multas)</strong><br><span>Valor correspondente a parcelas indenizatórias ou outras multas previstas em leis ou em Instrumentos Coletivos de Trabalho, exceto as previstas nos demais itens</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n6901"><td>6901</td><td><strong>Desconto do aviso prévio</strong><br><span>Valor descontado do trabalhador que tenha pedido demissão e não cumpriu aviso prévio, total ou parcialmente</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n6904"><td>6904</td><td><strong>Multa prevista no art. 480 da CLT</strong><br><span>Valor descontado do empregado pela rescisão antecipada, por iniciativa do empregado, do contrato de trabalho a termo</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n7001"><td>7001</td><td><strong>Proventos</strong><br><span>Valor dos proventos de Aposentadoria a servidor público</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n7002"><td>7002</td><td><strong>Proventos - Pensão por morte Civil</strong><br><span>Valor dos proventos por morte a beneficiário de servidor público</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n7003"><td>7003</td><td><strong>Proventos - Reserva</strong><br><span>Valor dos proventos a militar da reserva remunerada</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n7004"><td>7004</td><td><strong>Proventos - Reforma</strong><br><span>Valor dos proventos a militar reformado</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n7005"><td>7005</td><td><strong>Pensão Militar</strong><br><span>Valor da pensão a beneficiário de militar</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n7006"><td>7006</td><td><strong>Auxílio-reclusão</strong><br><span>Valor de auxílio-reclusão para o servidor público de baixa renda</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n7007"><td>7007</td><td><strong>Pensões especiais</strong><br><span>Valor das pensões de caráter especial diferentes de pensão por morte</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n7008"><td>7008</td><td><strong>Complementação de aposentadoria/ pensão</strong><br><span>Valor relativo à complementação de aposentadoria/pensão vinculada ao Regime Geral de Previdência Social - RGPS</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9200"><td>9200</td><td><strong>Desconto de adiantamentos</strong><br><span>Valor relativo a descontos a título de adiantamentos em geral, como de salários e outros, exceto a 1ª parcela do 13° salário</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9201"><td>9201</td><td><strong>Contribuição previdenciária</strong><br><span>Desconto a título de contribuição previdenciária</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9202"><td>9202</td><td><strong>Contribuição militar</strong><br><span>Desconto relativo à seguridade do militar e seus dependentes</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9203"><td>9203</td><td><strong>Imposto de Renda Retido na Fonte</strong><br><span>Desconto a título de Imposto de Renda Retido na Fonte - IRRF</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9205"><td>9205</td><td><strong>Provisão de contribuição previdenciária</strong><br><span>Desconto efetuado em recibos de férias relativo a provisão de contribuição previdenciária</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9207"><td>9207</td><td><strong>Faltas</strong><br><span>Desconto decorrente de ausência de trabalho durante todo o dia em razão de, por exemplo, falta injustificada, suspensão disciplinar, greve</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9208"><td>9208</td><td><strong>Atrasos</strong><br><span>Desconto decorrente de ausência de trabalho em razão de, por exemplo, atrasos no início da jornada de trabalho ou de saída antecipada do trabalhador</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9209"><td>9209</td><td><strong>Faltas ou atrasos</strong><br><span>Desconto correspondente a faltas, atrasos no início da jornada de trabalho ou à saída antecipada do trabalhador</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9210"><td>9210</td><td><strong>DSR s/faltas e atrasos</strong><br><span>Desconto correspondente ao Descanso Semanal Remunerado - DSR, calculado sobre faltas e atrasos do trabalhador</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9211"><td>9211</td><td><strong>DSR sobre faltas</strong><br><span>Desconto correspondente ao Descanso Semanal Remunerado - DSR, calculado sobre faltas do trabalhador</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9212"><td>9212</td><td><strong>DSR sobre atrasos</strong><br><span>Desconto correspondente ao Descanso Semanal Remunerado - DSR, calculado sobre atrasos do trabalhador</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9213"><td>9213</td><td><strong>Pensão alimentícia</strong><br><span>Desconto correspondente a pensão alimentícia sobre o salário mensal, 13° salário, PLR e férias</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9214"><td>9214</td><td><strong>13° salário - Desconto de adiantamento</strong><br><span>Desconto de antecipação do 13° salário</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9216"><td>9216</td><td><strong>Desconto de vale-transporte</strong><br><span>Desconto do vale-transporte referente a participação do trabalhador no custo ou em virtude de concessão do benefício em valor maior</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9217"><td>9217</td><td><strong>Contribuição a Outras Entidades e Fundos</strong><br><span>Desconto relativo a contribuições destinadas a outras entidades e fundos (Terceiros), como por exemplo, Sest, Senat, etc., devidas por algumas categorias de contribuintes individuais</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9218"><td>9218</td><td><strong>Retenções judiciais</strong><br><span>Desconto relativo a retenções de verbas devidas a trabalhadores por ordem judicial, exceto pensão alimentícia</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9219"><td>9219</td><td><strong>Desconto de assistência médica ou odontológica - Plano coletivo empresarial</strong><br><span>Desconto referente a participação do trabalhador no custo de assistência médica ou odontológica, ou em virtude de concessão do benefício em valor maior, nos casos de plano coletivo empresarial</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9220-20210630" class="encerrada"><td>9220</td><td><strong>Alimentação - Desconto</strong><br><span>Desconto referente a participação do trabalhador no custo ou em virtude de concessão do benefício em valor maior</span></td><td>01/01/2014</td><td>30/06/2021</td><td class="c">Não</td></tr>
+<tr id="n9221"><td>9221</td><td><strong>Desconto de férias</strong><br><span>Valor correspondente a remuneração (dias) de férias do mês corrente pago no mês anterior ou adiantamento de férias</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9222"><td>9222</td><td><strong>Desconto de outros impostos e contribuições</strong><br><span>Desconto de outros impostos, taxas e contribuições, exceto Imposto de Renda Retido na Fonte, contribuição previdenciária e contribuições destinadas a outras entidades e fundos (Terceiros)</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9223"><td>9223</td><td><strong>Previdência complementar - Parte do empregado</strong><br><span>Desconto referente a participação do trabalhador no custo ou em virtude de concessão do benefício em valor maior</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9224"><td>9224</td><td><strong>FAPI - Parte do empregado</strong><br><span>Desconto referente a participação do trabalhador no custo de Fundo de Aposentadoria Programada Individual - FAPI, ou em virtude de concessão do benefício em valor maior</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9225"><td>9225</td><td><strong>Previdência complementar - Parte do servidor</strong><br><span>Desconto referente a participação do trabalhador no custeio de Plano de Previdência Complementar do Servidor Público</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9226"><td>9226</td><td><strong>Desconto de férias - Abono</strong><br><span>Desconto correspondente ao abono de férias pago no mês anterior ou adiantamento de férias</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9230"><td>9230</td><td><strong>Contribuição sindical laboral</strong><br><span>Valor correspondente ao desconto da contribuição laboral correspondente a um dia de trabalho a título de contribuição sindical</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9231"><td>9231</td><td><strong>Mensalidade sindical ou associativa</strong><br><span>Valor correspondente ao desconto referente a mensalidade sindical ou associativa do trabalhador</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9232"><td>9232</td><td><strong>Contribuição sindical - Assistencial</strong><br><span>Valor correspondente ao desconto da contribuição destinada ao custeio das atividades assistenciais do sindicato</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9233"><td>9233</td><td><strong>Contribuição sindical - Confederativa</strong><br><span>Valor correspondente ao desconto da contribuição destinada ao custeio do sistema confederativo</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9240"><td>9240</td><td><strong>Alimentação concedida em pecúnia - Desconto</strong><br><span>Desconto referente à alimentação concedida sob a forma de pecúnia</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9241"><td>9241</td><td><strong>Alimentação em ticket ou cartão, vinculada ao PAT - Desconto</strong><br><span>Desconto referente à participação do trabalhador no custo de alimentação concedida sob a forma de ticket ou cartão, por empresa vinculada ao Programa de Alimentação do Trabalhador - PAT</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9242"><td>9242</td><td><strong>Alimentação em ticket ou cartão, não vinculada ao PAT - Desconto</strong><br><span>Desconto referente à participação do trabalhador no custo de alimentação concedida sob a forma de ticket ou cartão, por empresa não vinculada ao PAT</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9243"><td>9243</td><td><strong>Cesta básica ou refeição, vinculada ao PAT - Desconto</strong><br><span>Desconto referente à participação do trabalhador no custo de alimentação concedida sob a forma de cesta básica ou refeição, por empresa vinculada ao PAT</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9244"><td>9244</td><td><strong>Cesta básica ou refeição, não vinculada ao PAT - Desconto</strong><br><span>Desconto referente à participação do trabalhador no custo de alimentação concedida sob a forma de cesta básica ou refeição, por empresa não vinculada ao PAT</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9250"><td>9250</td><td><strong>Seguro de vida - Desconto</strong><br><span>Desconto referente a participação do trabalhador no custo ou em virtude de concessão do benefício em valor maior</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9253"><td>9253</td><td><strong>Empréstimos eConsignado - Desconto</strong><br><span>Desconto de trabalhadores a título de empréstimos na modalidade eConsignado para repasse à instituição financeira consignatária recolhido em guia do FGTS conforme legislação específica</span></td><td>01/07/2024</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9254"><td>9254</td><td><strong>Empréstimos consignados - Desconto</strong><br><span>Desconto de trabalhadores a título de empréstimos consignados, para repasse a instituição financeira consignatária</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9255"><td>9255</td><td><strong>Empréstimos do empregador - Desconto</strong><br><span>Desconto de trabalhadores a título de empréstimos efetuados pelo empregador ao trabalhador</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9258"><td>9258</td><td><strong>Convênios</strong><br><span>Desconto relativos a convênios diversos com empresas para fornecimento de produtos ou serviços ao empregado, sem pagamento imediato, mas com posterior desconto em folha de pagamento como farmácias, supermercados, etc.</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9260"><td>9260</td><td><strong>FIES - Desconto</strong><br><span>Desconto referente à amortização de financiamento do Fundo de Financiamento Estudantil (FIES), para repasse à instituição consignatária</span></td><td>01/05/2018</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9270"><td>9270</td><td><strong>Danos e prejuízos causados pelo trabalhador</strong><br><span>Desconto do trabalhador para reparar danos e prejuízos por ele causados</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9290-20210731" class="encerrada"><td>9290</td><td><strong>Desconto de pagamento indevido em meses anteriores</strong><br><span>Valor correspondente a desconto de verbas pagas indevidamente ao trabalhador em meses anteriores e que estão sendo descontadas no mês de referência, exceto valores relativos a assistência médica, alimentação, previdência complementar e seguro de vida</span></td><td>01/01/2014</td><td>31/07/2021</td><td class="c">Não</td></tr>
+<tr id="n9291"><td>9291</td><td><strong>Abate-teto</strong><br><span>Valor deduzido da remuneração total do segurado que supere o teto remuneratório constitucional</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9292"><td>9292</td><td><strong>Ressarcimento ao erário</strong><br><span>Valor deduzido da remuneração para pagamento de ressarcimento ou de penalidade</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9293"><td>9293</td><td><strong>Honorários advocatícios</strong><br><span>Valor descontado do trabalhador por determinação judicial a ser pago ao advogado/escritório de advocacia</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9294"><td>9294</td><td><strong>Redutor EC 41/03</strong><br><span>Valor descontado da remuneração do instituidor da pensão (Emenda Constitucional 41/2003)</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9299"><td>9299</td><td><strong>Outros descontos</strong><br><span>Outros descontos não previstos nos demais itens</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9901"><td>9901</td><td><strong>Base de cálculo da contribuição previdenciária</strong><br><span>Valor total da base de cálculo da contribuição previdenciária</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9902"><td>9902</td><td><strong>Total da base de cálculo do FGTS</strong><br><span>Valor total da base de cálculo do FGTS</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9903"><td>9903</td><td><strong>Total da base de cálculo do IRRF</strong><br><span>Valor total da base de cálculo do Imposto de Renda Retido na Fonte</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9904"><td>9904</td><td><strong>Total da base de cálculo do FGTS rescisório</strong><br><span>Valor total da base de cálculo do FGTS rescisório</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9905"><td>9905</td><td><strong>Serviço militar</strong><br><span>Valor não relativo a vencimento ou desconto, relativo à remuneração a que teria direito, se em atividade, o trabalhador afastado do trabalho para prestação do serviço militar obrigatório</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9906"><td>9906</td><td><strong>Remuneração no exterior</strong><br><span>Remuneração recebida no exterior por trabalhador expatriado sobre a qual incida contribuição previdenciária e/ou IRRF e/ou FGTS</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9907"><td>9907</td><td><strong>Total da contribuição da previdenciária patronal - RPPS</strong><br><span>Valor total da contribuição previdenciária patronal para o RPPS (normal, suplementar e aportes)</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9908"><td>9908</td><td><strong>FGTS - Depósito</strong><br><span>Valor do depósito do FGTS</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9910"><td>9910</td><td><strong>Seguros</strong><br><span>Valor relativo a prêmio de seguro de vida em grupo pago a empresa de seguros como benefício do trabalhador</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9911"><td>9911</td><td><strong>Assistência Médica</strong><br><span>Valor não relativo a vencimento ou desconto, relativo à assistência prestada por serviço médico ou odontológico, próprio da empresa ou por ela conveniado, como benefício ao trabalhador</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9912"><td>9912</td><td><strong>Desconto de assistência médica ou odontológica - Plano diferente de coletivo empresarial</strong><br><span>Desconto referente aos custos de assistência médica ou odontológica, quando não se tratar de plano de saúde coletivo empresarial (código [9219])</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9930"><td>9930</td><td><strong>Salário-maternidade pago pela Previdência Social</strong><br><span>Valor correspondente à remuneração mensal do(a) trabalhador(a) durante a licença maternidade, quando paga pela Previdência Social (RGPS ou pela Unidade Gestora do RPPS)</span></td><td>01/01/2014</td><td>—</td><td class="c">Sim</td></tr>
+<tr id="n9931"><td>9931</td><td><strong>Salário-maternidade pago pela Previdência Social - 13° salário</strong><br><span>Valor correspondente ao 13° salário do(a) trabalhador(a) durante a licença maternidade, quando pago pela Previdência Social (RGPS ou pela Unidade Gestora do RPPS)</span></td><td>01/01/2014</td><td>—</td><td class="c">Sim</td></tr>
+<tr id="n9932"><td>9932</td><td><strong>Auxílio-doença acidentário</strong><br><span>Valor relativo a base de cálculo do FGTS referente a afastamento decorrente de acidente de trabalho</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9933"><td>9933</td><td><strong>Auxílio-doença</strong><br><span>Valor de benefício previdenciário pago por Regime Próprio de Previdência Social ou valor de auxílio-doença dedutível conforme Lei 13.982/2020 (Covid-19)</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9938"><td>9938</td><td><strong>Isenção IRRF - 65 anos</strong><br><span>Valor da parcela isenta dos rendimentos de aposentadoria e pensão, transferência para a reserva remunerada ou reforma, pagos por órgão público de previdência oficial ou por entidade de previdência complementar, no caso de contribuinte com idade igual ou superior a 65 anos</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9939"><td>9939</td><td><strong>Outros valores tributáveis</strong><br><span>Valor não relativo a vencimento ou desconto mas considerado como base de cálculo do FGTS, e/ou da contribuição previdenciária e/ou do Imposto de Renda Retido na Fonte inclusive suas deduções e isenções</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<tr id="n9950-20191031" class="encerrada"><td>9950</td><td><strong>Horas extraordinárias - Banco de horas</strong><br><span>Quantidade (em número decimal com dois dígitos) de horas extraordinárias incorporadas ao banco de horas</span></td><td>01/01/2014</td><td>31/10/2019</td><td class="c">Não</td></tr>
+<tr id="n9951-20191031" class="encerrada"><td>9951</td><td><strong>Horas compensadas - Banco de horas</strong><br><span>Quantidade (em número decimal com dois dígitos) de horas compensadas no banco de horas</span></td><td>01/01/2014</td><td>31/10/2019</td><td class="c">Não</td></tr>
+<tr id="n9989"><td>9989</td><td><strong>Outros valores informativos</strong><br><span>Outros valores informativos, que não sejam vencimentos nem descontos</span></td><td>01/01/2014</td><td>—</td><td class="c">Não</td></tr>
+<!--T03:FIM-->
+          </tbody></table></div>
+        </section>
+
+        <section class="card" id="layout-csv">
+          <h2>Layout do CSV para validar rubricas</h2>
+          <p>Primeira linha com o cabeçalho abaixo (maiúsculas, acentos e ordem não importam). Separador ponto e vírgula ou vírgula. <a href="modelo-validacao-rubricas.csv" download>Baixe o modelo pronto</a>.</p>
+          <div class="tabela-wrap" style="max-height:none">
+            <table class="tab" style="margin:0">
+              <thead><tr><th>Coluna</th><th>Obrigatória</th><th>Descrição</th></tr></thead>
+              <tbody>
+                <tr><td><code>codigo_rubrica</code></td><td>Não</td><td>Código da rubrica (verba) no seu sistema.</td></tr>
+                <tr><td><code>descricao</code></td><td>Não</td><td>Descrição da rubrica.</td></tr>
+                <tr><td><code>natureza</code></td><td>Sim</td><td>Código da Tabela 03 (4 dígitos).</td></tr>
+                <tr><td><code>tipo</code></td><td>Não</td><td>1 provento, 2 desconto, 3 informativa, 4 informativa dedutora.</td></tr>
+                <tr><td><code>cod_inc_cp</code></td><td>Não</td><td>Incidência de INSS (00, 11, 12…).</td></tr>
+                <tr><td><code>cod_inc_irrf</code></td><td>Não</td><td>Incidência de IRRF (Tabela 21).</td></tr>
+                <tr><td><code>cod_inc_fgts</code></td><td>Não</td><td>Incidência de FGTS (00, 11, 12, 21…).</td></tr>
+                <tr><td><code>inicio_validade</code></td><td>Não</td><td>MM/AAAA. Vazio = hoje. Usado para checar a vigência da natureza e do código de IRRF.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top:12px">O validador aplica as regras do leiaute do S-1010: natureza existente e vigente, tipo válido, códigos de incidência válidos, códigos 15 e 16 de INSS só nas naturezas permitidas, código 31 de FGTS exclusivo da natureza 9253 (que também exige tipo 2) e alerta de processo para os códigos de suspensão judicial. A escolha das incidências continua sendo responsabilidade da empresa.</p>
+        </section>
+
+        <section class="card faq" id="duvidas">
+          <h2>Dúvidas frequentes</h2>
+          <details open><summary>O que é a Tabela 03 do eSocial?</summary>
+            <p>É a tabela de natureza das rubricas da folha de pagamento. Cada rubrica cadastrada no evento S-1010 precisa ser vinculada a um código dessa tabela, que diz ao governo o que aquela verba representa (salário, horas extras, férias, descontos, etc.).</p></details>
+          <details><summary>A natureza da rubrica define a incidência de INSS, IRRF e FGTS?</summary>
+            <p>Não diretamente. As incidências são informadas em campos próprios do S-1010 (codIncCP, codIncIRRF e codIncFGTS) e são de responsabilidade da empresa. A natureza é usada pelo governo para cruzar as informações e por algumas regras de validação, como a que limita os códigos 15 e 16 de INSS a certas naturezas.</p></details>
+          <details><summary>O que significam os códigos 15 e 16 de incidência de INSS?</summary>
+            <p>São bases exclusivas do segurado (mensal e 13º): valores que entram no salário de contribuição do trabalhador, mas não na base da contribuição patronal. Só são aceitos para as naturezas marcadas na Tabela 03.</p></details>
+          <details><summary>O que fazer quando uma natureza é encerrada?</summary>
+            <p>Envie uma alteração da rubrica no S-1010 com novo período de validade, vinculando a natureza substituta indicada pelo eSocial. Os períodos anteriores continuam válidos com a natureza antiga.</p></details>
+          <details><summary>Como validar o cadastro de rubricas da minha empresa?</summary>
+            <p>Exporte as rubricas com natureza, tipo e códigos de incidência para um CSV no layout desta página e importe no validador. Ele aponta naturezas inexistentes ou encerradas, códigos inválidos e combinações recusadas pelo eSocial.</p></details>
+          <p class="aviso">Conteúdo extraído da documentação técnica oficial do eSocial (gov.br/esocial). Em caso de divergência, vale o leiaute publicado pelo governo.</p>
+        </section>
+      </article>
+
+      <aside>
+        <div class="card">
+          <h2>Rubricas do Protheus em ordem?</h2>
+          <p>A dBtz revisa o <strong>cadastro de verbas do TOTVS Protheus</strong> (naturezas, incidências e identificadores de cálculo) para o eSocial, FGTS Digital e DCTFWeb fecharem sem divergência.</p>
+          <ul>
+            <li>✔ Revisão de naturezas e incidências</li>
+            <li>✔ Conciliação eSocial × DCTFWeb × FGTS</li>
+            <li>✔ Consultoria Protheus Gestão de Pessoal</li>
+          </ul>
+          <a class="btn" href="https://api.whatsapp.com/send?phone=5519999195243&amp;text=Ol%C3%A1!%20Vim%20pela%20consulta%20da%20Tabela%2003%20do%20eSocial%20e%20quero%20revisar%20minhas%20rubricas." target="_blank" rel="noopener">Quero revisar minhas rubricas</a>
+          <p style="margin-top:14px">Veja também: <a href="../AuditoriaFolha/">Auditoria de Folha</a>, <a href="../CalendarioObrigacoes/">Calendário de obrigações</a> e <a href="../CalculadoraIRRF/">IRRF</a>.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 <a href="../">dBtz Tecnologia</a> · Consultoria Protheus RH e BPO de Folha · CNPJ 68.756.891/0001-44</span>
+      <span>Tabelas extraídas do leiaute oficial do eSocial</span>
+    </div>
+  </footer>
+
+  <script src="../assets/irrf.js"></script>
+  <script src="dados.js"></script>
+  <script src="rubricas.js"></script>
+  <script src="../assets/ui.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
