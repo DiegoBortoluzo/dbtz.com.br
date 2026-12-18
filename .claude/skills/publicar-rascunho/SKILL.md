@@ -21,9 +21,9 @@ Argumento: o slug. Sem argumento, liste os rascunhos de `_rascunhos/` (título, 
    - card do `entradas.md` como primeiro item de `<div class="lista-posts">`;
    - item novo no início de `"blogPost"` do JSON-LD.
 6. `sitemap.xml`: o `<url>` novo logo depois do `<url>` de `https://dbtz.com.br/blog/`; atualize o `<lastmod>` do `/blog/` para hoje.
-7. `llms.txt`: a linha nova logo depois da linha "[Blog da dBtz]".
+7. `llms.txt`: a linha nova logo depois da linha "[Blog da dBtz]" (a lista fica do mais recente ao mais antigo). Confira que todos os artigos de `blog/*/` têm linha no `llms.txt` e `<url>` no `sitemap.xml`, e que nada em `robots.txt` bloqueia o caminho do artigo novo (deve manter `Allow: /blog/` e a linha `Sitemap:`). Inclua `robots.txt` no commit se mudar. Esses três arquivos são obrigatórios em toda publicação.
 8. Abra o artigo no navegador do app (preview) e confira que carrega sem erro no console.
-9. Commit só desses arquivos (`git add blog/<slug>/index.html blog/index.html sitemap.xml llms.txt`), mensagem em português no padrão do repositório ("Adiciona artigo sobre ...").
+9. Commit só desses arquivos (`git add blog/<slug>/index.html blog/index.html sitemap.xml llms.txt robots.txt` e os artigos que ganharam "Leia também"), mensagem em português no padrão do repositório ("Adiciona artigo sobre ...").
 10. Rode `.\deploy.ps1` (simulação) e mostre o que subiria. Só rode `.\deploy.ps1 -Enviar` depois de o Diego confirmar.
 11. Apague a pasta `_rascunhos/<slug>/` e marque o tema como "publicado" em `_rascunhos/historico.md`.
 

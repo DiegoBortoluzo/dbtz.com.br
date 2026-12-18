@@ -1,4 +1,8 @@
 User-agent: *
+# Blog: artigos sobre legislação trabalhista, folha, ponto e eSocial
+# Cada artigo novo entra no sitemap.xml e no llms.txt na publicação
+Allow: /blog/
+Allow: /llms.txt
 # Sites de clientes e modelos (não são conteúdo da dBtz)
 Disallow: /oficina/
 # Piloto do app de quadras
