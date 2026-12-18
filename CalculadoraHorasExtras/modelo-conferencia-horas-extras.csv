@@ -1,0 +1,6 @@
+identificador;nome;competencia;salario;divisor;he50;he100;he_outro_perc;he_outro_horas;noturnas;noturno_perc;he_noturnas50;periculosidade;insalubridade;feriados_extra;total_informado
+000601;Exemplo só horas extras 50%;12/2026;3.300,00;220;10:00;;;;;;;N;0;0;
+000602;Exemplo com 50% e 100%;12/2026;2.800,00;220;12:30;8:00;;;;;;N;0;0;
+000603;Exemplo noturno com periculosidade;12/2026;3.300,00;220;10:30;8:00;;;35:00;20;;S;0;0;
+000604;Exemplo insalubridade e HE noturna;12/2026;2.500,00;220;;;;;;;7:00;N;20;1;
+000605;Exemplo jornada 40h e HE 60%;12/2026;4.000,00;200;;;60;5:00;;;;N;0;0;

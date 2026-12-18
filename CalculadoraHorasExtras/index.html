@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Horas Extras, DSR e Adicional Noturno 2026 | dBtz</title>
+  <meta name="description" content="Calcule horas extras 50% e 100%, adicional noturno com hora reduzida e o DSR com os feriados do mês. Periculosidade e insalubridade na base. Conferência em lote por CSV.">
+  <meta name="keywords" content="calculadora de horas extras, cálculo hora extra, DSR sobre horas extras, adicional noturno, hora noturna reduzida, divisor 220, hora extra 50%, hora extra 100%, periculosidade, insalubridade 2026">
+  <meta name="author" content="dBtz Tecnologia">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://dbtz.com.br/CalculadoraHorasExtras/">
+  <meta name="theme-color" content="#061a3b">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="dBtz Tecnologia">
+  <meta property="og:title" content="Calculadora de Horas Extras e DSR 2026">
+  <meta property="og:description" content="Horas extras, adicional noturno com hora reduzida e DSR com feriados automáticos. Confira a folha por CSV.">
+  <meta property="og:url" content="https://dbtz.com.br/CalculadoraHorasExtras/">
+  <meta property="og:image" content="https://dbtz.com.br/logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Calculadora de Horas Extras e DSR 2026">
+  <meta name="twitter:description" content="Horas extras, adicional noturno e DSR com conferência em lote por CSV.">
+  <meta name="twitter:image" content="https://dbtz.com.br/logo.png">
+  <link rel="icon" href="../logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/ferramentas.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://dbtz.com.br/CalculadoraHorasExtras/#app",
+        "name": "Calculadora de Horas Extras, DSR e Adicional Noturno",
+        "url": "https://dbtz.com.br/CalculadoraHorasExtras/",
+        "description": "Calcula horas extras com qualquer percentual, adicional noturno com hora reduzida de 52min30s, horas extras noturnas e o DSR sobre as variáveis com os feriados nacionais do mês, com periculosidade e insalubridade no valor da hora, e confere em lote a partir de um arquivo CSV.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Qualquer navegador",
+        "inLanguage": "pt-BR",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" },
+        "featureList": [
+          "Horas extras 50%, 100% e percentual livre",
+          "Adicional noturno com hora reduzida (art. 73 da CLT)",
+          "DSR com domingos e feriados nacionais calculados automaticamente",
+          "Periculosidade e insalubridade integrando o valor da hora",
+          "Conferência em lote por CSV"
+        ],
+        "publisher": { "@id": "https://dbtz.com.br/#org" }
+      },
+      { "@type": "Organization", "@id": "https://dbtz.com.br/#org", "name": "dBtz Tecnologia", "url": "https://dbtz.com.br/", "logo": "https://dbtz.com.br/logo.png" },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "dBtz Tecnologia", "item": "https://dbtz.com.br/" },
+          { "@type": "ListItem", "position": 2, "name": "Ferramentas", "item": "https://dbtz.com.br/#ferramentas" },
+          { "@type": "ListItem", "position": 3, "name": "Calculadora de Horas Extras", "item": "https://dbtz.com.br/CalculadoraHorasExtras/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "Como calcular o valor da hora extra?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Divida o salário (com periculosidade e insalubridade, se houver) pelo divisor da jornada, que é 220 para 44 horas semanais, e multiplique pelo adicional: 1,5 para hora extra de 50% e 2 para 100%." } },
+          { "@type": "Question", "name": "Como calcular o DSR sobre horas extras?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Some as horas extras e o adicional noturno do mês, divida pelo número de dias úteis (segunda a sábado, sem feriados) e multiplique pelo número de domingos e feriados do mês (Lei 605/1949 e Súmula 172 do TST)." } },
+          { "@type": "Question", "name": "Como funciona a hora noturna reduzida?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No trabalho urbano entre 22h e 5h, cada hora noturna tem 52 minutos e 30 segundos (art. 73 da CLT). Assim, 7 horas de relógio valem 8 horas noturnas, e cada uma recebe adicional de pelo menos 20%." } },
+          { "@type": "Question", "name": "Qual divisor usar no cálculo da hora?",
+            "acceptedAnswer": { "@type": "Answer", "text": "220 para jornada de 44 horas semanais, 200 para 40 horas, 180 para 36 horas e 150 para 30 horas. Convenções coletivas e categorias como bancários podem ter divisor próprio." } },
+          { "@type": "Question", "name": "Hora extra em domingo ou feriado é 100%?",
+            "acceptedAnswer": { "@type": "Answer", "text": "O trabalho em domingo ou feriado sem folga compensatória é pago em dobro (Lei 605/1949 e Súmula 146 do TST). Muitas convenções coletivas também fixam 100% para essas horas." } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topo">
+    <div class="wrap bar">
+      <a href="../" class="brand" aria-label="dBtz Tecnologia, página inicial"><img src="../logo.png" alt="dBtz Tecnologia" width="120" height="46"></a>
+      <nav aria-label="Seções da página">
+        <a href="#calculadora">Calculadora</a>
+        <a href="#lote">Conferência em lote</a>
+        <a href="#regras">Regras</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a href="../#ferramentas" class="cta">Outras ferramentas</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="wrap">
+      <ol class="breadcrumb">
+        <li><a href="../">Início</a></li>
+        <li><a href="../#ferramentas">Ferramentas</a></li>
+        <li aria-current="page">Calculadora de Horas Extras</li>
+      </ol>
+      <h1>Calculadora de Horas Extras, DSR e Adicional Noturno</h1>
+      <p>Calcule <strong>horas extras</strong> de 50%, 100% ou qualquer percentual, o <strong>adicional noturno</strong> com a hora reduzida de 52min30s e o <strong>DSR</strong> com os domingos e feriados nacionais do mês contados automaticamente. Periculosidade e insalubridade entram no valor da hora.</p>
+      <div class="selos"><span>Feriados nacionais automáticos</span><span>Hora noturna reduzida</span><span>Conferência em lote por CSV</span><span>Dados não saem do navegador</span></div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section class="card" id="calculadora" aria-labelledby="t-calc">
+      <h2 id="t-calc">Calcular horas extras e DSR</h2>
+      <p class="sub">Horas como 10:30 ou 10,5. O resultado é atualizado enquanto você digita.</p>
+      <div class="calc">
+        <form class="form" id="form" autocomplete="off" onsubmit="return false">
+          <div class="campo">
+            <label for="cComp">Competência</label>
+            <input type="month" id="cComp" min="2023-05">
+          </div>
+          <div class="campo">
+            <label for="cSal">Salário mensal</label>
+            <div class="moeda"><input id="cSal" inputmode="decimal" placeholder="0,00"></div>
+          </div>
+          <div class="campo">
+            <label for="cDiv">Divisor (jornada)</label>
+            <select id="cDiv">
+              <option value="220">220 · 44h semanais</option>
+              <option value="200">200 · 40h semanais</option>
+              <option value="180">180 · 36h semanais</option>
+              <option value="150">150 · 30h semanais</option>
+              <option value="outro">Outro</option>
+            </select>
+          </div>
+          <div class="campo" id="wDivOutro" hidden>
+            <label for="cDivOutro">Divisor</label>
+            <input id="cDivOutro" type="number" min="1" max="400" value="220">
+          </div>
+          <div class="campo">
+            <label for="cInsal">Insalubridade</label>
+            <select id="cInsal"><option value="0">Não tem</option><option value="10">Grau mínimo (10%)</option><option value="20">Grau médio (20%)</option><option value="40">Grau máximo (40%)</option></select>
+            <small>Sobre o salário mínimo.</small>
+          </div>
+          <div class="campo">
+            <span>&nbsp;</span>
+            <label class="chk"><input type="checkbox" id="cPeric"> Periculosidade (30% do salário)</label>
+          </div>
+          <div class="campo">
+            <label for="cHe50">Horas extras 50%</label>
+            <input id="cHe50" inputmode="decimal" placeholder="0:00">
+          </div>
+          <div class="campo">
+            <label for="cHe100">Horas extras 100%</label>
+            <input id="cHe100" inputmode="decimal" placeholder="0:00">
+            <small>Domingos e feriados trabalhados.</small>
+          </div>
+          <div class="campo">
+            <label for="cOutroPerc">Outro percentual de HE (%)</label>
+            <input id="cOutroPerc" type="number" min="0" max="300" placeholder="ex.: 60">
+          </div>
+          <div class="campo">
+            <label for="cOutroHoras">Horas nesse percentual</label>
+            <input id="cOutroHoras" inputmode="decimal" placeholder="0:00">
+          </div>
+          <div class="campo">
+            <label for="cNot">Horas noturnas (relógio)</label>
+            <input id="cNot" inputmode="decimal" placeholder="0:00">
+            <label class="chk"><input type="checkbox" id="cRed"> Já estão em horas reduzidas</label>
+          </div>
+          <div class="campo">
+            <label for="cNotPerc">Adicional noturno (%)</label>
+            <input id="cNotPerc" type="number" min="0" max="100" value="20">
+            <small>20% urbano; 25% rural.</small>
+          </div>
+          <div class="campo">
+            <label for="cHeNot">Horas extras noturnas 50%</label>
+            <input id="cHeNot" inputmode="decimal" placeholder="0:00">
+            <small>Recebem o adicional noturno e o de hora extra.</small>
+          </div>
+          <div class="campo">
+            <label for="cFer">Feriados locais no mês</label>
+            <input id="cFer" type="number" min="0" max="10" value="0">
+            <small>Estaduais e municipais em dia útil.</small>
+          </div>
+          <div class="campo full">
+            <label class="chk"><input type="checkbox" id="cSab"> Sábado não é dia útil para o DSR (regra da convenção)</label>
+          </div>
+          <div class="campo full">
+            <label for="cInformado">Total da sua folha: HE + noturno + DSR (opcional, para conferir)</label>
+            <div class="moeda"><input id="cInformado" inputmode="decimal" placeholder="Deixe em branco para só calcular"></div>
+          </div>
+          <div class="acoes full">
+            <button type="button" class="btn ghost" id="btnLimpar">Limpar</button>
+            <button type="button" class="btn ghost" id="btnLink">Copiar link do cálculo</button>
+            <button type="button" class="btn ghost" id="btnImprimir">Imprimir / PDF</button>
+          </div>
+        </form>
+
+        <div class="res" id="resultado" aria-live="polite">
+          <div class="res-top">
+            <div>
+              <div class="rot">Horas extras + noturno + DSR</div>
+              <div class="valor" id="rValor">R$ 0,00</div>
+              <div class="efetiva" id="rSub">Preencha o salário</div>
+            </div>
+          </div>
+          <div id="rStatus"></div>
+          <table class="trct" id="rTrct"></table>
+          <div class="info-cards" id="rCards"></div>
+          <details class="memoria" id="rMemoria"><summary>Memória de cálculo</summary><ol id="rPassos"></ol></details>
+          <p class="aviso">Ferramenta de apoio. Convenções coletivas podem prever percentuais, divisores e regras de DSR diferentes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="lote" aria-labelledby="t-lote">
+      <h2 id="t-lote">Conferência em lote (CSV)</h2>
+      <p class="sub">Importe uma planilha com um funcionário por linha: a calculadora refaz horas extras, noturno e DSR, compara com o total da sua folha e aponta a causa provável das diferenças.</p>
+      <div class="aviso-lgpd"><strong>Seus dados não saem deste computador.</strong> O arquivo é lido e processado apenas no seu navegador; nada é enviado a servidor.</div>
+      <div class="acoes" style="margin-bottom:14px">
+        <a class="btn" href="modelo-conferencia-horas-extras.csv" download>Baixar modelo do CSV</a>
+        <button type="button" class="btn ghost" id="btnExemploLote">Carregar exemplo</button>
+        <a class="btn ghost" href="#layout-csv">Ver layout das colunas</a>
+      </div>
+      <label class="dropzone" id="dropzone">
+        <input type="file" id="inputCsv" accept=".csv,.txt,text/csv" hidden>
+        <strong>Arraste o arquivo CSV aqui ou clique para escolher</strong>
+        <span>Separador ponto e vírgula ou vírgula · horas como 10:30 ou 10,5 · valores como 1.234,56</span>
+      </label>
+      <div class="lote-opcoes">
+        <div class="campo"><label for="lTol">Tolerância (R$)</label><input id="lTol" type="number" min="0" step="0.01" value="0.05"></div>
+        <div class="campo"><label for="lComp">Competência padrão</label><input type="month" id="lComp" min="2023-05"><small>Usada quando a coluna vier vazia.</small></div>
+      </div>
+      <div id="loteResultado" hidden>
+        <p id="loteArquivo" class="aviso" style="margin:0"></p>
+        <div class="resumo" id="loteResumo"></div>
+        <div class="barra-lote">
+          <div class="acoes">
+            <input type="search" id="loteBusca" placeholder="Buscar identificador ou nome" style="width:240px" aria-label="Buscar no lote">
+            <label class="chk"><input type="checkbox" id="loteSoDiv"> Só divergências e erros</label>
+          </div>
+          <button type="button" class="btn ghost" id="btnExportar">Exportar resultado (CSV)</button>
+        </div>
+        <div class="tabela-wrap"><table class="grade" id="loteGrade"></table></div>
+      </div>
+    </section>
+
+    <div class="conteudo">
+      <article>
+        <section class="card" id="regras">
+          <h2>Regras das horas extras e do adicional noturno</h2>
+          <div class="tabela-wrap" style="max-height:none">
+          <table class="tab" style="margin:0">
+            <thead><tr><th>Regra</th><th>Como funciona</th><th>Base legal</th></tr></thead>
+            <tbody>
+              <tr><td>Adicional de hora extra</td><td>No mínimo 50% sobre a hora normal.</td><td>CF, art. 7º, XVI</td></tr>
+              <tr><td>Limite diário</td><td>Até 2 horas extras por dia, salvo exceções legais.</td><td>CLT, art. 59</td></tr>
+              <tr><td>Domingos e feriados</td><td>Trabalho sem folga compensatória é pago em dobro.</td><td>Lei 605/1949, Súmula 146 TST</td></tr>
+              <tr><td>Horário noturno urbano</td><td>Das 22h às 5h, adicional de 20% e hora de 52min30s.</td><td>CLT, art. 73</td></tr>
+              <tr><td>Horário noturno rural</td><td>Lavoura 21h–5h, pecuária 20h–4h, adicional de 25%, hora de 60 minutos.</td><td>Lei 5.889/1973, art. 7º</td></tr>
+              <tr><td>Base da hora</td><td>Periculosidade e insalubridade integram o valor da hora extra.</td><td>Súmula 132 e OJ 47 SDI-1 TST</td></tr>
+              <tr><td>DSR sobre variáveis</td><td>Horas extras e adicional noturno habituais refletem no repouso remunerado.</td><td>Lei 605/1949, Súmula 172 TST</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <h3 id="divisores">Divisores por jornada</h3>
+          <table class="tab">
+            <thead><tr><th>Jornada semanal</th><th class="c">Divisor</th></tr></thead>
+            <tbody><tr><td>44 horas</td><td class="c">220</td></tr><tr><td>40 horas</td><td class="c">200</td></tr><tr><td>36 horas</td><td class="c">180</td></tr><tr><td>30 horas</td><td class="c">150</td></tr></tbody>
+          </table>
+        </section>
+
+        <section class="card" id="como-calcular">
+          <h2>Como calcular horas extras e DSR</h2>
+          <ol>
+            <li><strong>Valor da hora:</strong> (salário + periculosidade + insalubridade) ÷ divisor.</li>
+            <li><strong>Hora extra:</strong> valor da hora × (1 + percentual) × quantidade de horas.</li>
+            <li><strong>Adicional noturno:</strong> horas de relógio × 60 ÷ 52,5 = horas reduzidas; × valor da hora × 20%.</li>
+            <li><strong>DSR:</strong> (horas extras + adicional noturno) ÷ dias úteis do mês × (domingos + feriados).</li>
+          </ol>
+          <h3>Exemplo: salário de R$ 3.300,00, divisor 220, 10 horas extras de 50% em dezembro/2026</h3>
+          <div class="formula">
+            Valor da hora: 3.300,00 ÷ 220 = R$ 15,00 → hora extra 50% = R$ 22,50<br>
+            Horas extras: 10 × 22,50 = R$ 225,00<br>
+            Dezembro/2026: 26 dias úteis, 4 domingos e 1 feriado (Natal) → DSR = 225,00 ÷ 26 × 5 = R$ 43,27<br>
+            <strong>Total: R$ 268,27</strong>
+          </div>
+          <p><button type="button" class="link" id="btnExemploCalc">Abrir este exemplo na calculadora</button></p>
+          <h3>Feriados nacionais considerados</h3>
+          <p id="listaFeriados">1º de janeiro, Sexta-feira da Paixão, 21 de abril, 1º de maio, 7 de setembro, 12 de outubro, 2 de novembro, 15 de novembro, 20 de novembro (desde 2024) e 25 de dezembro. Feriados estaduais e municipais você informa no campo próprio.</p>
+        </section>
+
+        <section class="card" id="layout-csv">
+          <h2>Layout do CSV para conferência em lote</h2>
+          <p>Primeira linha com o cabeçalho abaixo (maiúsculas, acentos e ordem não importam). Separador ponto e vírgula ou vírgula. <a href="modelo-conferencia-horas-extras.csv" download>Baixe o modelo pronto</a>.</p>
+          <div class="tabela-wrap" style="max-height:none">
+            <table class="tab" style="margin:0">
+              <thead><tr><th>Coluna</th><th>Obrigatória</th><th>Formato</th><th>Descrição</th></tr></thead>
+              <tbody>
+                <tr><td><code>identificador</code></td><td>Não</td><td>Texto</td><td>Matrícula, CPF ou outro código.</td></tr>
+                <tr><td><code>nome</code></td><td>Não</td><td>Texto</td><td>Nome do funcionário.</td></tr>
+                <tr><td><code>competencia</code></td><td>Sim*</td><td>MM/AAAA</td><td>Mês das horas. *Pode ficar vazia com a competência padrão.</td></tr>
+                <tr><td><code>salario</code></td><td>Sim</td><td>Valor</td><td>Salário mensal.</td></tr>
+                <tr><td><code>divisor</code></td><td>Não</td><td>Inteiro</td><td>Divisor da jornada. Vazio = 220.</td></tr>
+                <tr><td><code>he50</code> · <code>he100</code></td><td>Não</td><td>Horas</td><td>Horas extras de 50% e de 100%.</td></tr>
+                <tr><td><code>he_outro_perc</code> · <code>he_outro_horas</code></td><td>Não</td><td>% e horas</td><td>Horas extras com outro percentual.</td></tr>
+                <tr><td><code>noturnas</code></td><td>Não</td><td>Horas</td><td>Horas noturnas de relógio (convertidas para reduzidas).</td></tr>
+                <tr><td><code>noturno_perc</code></td><td>Não</td><td>%</td><td>Percentual do adicional noturno. Vazio = 20.</td></tr>
+                <tr><td><code>he_noturnas50</code></td><td>Não</td><td>Horas</td><td>Horas extras noturnas de 50% (relógio).</td></tr>
+                <tr><td><code>periculosidade</code></td><td>Não</td><td>S ou N</td><td>Recebe periculosidade de 30%.</td></tr>
+                <tr><td><code>insalubridade</code></td><td>Não</td><td>0, 10, 20 ou 40</td><td>Grau de insalubridade (% do salário mínimo).</td></tr>
+                <tr><td><code>feriados_extra</code></td><td>Não</td><td>Inteiro</td><td>Feriados estaduais e municipais em dia útil no mês.</td></tr>
+                <tr><td><code>total_informado</code></td><td>Não</td><td>Valor</td><td>Horas extras + noturno + DSR da sua folha. Se preenchido, a linha é conferida.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top:12px">Nas divergências, a calculadora testa as causas mais comuns: DSR não calculado, divisor diferente, hora noturna sem redução, adicionais fora do valor da hora, sábado tratado como não útil e feriados fora do DSR.</p>
+        </section>
+
+        <section class="card faq" id="duvidas">
+          <h2>Dúvidas frequentes</h2>
+          <details open><summary>Como calcular o valor da hora extra?</summary>
+            <p>Divida o salário (com periculosidade e insalubridade, se houver) pelo divisor da jornada, que é 220 para 44 horas semanais, e multiplique pelo adicional: 1,5 para hora extra de 50% e 2 para 100%.</p></details>
+          <details><summary>Como calcular o DSR sobre horas extras?</summary>
+            <p>Some as horas extras e o adicional noturno do mês, divida pelo número de dias úteis (segunda a sábado, sem feriados) e multiplique pelo número de domingos e feriados do mês (Lei 605/1949 e Súmula 172 do TST).</p></details>
+          <details><summary>Como funciona a hora noturna reduzida?</summary>
+            <p>No trabalho urbano entre 22h e 5h, cada hora noturna tem 52 minutos e 30 segundos (art. 73 da CLT). Assim, 7 horas de relógio valem 8 horas noturnas, e cada uma recebe adicional de pelo menos 20%.</p></details>
+          <details><summary>Qual divisor usar no cálculo da hora?</summary>
+            <p>220 para jornada de 44 horas semanais, 200 para 40 horas, 180 para 36 horas e 150 para 30 horas. Convenções coletivas e categorias como bancários podem ter divisor próprio.</p></details>
+          <details><summary>Hora extra em domingo ou feriado é 100%?</summary>
+            <p>O trabalho em domingo ou feriado sem folga compensatória é pago em dobro (Lei 605/1949 e Súmula 146 do TST). Muitas convenções coletivas também fixam 100% para essas horas.</p></details>
+          <p class="aviso">Ferramenta de apoio à conferência. Não substitui a análise do profissional responsável.</p>
+        </section>
+      </article>
+
+      <aside>
+        <div class="card">
+          <h2>Ponto eletrônico no Protheus?</h2>
+          <p>A dBtz é especialista em <strong>TOTVS Protheus Ponto Eletrônico</strong>: parametrização de eventos, horas extras, banco de horas e integração com a folha.</p>
+          <ul>
+            <li>✔ Configuração de eventos e verbas</li>
+            <li>✔ Apuração e conferência do ponto</li>
+            <li>✔ BPO de folha e ponto</li>
+          </ul>
+          <a class="btn" href="https://api.whatsapp.com/send?phone=5519999195243&amp;text=Ol%C3%A1!%20Vim%20pela%20Calculadora%20de%20Horas%20Extras." target="_blank" rel="noopener">Falar com a dBtz</a>
+          <p style="margin-top:14px">Veja também: <a href="../CalculadoraSalarioLiquido/">Salário líquido</a>, <a href="../CalculadoraFerias/">Férias</a> e <a href="../CalculadoraRescisao/">Rescisão</a>.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 <a href="../">dBtz Tecnologia</a> · Consultoria Protheus RH e BPO de Folha · CNPJ 68.756.891/0001-44</span>
+      <span>Tabelas atualizadas em dezembro/2026</span>
+    </div>
+  </footer>
+
+  <script src="../assets/irrf.js"></script>
+  <script src="../assets/horasextras.js"></script>
+  <script src="../assets/ui.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
