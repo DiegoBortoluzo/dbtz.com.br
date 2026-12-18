@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Amigo Secreto da Família 🎁</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(160deg, #061a3b 0%, #0b3a5c 55%, #009490 100%);
+            color: #fff; padding: 24px;
+        }
+        .card {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.18);
+            border-radius: 20px; padding: 40px 28px;
+            max-width: 440px; width: 100%; text-align: center;
+            backdrop-filter: blur(6px);
+        }
+        .emoji { font-size: 56px; line-height: 1; margin-bottom: 16px; }
+        h1 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+        .familia { font-size: 17px; opacity: .9; margin-bottom: 28px; }
+        .label { font-size: 15px; opacity: .85; margin-bottom: 10px; }
+        .nome {
+            font-size: 40px; font-weight: 800; letter-spacing: .5px;
+            background: #fff; color: #061a3b; border-radius: 14px;
+            padding: 18px 12px; margin-bottom: 24px;
+        }
+        .oculto { filter: blur(14px); user-select: none; }
+        button {
+            font: inherit; font-weight: 600; font-size: 16px;
+            background: #ffcc33; color: #061a3b; border: 0; border-radius: 999px;
+            padding: 14px 28px; cursor: pointer;
+        }
+        button:hover { background: #ffd95e; }
+        .dica { font-size: 13px; opacity: .7; margin-top: 18px; }
+        .erro { font-size: 16px; opacity: .9; }
+        [hidden] { display: none !important; }
+    </style>
+</head>
+<body>
+<main class="card">
+    <div id="carregando">Abrindo seu sorteio…</div>
+
+    <div id="ok" hidden>
+        <div class="emoji">🎁</div>
+        <h1>Amigo Secreto da Família</h1>
+        <p class="familia" id="familia"></p>
+        <p class="label">Vocês vão presentear:</p>
+        <div class="nome oculto" id="crianca">••••••</div>
+        <button id="revelar" type="button">Revelar o nome</button>
+        <p class="dica">Psiu! É segredo até o dia da troca de presentes 🤫</p>
+    </div>
+
+    <div id="falha" hidden>
+        <div class="emoji">🔒</div>
+        <p class="erro">Link inválido ou incompleto.<br>Confira se copiou o link inteiro.</p>
+    </div>
+</main>
+
+<script src="dados.js"></script>
+<script>
+(async function () {
+    const $ = (id) => document.getElementById(id);
+    const falhar = () => { $('carregando').hidden = true; $('falha').hidden = false; };
+
+    const b64 = (s) => {
+        s = s.replace(/-/g, '+').replace(/_/g, '/');
+        while (s.length % 4) s += '=';
+        return Uint8Array.from(atob(s), c => c.charCodeAt(0));
+    };
+    const hex = (buf) => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+
+    try {
+        const token = location.hash.slice(1);
+        if (!token || !window.SORTEIO) return falhar();
+        const chave = b64(token);
+
+        // id público = SHA-256("id:" + token); chave AES = SHA-256("key:" + token)
+        const enc = new TextEncoder();
+        const id = hex(await crypto.subtle.digest('SHA-256', enc.encode('id:' + token)));
+        const reg = window.SORTEIO[id];
+        if (!reg || chave.length < 16) return falhar();
+
+        const keyRaw = await crypto.subtle.digest('SHA-256', enc.encode('key:' + token));
+        const key = await crypto.subtle.importKey('raw', keyRaw, 'AES-GCM', false, ['decrypt']);
+        const plano = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(reg.iv) }, key, b64(reg.ct));
+        const { familia, crianca } = JSON.parse(new TextDecoder().decode(plano));
+
+        $('familia').textContent = 'Família ' + familia;
+        $('revelar').onclick = () => {
+            $('crianca').textContent = crianca;
+            $('crianca').classList.remove('oculto');
+            $('revelar').hidden = true;
+        };
+        $('carregando').hidden = true;
+        $('ok').hidden = false;
+    } catch (e) {
+        falhar();
+    }
+})();
+</script>
+</body>
+</html>
