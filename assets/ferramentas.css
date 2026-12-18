@@ -182,3 +182,19 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   .card { box-shadow: none; }
   details.memoria[open] summary ~ * { display: block; }
 }
+
+/* ---------- Componentes compartilhados (rescisão e demais ferramentas) ---------- */
+.trct { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14px; }
+.trct th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); padding: 10px 0 4px; border-bottom: 2px solid var(--line); }
+.trct td { padding: 6px 0; border-bottom: 1px dashed var(--line); vertical-align: top; }
+.trct td.ref { color: var(--muted); font-size: 12.5px; padding: 6px 8px; white-space: nowrap; }
+.trct td.v { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.trct tr.desc td.v { color: var(--div); }
+.trct tr.total td { font-weight: 700; color: var(--primary); border-bottom: 0; border-top: 2px solid var(--line); }
+.info-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 14px; }
+.info-cards div { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: #fff; font-size: 12.5px; color: var(--muted); }
+.info-cards b { display: block; font-size: 15px; color: var(--primary); }
+.alertas { margin-top: 12px; display: grid; gap: 6px; }
+.alertas p { background: var(--warn-bg); color: var(--warn); border-radius: 6px; padding: 8px 10px; font-size: 13px; }
+.campo[hidden] { display: none; }
+.tab td.c, .tab th.c { text-align: center; }

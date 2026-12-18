@@ -1,0 +1,6 @@
+identificador;nome;admissao;desligamento;tipo;aviso;salario;medias;variaveis_mes;ferias_vencidas;ferias_vencidas_dobro;faltas;dependentes;adiantamento_13;saldo_fgts;outros_descontos;termino_previsto;liquido_informado
+000201;Exemplo sem justa causa;10/03/2021;15/12/2026;SEM_JUSTA;INDENIZADO;4.000,00;0,00;0,00;0;0;0;1;2.000,00;;0,00;;
+000202;Exemplo pedido de demissão;10/03/2021;15/12/2026;PEDIDO;TRABALHADO;4.000,00;0,00;0,00;0;0;0;0;0,00;;0,00;;
+000203;Exemplo acordo 484-A;01/01/2020;30/06/2026;ACORDO;INDENIZADO;8.000,00;0,00;0,00;1;0;0;0;0,00;40.000,00;0,00;;
+000204;Exemplo término de experiência;01/09/2026;29/11/2026;TERMINO;;2.500,00;0,00;0,00;0;0;0;0;0,00;;0,00;;
+000205;Exemplo art. 479;01/10/2026;14/11/2026;ANTECIPADA_EMPREGADOR;;3.000,00;0,00;0,00;0;0;0;0;0,00;;0,00;29/11/2026;
