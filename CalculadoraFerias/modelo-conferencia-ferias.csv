@@ -1,0 +1,5 @@
+identificador;nome;inicio;dias;abono;salario;medias;dependentes;pensao_alimenticia;adiantamento_13;dobro;faltas;liquido_informado
+000301;Exemplo 30 dias;14/12/2026;30;N;6.000,00;0,00;1;0,00;N;N;0;
+000302;Exemplo com abono pecuniário;11/01/2027;20;S;7.500,00;0,00;0;0,00;N;N;0;
+000303;Exemplo com médias e 13º;01/02/2027;30;N;3.800,00;650,00;0;0,00;S;N;0;
+000304;Exemplo fracionada com faltas;08/03/2027;14;N;4.100,00;0,00;0;0,00;N;N;8;

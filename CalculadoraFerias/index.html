@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Férias 2026 com Abono e 1/3 | DBTZ</title>
+  <meta name="description" content="Calcule as férias CLT 2026: 1/3 constitucional, abono pecuniário, adiantamento do 13º, INSS e IRRF, com datas de pagamento e retorno. Confira vários recibos por CSV.">
+  <meta name="keywords" content="calculadora de férias, cálculo de férias, férias 2026, abono pecuniário, vender férias, 1/3 de férias, férias em dobro, IRRF férias, INSS férias, recibo de férias">
+  <meta name="author" content="DBTZ Tecnologia">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://dbtz.com.br/CalculadoraFerias/">
+  <meta name="theme-color" content="#061a3b">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="DBTZ Tecnologia">
+  <meta property="og:title" content="Calculadora de Férias 2026">
+  <meta property="og:description" content="Férias com 1/3, abono pecuniário, adiantamento do 13º, INSS e IRRF 2026, datas de pagamento e conferência em lote por CSV.">
+  <meta property="og:url" content="https://dbtz.com.br/CalculadoraFerias/">
+  <meta property="og:image" content="https://dbtz.com.br/logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Calculadora de Férias 2026">
+  <meta name="twitter:description" content="Férias com 1/3, abono, INSS e IRRF 2026, com conferência em lote por CSV.">
+  <meta name="twitter:image" content="https://dbtz.com.br/logo.png">
+  <link rel="icon" href="../logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/ferramentas.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://dbtz.com.br/CalculadoraFerias/#app",
+        "name": "Calculadora de Férias 2026",
+        "url": "https://dbtz.com.br/CalculadoraFerias/",
+        "description": "Calcula o recibo de férias CLT com 1/3 constitucional, abono pecuniário, adiantamento do 13º, INSS e IRRF 2026, datas de pagamento e retorno, e confere recibos em lote a partir de um arquivo CSV.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Qualquer navegador",
+        "inLanguage": "pt-BR",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" },
+        "featureList": [
+          "Férias com 1/3 constitucional, simples ou em dobro",
+          "Abono pecuniário (venda de 1/3) isento de INSS e IRRF",
+          "Adiantamento do 13º junto com as férias",
+          "INSS e IRRF 2026 com a redução da Lei 15.270/2025",
+          "Datas de comunicação, pagamento e retorno, e divisão por mês",
+          "Conferência de recibos de férias em lote por CSV"
+        ],
+        "publisher": { "@id": "https://dbtz.com.br/#org" }
+      },
+      { "@type": "Organization", "@id": "https://dbtz.com.br/#org", "name": "DBTZ Tecnologia", "url": "https://dbtz.com.br/", "logo": "https://dbtz.com.br/logo.png" },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "DBTZ Tecnologia", "item": "https://dbtz.com.br/" },
+          { "@type": "ListItem", "position": 2, "name": "Ferramentas", "item": "https://dbtz.com.br/#ferramentas" },
+          { "@type": "ListItem", "position": 3, "name": "Calculadora de Férias", "item": "https://dbtz.com.br/CalculadoraFerias/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "Quando as férias devem ser pagas?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Até 2 dias antes do início das férias (art. 145 da CLT), junto com o 1/3 constitucional e o abono pecuniário, se houver. A comunicação ao empregado deve ser feita com pelo menos 30 dias de antecedência (art. 135)." } },
+          { "@type": "Question", "name": "Como funciona o abono pecuniário (vender férias)?",
+            "acceptedAnswer": { "@type": "Answer", "text": "O empregado pode converter 1/3 das férias em dinheiro, normalmente 10 de 30 dias (art. 143 da CLT), pedindo até 15 dias antes do fim do período aquisitivo. O abono e o 1/3 sobre ele não têm desconto de INSS nem de imposto de renda e não entram no FGTS." } },
+          { "@type": "Question", "name": "Posso dividir as férias em mais de um período?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Sim, com a concordância do empregado, em até 3 períodos: um deles com pelo menos 14 dias corridos e os demais com pelo menos 5 dias cada (art. 134, § 1º, da CLT)." } },
+          { "@type": "Question", "name": "Em que dia as férias não podem começar?",
+            "acceptedAnswer": { "@type": "Answer", "text": "As férias não podem começar nos 2 dias que antecedem um feriado ou o dia de repouso semanal remunerado (art. 134, § 3º). Para quem descansa aos domingos, isso impede o início na sexta e no sábado." } },
+          { "@type": "Question", "name": "Faltas diminuem as férias?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Sim. Pelo art. 130 da CLT, até 5 faltas injustificadas no período aquisitivo mantêm 30 dias; de 6 a 14 dão 24 dias; de 15 a 23, 18 dias; de 24 a 32, 12 dias; acima de 32 faltas o empregado perde o direito às férias daquele período." } },
+          { "@type": "Question", "name": "Quando as férias são pagas em dobro?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Quando a empresa não concede as férias nos 12 meses seguintes ao fim do período aquisitivo (art. 137 da CLT). Nesse caso a remuneração das férias, com o 1/3, é paga em dobro." } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topo">
+    <div class="wrap bar">
+      <a href="../" class="brand" aria-label="DBTZ Tecnologia, página inicial"><img src="../logo.png" alt="DBTZ Tecnologia" width="120" height="46"></a>
+      <nav aria-label="Seções da página">
+        <a href="#calculadora">Calculadora</a>
+        <a href="#lote">Conferência em lote</a>
+        <a href="#regras">Regras e prazos</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a href="../#ferramentas" class="cta">Outras ferramentas</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="wrap">
+      <ol class="breadcrumb">
+        <li><a href="../">Início</a></li>
+        <li><a href="../#ferramentas">Ferramentas</a></li>
+        <li aria-current="page">Calculadora de Férias</li>
+      </ol>
+      <h1>Calculadora de Férias 2026</h1>
+      <p>Calcule o recibo de férias com <strong>1/3 constitucional</strong>, <strong>abono pecuniário</strong> (venda de 10 dias), adiantamento do 13º e os descontos de INSS e IRRF 2026, com as datas de pagamento e retorno. Informe o líquido do seu recibo para conferir, ou importe um CSV com vários.</p>
+      <div class="selos"><span>Abono isento de INSS e IR</span><span>Datas e prazos da CLT</span><span>Conferência em lote por CSV</span><span>Dados não saem do navegador</span></div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section class="card" id="calculadora" aria-labelledby="t-calc">
+      <h2 id="t-calc">Calcular as férias</h2>
+      <p class="sub">O resultado é atualizado enquanto você digita.</p>
+      <div class="calc">
+        <form class="form" id="form" autocomplete="off" onsubmit="return false">
+          <div class="campo">
+            <label for="cIni">Início das férias</label>
+            <input type="date" id="cIni" required>
+          </div>
+          <div class="campo">
+            <label for="cDias">Dias de férias</label>
+            <input type="number" id="cDias" min="5" max="30" value="30">
+            <small>Mínimo de 5 dias por período.</small>
+          </div>
+          <div class="campo full">
+            <label class="chk"><input type="checkbox" id="cAbono"> Vender 1/3 das férias (abono pecuniário)</label>
+            <label class="chk"><input type="checkbox" id="cAdiant"> Receber a 1ª parcela do 13º junto</label>
+            <label class="chk"><input type="checkbox" id="cDobro"> Férias em dobro (concedidas fora do prazo)</label>
+          </div>
+          <div class="campo">
+            <label for="cSal">Salário mensal</label>
+            <div class="moeda"><input id="cSal" inputmode="decimal" placeholder="0,00"></div>
+          </div>
+          <div class="campo">
+            <label for="cMedias">Média de variáveis</label>
+            <div class="moeda"><input id="cMedias" inputmode="decimal" placeholder="0,00"></div>
+            <small>Média de horas extras, comissões e adicionais do período aquisitivo.</small>
+          </div>
+          <div class="campo">
+            <label for="cFaltas">Faltas injustificadas</label>
+            <input id="cFaltas" type="number" min="0" max="365" value="0">
+            <small>No período aquisitivo (art. 130).</small>
+          </div>
+          <div class="campo">
+            <label for="cDep">Dependentes para IR</label>
+            <input id="cDep" type="number" min="0" max="30" value="0">
+          </div>
+          <div class="campo full">
+            <label for="cPensao">Pensão alimentícia descontada nas férias</label>
+            <div class="moeda"><input id="cPensao" inputmode="decimal" placeholder="0,00"></div>
+          </div>
+          <div class="campo full">
+            <label for="cInformado">Líquido do seu recibo de férias (opcional, para conferir)</label>
+            <div class="moeda"><input id="cInformado" inputmode="decimal" placeholder="Deixe em branco para só calcular"></div>
+          </div>
+          <div class="acoes full">
+            <button type="button" class="btn ghost" id="btnLimpar">Limpar</button>
+            <button type="button" class="btn ghost" id="btnLink">Copiar link do cálculo</button>
+            <button type="button" class="btn ghost" id="btnImprimir">Imprimir / PDF</button>
+          </div>
+        </form>
+
+        <div class="res" id="resultado" aria-live="polite">
+          <div class="res-top">
+            <div>
+              <div class="rot">Líquido do recibo de férias</div>
+              <div class="valor" id="rValor">R$ 0,00</div>
+              <div class="efetiva" id="rSub">Preencha o início e o salário</div>
+            </div>
+          </div>
+          <div id="rStatus"></div>
+          <table class="trct" id="rTrct"></table>
+          <div class="info-cards" id="rCards"></div>
+          <div class="alertas" id="rAlertas"></div>
+          <details class="memoria" id="rMemoria"><summary>Memória de cálculo</summary><ol id="rPassos"></ol></details>
+          <p class="aviso">Ferramenta de apoio. Convenções coletivas e a forma de apurar as médias podem alterar os valores.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="lote" aria-labelledby="t-lote">
+      <h2 id="t-lote">Conferência de férias em lote (CSV)</h2>
+      <p class="sub">Importe uma planilha com um recibo de férias por linha: a calculadora refaz cada um, compara com o líquido do seu sistema e aponta a causa provável das diferenças.</p>
+      <div class="aviso-lgpd"><strong>Seus dados não saem deste computador.</strong> O arquivo é lido e processado apenas no seu navegador; nada é enviado a servidor.</div>
+      <div class="acoes" style="margin-bottom:14px">
+        <a class="btn" href="modelo-conferencia-ferias.csv" download>Baixar modelo do CSV</a>
+        <button type="button" class="btn ghost" id="btnExemploLote">Carregar exemplo</button>
+        <a class="btn ghost" href="#layout-csv">Ver layout das colunas</a>
+      </div>
+      <label class="dropzone" id="dropzone">
+        <input type="file" id="inputCsv" accept=".csv,.txt,text/csv" hidden>
+        <strong>Arraste o arquivo CSV aqui ou clique para escolher</strong>
+        <span>Separador ponto e vírgula ou vírgula · datas DD/MM/AAAA · valores como 1.234,56</span>
+      </label>
+      <div class="lote-opcoes">
+        <div class="campo"><label for="lTol">Tolerância (R$)</label><input id="lTol" type="number" min="0" step="0.01" value="0.05"></div>
+      </div>
+      <div id="loteResultado" hidden>
+        <p id="loteArquivo" class="aviso" style="margin:0"></p>
+        <div class="resumo" id="loteResumo"></div>
+        <div class="barra-lote">
+          <div class="acoes">
+            <input type="search" id="loteBusca" placeholder="Buscar identificador ou nome" style="width:240px" aria-label="Buscar no lote">
+            <label class="chk"><input type="checkbox" id="loteSoDiv"> Só divergências e erros</label>
+          </div>
+          <button type="button" class="btn ghost" id="btnExportar">Exportar resultado (CSV)</button>
+        </div>
+        <div class="tabela-wrap"><table class="grade" id="loteGrade"></table></div>
+      </div>
+    </section>
+
+    <div class="conteudo">
+      <article>
+        <section class="card" id="regras">
+          <h2>Regras e prazos das férias na CLT</h2>
+          <div class="tabela-wrap" style="max-height:none">
+          <table class="tab" style="margin:0">
+            <thead><tr><th>Regra</th><th>Como funciona</th><th>Base legal</th></tr></thead>
+            <tbody>
+              <tr><td>Período aquisitivo</td><td>A cada 12 meses de trabalho o empregado adquire direito a férias.</td><td>Art. 130</td></tr>
+              <tr><td>Período concessivo</td><td>A empresa tem os 12 meses seguintes para conceder; depois disso, paga em dobro.</td><td>Arts. 134 e 137</td></tr>
+              <tr><td>Comunicação</td><td>Por escrito, com no mínimo 30 dias de antecedência.</td><td>Art. 135</td></tr>
+              <tr><td>Pagamento</td><td>Até 2 dias antes do início das férias.</td><td>Art. 145</td></tr>
+              <tr><td>Fracionamento</td><td>Até 3 períodos: um com 14 dias ou mais e os demais com pelo menos 5 dias.</td><td>Art. 134, § 1º</td></tr>
+              <tr><td>Início</td><td>Não pode ser nos 2 dias que antecedem feriado ou o repouso semanal.</td><td>Art. 134, § 3º</td></tr>
+              <tr><td>Abono pecuniário</td><td>Venda de 1/3 das férias, pedida até 15 dias antes do fim do período aquisitivo.</td><td>Art. 143</td></tr>
+            </tbody>
+          </table>
+          </div>
+
+          <h3 id="faltas-ferias">Faltas e dias de férias (art. 130)</h3>
+          <table class="tab">
+            <thead><tr><th>Faltas injustificadas no período aquisitivo</th><th class="c">Dias de férias</th></tr></thead>
+            <tbody>
+              <tr><td>Até 5</td><td class="c">30</td></tr>
+              <tr><td>De 6 a 14</td><td class="c">24</td></tr>
+              <tr><td>De 15 a 23</td><td class="c">18</td></tr>
+              <tr><td>De 24 a 32</td><td class="c">12</td></tr>
+              <tr><td>Mais de 32</td><td class="c">Perde o direito</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="card" id="como-calcular">
+          <h2>Como calcular as férias</h2>
+          <ol>
+            <li><strong>Remuneração:</strong> salário + média das variáveis (horas extras, comissões, adicionais).</li>
+            <li><strong>Férias:</strong> remuneração ÷ 30 × dias de férias.</li>
+            <li><strong>1/3 constitucional:</strong> um terço do valor das férias.</li>
+            <li><strong>Abono pecuniário:</strong> remuneração ÷ 30 × dias vendidos, mais 1/3 sobre esse valor.</li>
+            <li><strong>INSS e IRRF:</strong> calculados sobre férias + 1/3, separados do salário do mês. Abono e 1/3 do abono são isentos.</li>
+          </ol>
+          <h3>Exemplo: salário de R$ 6.000,00, 30 dias, 1 dependente (dezembro/2026)</h3>
+          <div class="formula">
+            Férias: R$ 6.000,00 · 1/3: R$ 2.000,00 · Total tributável: R$ 8.000,00<br>
+            INSS (tabela 2026): R$ 921,51<br>
+            Base do IR: 8.000,00 − 921,51 − 189,59 = R$ 6.888,90 → 6.888,90 × 27,5% − 908,73 = R$ 985,72 (acima de R$ 7.350, sem redução)<br>
+            <strong>Líquido: 8.000,00 − 921,51 − 985,72 = R$ 6.092,77</strong>
+          </div>
+          <p><button type="button" class="link" id="btnExemploCalc">Abrir este exemplo na calculadora</button></p>
+          <h3>Onde incidem INSS, IRRF e FGTS</h3>
+          <table class="tab">
+            <thead><tr><th>Verba</th><th class="c">INSS</th><th class="c">IRRF</th><th class="c">FGTS</th></tr></thead>
+            <tbody>
+              <tr><td>Férias gozadas + 1/3</td><td class="c">Sim</td><td class="c">Sim (separado do salário)</td><td class="c">Sim</td></tr>
+              <tr><td>Abono pecuniário + 1/3</td><td class="c">Não</td><td class="c">Não</td><td class="c">Não</td></tr>
+              <tr><td>Adiantamento do 13º</td><td class="c">Só em dezembro</td><td class="c">Só em dezembro</td><td class="c">Sim</td></tr>
+            </tbody>
+          </table>
+          <p>Quando as férias atravessam o mês, o INSS e o FGTS são apurados na competência de cada mês, proporcionalmente aos dias. A calculadora mostra essa divisão, útil para conferir a folha (no Protheus, as verbas de férias do mês seguinte).</p>
+        </section>
+
+        <section class="card" id="layout-csv">
+          <h2>Layout do CSV para conferência em lote</h2>
+          <p>Primeira linha com o cabeçalho abaixo (maiúsculas, acentos e ordem não importam). Separador ponto e vírgula ou vírgula. <a href="modelo-conferencia-ferias.csv" download>Baixe o modelo pronto</a>.</p>
+          <div class="tabela-wrap" style="max-height:none">
+            <table class="tab" style="margin:0">
+              <thead><tr><th>Coluna</th><th>Obrigatória</th><th>Formato</th><th>Descrição</th></tr></thead>
+              <tbody>
+                <tr><td><code>identificador</code></td><td>Não</td><td>Texto</td><td>Matrícula, CPF ou outro código.</td></tr>
+                <tr><td><code>nome</code></td><td>Não</td><td>Texto</td><td>Nome do funcionário.</td></tr>
+                <tr><td><code>inicio</code></td><td>Sim</td><td>DD/MM/AAAA</td><td>Início das férias (a partir de 05/2023).</td></tr>
+                <tr><td><code>dias</code></td><td>Não</td><td>Inteiro</td><td>Dias de férias gozadas. Vazio = 30.</td></tr>
+                <tr><td><code>abono</code></td><td>Não</td><td>S ou N</td><td>Vendeu 1/3 das férias.</td></tr>
+                <tr><td><code>salario</code></td><td>Sim</td><td>Valor</td><td>Salário mensal.</td></tr>
+                <tr><td><code>medias</code></td><td>Não</td><td>Valor</td><td>Média mensal de variáveis.</td></tr>
+                <tr><td><code>dependentes</code></td><td>Não</td><td>Inteiro</td><td>Dependentes para IR.</td></tr>
+                <tr><td><code>pensao_alimenticia</code></td><td>Não</td><td>Valor</td><td>Pensão descontada no recibo.</td></tr>
+                <tr><td><code>adiantamento_13</code></td><td>Não</td><td>S ou N</td><td>Recebeu a 1ª parcela do 13º junto.</td></tr>
+                <tr><td><code>dobro</code></td><td>Não</td><td>S ou N</td><td>Férias em dobro.</td></tr>
+                <tr><td><code>faltas</code></td><td>Não</td><td>Inteiro</td><td>Faltas injustificadas no período aquisitivo.</td></tr>
+                <tr><td><code>liquido_informado</code></td><td>Não</td><td>Valor</td><td>Líquido do recibo no seu sistema. Se preenchido, a linha é conferida.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top:12px">Nas divergências, a calculadora testa as causas mais comuns: médias fora da remuneração, INSS e IR sobre o abono, abono sem 1/3, adiantamento do 13º, dependentes e férias em dobro.</p>
+        </section>
+
+        <section class="card faq" id="duvidas">
+          <h2>Dúvidas frequentes sobre férias</h2>
+          <details open><summary>Quando as férias devem ser pagas?</summary>
+            <p>Até 2 dias antes do início das férias (art. 145 da CLT), junto com o 1/3 constitucional e o abono pecuniário, se houver. A comunicação ao empregado deve ser feita com pelo menos 30 dias de antecedência (art. 135).</p></details>
+          <details><summary>Como funciona o abono pecuniário (vender férias)?</summary>
+            <p>O empregado pode converter 1/3 das férias em dinheiro, normalmente 10 de 30 dias (art. 143 da CLT), pedindo até 15 dias antes do fim do período aquisitivo. O abono e o 1/3 sobre ele não têm desconto de INSS nem de imposto de renda e não entram no FGTS.</p></details>
+          <details><summary>Posso dividir as férias em mais de um período?</summary>
+            <p>Sim, com a concordância do empregado, em até 3 períodos: um deles com pelo menos 14 dias corridos e os demais com pelo menos 5 dias cada (art. 134, § 1º, da CLT).</p></details>
+          <details><summary>Em que dia as férias não podem começar?</summary>
+            <p>As férias não podem começar nos 2 dias que antecedem um feriado ou o dia de repouso semanal remunerado (art. 134, § 3º). Para quem descansa aos domingos, isso impede o início na sexta e no sábado.</p></details>
+          <details><summary>Faltas diminuem as férias?</summary>
+            <p>Sim. Pelo art. 130 da CLT, até 5 faltas injustificadas no período aquisitivo mantêm 30 dias; de 6 a 14 dão 24 dias; de 15 a 23, 18 dias; de 24 a 32, 12 dias; acima de 32 faltas o empregado perde o direito às férias daquele período.</p></details>
+          <details><summary>Quando as férias são pagas em dobro?</summary>
+            <p>Quando a empresa não concede as férias nos 12 meses seguintes ao fim do período aquisitivo (art. 137 da CLT). Nesse caso a remuneração das férias, com o 1/3, é paga em dobro.</p></details>
+          <p class="aviso">Ferramenta de apoio à conferência. Não substitui a análise do profissional responsável. Convenções coletivas e a forma de apurar as médias podem alterar os valores.</p>
+        </section>
+      </article>
+
+      <aside>
+        <div class="card">
+          <h2>Controle de férias no Protheus?</h2>
+          <p>A DBTZ ajuda a parametrizar férias, médias e roteiros no <strong>TOTVS Protheus</strong> e faz o <strong>BPO da sua folha</strong>, com programação e conferência de férias.</p>
+          <ul>
+            <li>✔ Programação e aviso de férias</li>
+            <li>✔ eSocial (S-2230) e FGTS Digital</li>
+            <li>✔ Consultoria Protheus Gestão de Pessoal</li>
+          </ul>
+          <a class="btn" href="https://api.whatsapp.com/send?phone=5519999195243&amp;text=Ol%C3%A1!%20Vim%20pela%20Calculadora%20de%20F%C3%A9rias." target="_blank" rel="noopener">Falar com a DBTZ</a>
+          <p style="margin-top:14px">Veja também a <a href="../CalculadoraRescisao/">Calculadora de Rescisão</a> e a <a href="../CalculadoraIRRF/">Calculadora IRRF</a>.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 <a href="../">DBTZ Tecnologia</a> · Consultoria Protheus RH e BPO de Folha · CNPJ 68.756.891/0001-44</span>
+      <span>Tabelas atualizadas em dezembro/2026</span>
+    </div>
+  </footer>
+
+  <script src="../assets/irrf.js"></script>
+  <script src="../assets/ferias.js"></script>
+  <script src="../assets/ui.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -240,4 +240,5 @@
   const h = new URLSearchParams(location.hash.slice(1));
   if (h.has('s') || h.has('a')) preencher(Object.fromEntries(h.entries()));
   else { c.tipo.value = 'sem_justa'; ajustarCampos(); calcular(); }
+  window.addEventListener('hashchange', () => { const q = new URLSearchParams(location.hash.slice(1)); if (q.has('s') || q.has('a')) preencher(Object.fromEntries(q.entries())); });
 })();

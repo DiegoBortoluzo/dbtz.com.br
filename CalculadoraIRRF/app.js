@@ -295,4 +295,5 @@
   const h = new URLSearchParams(location.hash.slice(1));
   if (h.has('b')) preencher(Object.fromEntries(h.entries()));
   else calcular();
+  window.addEventListener('hashchange', () => { const q = new URLSearchParams(location.hash.slice(1)); if (q.has('b')) preencher(Object.fromEntries(q.entries())); });
 })();
