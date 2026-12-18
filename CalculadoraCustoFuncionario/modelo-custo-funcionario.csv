@@ -1,0 +1,5 @@
+identificador;nome;salario;adicionais;regime;rat;fap;terceiros;vale_transporte_custo;vale_refeicao;plano_saude;outros_beneficios;custo_informado
+000701;Exemplo Lucro Presumido;3.000,00;0,00;presumido;2;1,0000;5,8;0,00;0,00;0,00;0,00;
+000702;Exemplo Lucro Real com benefícios;4.500,00;0,00;real;3;1,2000;5,8;300,00;700,00;250,00;0,00;
+000703;Exemplo Simples Nacional;2.400,00;0,00;simples;;;;200,00;500,00;0,00;0,00;
+000704;Exemplo Simples Anexo IV;3.200,00;0,00;simples_anexo_iv;2;1,0000;;0,00;0,00;0,00;0,00;

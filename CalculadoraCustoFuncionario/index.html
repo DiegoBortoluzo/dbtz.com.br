@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Custo de um Funcionário CLT 2026: Calculadora | dBtz</title>
+  <meta name="description" content="Quanto custa um funcionário CLT em 2026? Calcule encargos (INSS patronal, RAT/FAP, terceiros, FGTS), provisões de 13º e férias e benefícios por regime tributário.">
+  <meta name="keywords" content="custo de funcionário, quanto custa um funcionário, custo de funcionário CLT 2026, encargos trabalhistas, calculadora custo funcionário, encargos Simples Nacional, INSS patronal, RAT FAP, provisão de férias e 13º">
+  <meta name="author" content="dBtz Tecnologia">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://dbtz.com.br/CalculadoraCustoFuncionario/">
+  <meta name="theme-color" content="#061a3b">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="dBtz Tecnologia">
+  <meta property="og:title" content="Quanto custa um funcionário CLT em 2026?">
+  <meta property="og:description" content="Encargos, provisões e benefícios por regime tributário: Simples Nacional, Lucro Presumido e Lucro Real. Com cálculo inverso pelo orçamento.">
+  <meta property="og:url" content="https://dbtz.com.br/CalculadoraCustoFuncionario/">
+  <meta property="og:image" content="https://dbtz.com.br/logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Quanto custa um funcionário CLT em 2026?">
+  <meta name="twitter:description" content="Encargos, provisões e benefícios por regime tributário.">
+  <meta name="twitter:image" content="https://dbtz.com.br/logo.png">
+  <link rel="icon" href="../logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/ferramentas.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://dbtz.com.br/CalculadoraCustoFuncionario/#app",
+        "name": "Calculadora de Custo do Funcionário CLT",
+        "url": "https://dbtz.com.br/CalculadoraCustoFuncionario/",
+        "description": "Calcula o custo mensal e anual de um funcionário CLT para a empresa: INSS patronal, RAT ajustado pelo FAP, terceiros, FGTS, provisões de 13º, férias e multa do FGTS, e benefícios, por regime tributário (Simples Nacional, Anexo IV, Lucro Presumido e Lucro Real). Calcula também o salário que cabe num orçamento e confere em lote por CSV.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Qualquer navegador",
+        "inLanguage": "pt-BR",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" },
+        "featureList": [
+          "Encargos por regime tributário",
+          "RAT ajustado pelo FAP e terceiros configuráveis",
+          "Provisões de 13º, férias + 1/3 e multa do FGTS",
+          "Cálculo inverso: salário que cabe no orçamento",
+          "Conferência em lote por CSV"
+        ],
+        "publisher": { "@id": "https://dbtz.com.br/#org" }
+      },
+      { "@type": "Organization", "@id": "https://dbtz.com.br/#org", "name": "dBtz Tecnologia", "url": "https://dbtz.com.br/", "logo": "https://dbtz.com.br/logo.png" },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "dBtz Tecnologia", "item": "https://dbtz.com.br/" },
+          { "@type": "ListItem", "position": 2, "name": "Ferramentas", "item": "https://dbtz.com.br/#ferramentas" },
+          { "@type": "ListItem", "position": 3, "name": "Calculadora de Custo do Funcionário", "item": "https://dbtz.com.br/CalculadoraCustoFuncionario/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "Quanto custa um funcionário CLT para a empresa?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Depende do regime tributário. No Lucro Presumido ou Real, com RAT de 2% e terceiros de 5,8%, um funcionário custa cerca de 1,66 vez o salário, sem contar benefícios. No Simples Nacional (Anexos I, II, III e V) fica perto de 1,33 vez, porque o INSS patronal já está no DAS." } },
+          { "@type": "Question", "name": "Quais são os encargos sobre a folha de pagamento?",
+            "acceptedAnswer": { "@type": "Answer", "text": "INSS patronal de 20%, RAT de 1% a 3% ajustado pelo FAP, contribuições a terceiros (Sistema S, INCRA e salário-educação, em geral 5,8%) e FGTS de 8%. Sobre o 13º e as férias incidem os mesmos encargos." } },
+          { "@type": "Question", "name": "Empresa do Simples Nacional paga INSS patronal?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Nos Anexos I, II, III e V, não: a contribuição patronal (CPP) está incluída no DAS, e a empresa recolhe apenas o FGTS e o INSS descontado do empregado. No Anexo IV a empresa paga a CPP de 20% e o RAT à parte, mas não paga terceiros." } },
+          { "@type": "Question", "name": "Por que provisionar 13º e férias todo mês?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Porque são custos que o funcionário gera mês a mês, mas que são pagos de uma vez. Reservar 1/12 do 13º e 1/12 das férias mais 1/3, com os encargos, mostra o custo real e evita aperto no caixa em novembro, dezembro e nas férias." } },
+          { "@type": "Question", "name": "O que é o FAP?",
+            "acceptedAnswer": { "@type": "Answer", "text": "O Fator Acidentário de Prevenção é um multiplicador de 0,5000 a 2,0000 aplicado ao RAT conforme o histórico de acidentes da empresa. Ele é divulgado anualmente pelo governo e pode ser consultado no portal do FAP." } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topo">
+    <div class="wrap bar">
+      <a href="../" class="brand" aria-label="dBtz Tecnologia, página inicial"><img src="../logo.png" alt="dBtz Tecnologia" width="120" height="46"></a>
+      <nav aria-label="Seções da página">
+        <a href="#calculadora">Calculadora</a>
+        <a href="#lote">Conferência em lote</a>
+        <a href="#encargos">Encargos</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a href="../#ferramentas" class="cta">Outras ferramentas</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="wrap">
+      <ol class="breadcrumb">
+        <li><a href="../">Início</a></li>
+        <li><a href="../#ferramentas">Ferramentas</a></li>
+        <li aria-current="page">Calculadora de Custo do Funcionário</li>
+      </ol>
+      <h1>Quanto custa um funcionário CLT em 2026?</h1>
+      <p>Veja o <strong>custo real</strong> de um funcionário para a empresa: salário, <strong>encargos</strong> (INSS patronal, RAT/FAP, terceiros e FGTS), <strong>provisões</strong> de 13º, férias e multa do FGTS e <strong>benefícios</strong>, conforme o regime tributário. E descubra <strong>qual salário cabe no seu orçamento</strong>.</p>
+      <div class="selos"><span>Simples, Presumido e Real</span><span>Custo mensal, anual e por hora</span><span>Conferência em lote por CSV</span><span>Dados não saem do navegador</span></div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section class="card" id="calculadora" aria-labelledby="t-calc">
+      <h2 id="t-calc">Calcular o custo do funcionário</h2>
+      <p class="sub">O resultado é atualizado enquanto você digita.</p>
+      <div class="calc">
+        <form class="form" id="form" autocomplete="off" onsubmit="return false">
+          <div class="campo full">
+            <label for="cRegime">Regime tributário da empresa</label>
+            <select id="cRegime">
+              <option value="presumido">Lucro Presumido</option>
+              <option value="real">Lucro Real</option>
+              <option value="simples">Simples Nacional (Anexos I, II, III e V)</option>
+              <option value="simples4">Simples Nacional (Anexo IV)</option>
+            </select>
+            <small id="cRegimeAjuda"></small>
+          </div>
+          <div class="campo">
+            <label for="cSal">Salário</label>
+            <div class="moeda"><input id="cSal" inputmode="decimal" placeholder="0,00"></div>
+          </div>
+          <div class="campo">
+            <label for="cAdic">Adicionais fixos</label>
+            <div class="moeda"><input id="cAdic" inputmode="decimal" placeholder="0,00"></div>
+            <small>Periculosidade, insalubridade, gratificação…</small>
+          </div>
+          <div class="campo" id="wRat">
+            <label for="cRat">RAT (grau de risco)</label>
+            <select id="cRat"><option value="1">1% · risco leve</option><option value="2" selected>2% · risco médio</option><option value="3">3% · risco grave</option></select>
+          </div>
+          <div class="campo" id="wFap">
+            <label for="cFap">FAP</label>
+            <input id="cFap" inputmode="decimal" value="1,0000">
+            <small>De 0,5000 a 2,0000.</small>
+          </div>
+          <div class="campo" id="wTerc">
+            <label for="cTerc">Terceiros (%)</label>
+            <input id="cTerc" inputmode="decimal" value="5,8">
+            <small>Em geral 5,8% (FPAS 507 e 515).</small>
+          </div>
+          <div class="campo">
+            <label for="cDiv">Horas por mês</label>
+            <input id="cDiv" type="number" min="1" max="400" value="220">
+            <small>Para o custo por hora.</small>
+          </div>
+          <div class="campo">
+            <label for="cVt">Custo do vale-transporte</label>
+            <div class="moeda"><input id="cVt" inputmode="decimal" placeholder="0,00"></div>
+            <small>A empresa paga o que passar de 6% do salário.</small>
+          </div>
+          <div class="campo">
+            <label for="cRef">Vale-refeição / alimentação</label>
+            <div class="moeda"><input id="cRef" inputmode="decimal" placeholder="0,00"></div>
+          </div>
+          <div class="campo">
+            <label for="cSaude">Plano de saúde (parte da empresa)</label>
+            <div class="moeda"><input id="cSaude" inputmode="decimal" placeholder="0,00"></div>
+          </div>
+          <div class="campo">
+            <label for="cOutros">Outros benefícios</label>
+            <div class="moeda"><input id="cOutros" inputmode="decimal" placeholder="0,00"></div>
+          </div>
+          <div class="campo full">
+            <label class="chk"><input type="checkbox" id="cMulta" checked> Provisionar a multa de 40% do FGTS</label>
+          </div>
+          <div class="campo full">
+            <label for="cInformado">Custo mensal do seu relatório (opcional, para conferir)</label>
+            <div class="moeda"><input id="cInformado" inputmode="decimal" placeholder="Deixe em branco para só calcular"></div>
+          </div>
+          <div class="acoes full">
+            <button type="button" class="btn ghost" id="btnLimpar">Limpar</button>
+            <button type="button" class="btn ghost" id="btnLink">Copiar link do cálculo</button>
+            <button type="button" class="btn ghost" id="btnImprimir">Imprimir / PDF</button>
+          </div>
+        </form>
+
+        <div class="res" id="resultado" aria-live="polite">
+          <div class="res-top">
+            <div>
+              <div class="rot">Custo mensal para a empresa</div>
+              <div class="valor" id="rValor">R$ 0,00</div>
+              <div class="efetiva" id="rSub">Preencha o salário</div>
+            </div>
+          </div>
+          <div id="rStatus"></div>
+          <div class="barra-comp" id="rBarra" aria-hidden="true"></div>
+          <div class="legenda-comp" id="rLegenda"></div>
+          <table class="trct" id="rTrct"></table>
+          <div class="info-cards" id="rCards"></div>
+          <details class="memoria" id="rMemoria"><summary>Memória de cálculo</summary><ol id="rPassos"></ol></details>
+
+          <div class="inverso">
+            <h3 style="margin-top:0">Qual salário cabe no meu orçamento?</h3>
+            <div class="linha">
+              <div class="campo"><label for="iOrc">Orçamento mensal total</label><div class="moeda"><input id="iOrc" inputmode="decimal" placeholder="0,00"></div></div>
+              <button type="button" class="btn" id="btnInverso">Calcular salário</button>
+            </div>
+            <div class="saida" id="iSaida"><small style="color:var(--muted)">Usa o regime, os encargos e os benefícios preenchidos ao lado.</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="lote" aria-labelledby="t-lote">
+      <h2 id="t-lote">Custo da equipe em lote (CSV)</h2>
+      <p class="sub">Importe uma planilha com um funcionário por linha para calcular o custo de toda a equipe ou conferir o custo do seu relatório, com a causa provável das diferenças.</p>
+      <div class="aviso-lgpd"><strong>Seus dados não saem deste computador.</strong> O arquivo é lido e processado apenas no seu navegador; nada é enviado a servidor.</div>
+      <div class="acoes" style="margin-bottom:14px">
+        <a class="btn" href="modelo-custo-funcionario.csv" download>Baixar modelo do CSV</a>
+        <button type="button" class="btn ghost" id="btnExemploLote">Carregar exemplo</button>
+        <a class="btn ghost" href="#layout-csv">Ver layout das colunas</a>
+      </div>
+      <label class="dropzone" id="dropzone">
+        <input type="file" id="inputCsv" accept=".csv,.txt,text/csv" hidden>
+        <strong>Arraste o arquivo CSV aqui ou clique para escolher</strong>
+        <span>Separador ponto e vírgula ou vírgula · valores como 1.234,56</span>
+      </label>
+      <div class="lote-opcoes">
+        <div class="campo"><label for="lTol">Tolerância (R$)</label><input id="lTol" type="number" min="0" step="0.01" value="0.05"></div>
+        <div class="campo"><label for="lRegime">Regime padrão</label>
+          <select id="lRegime"><option value="presumido">Lucro Presumido</option><option value="real">Lucro Real</option><option value="simples">Simples (I, II, III e V)</option><option value="simples4">Simples (Anexo IV)</option></select>
+          <small>Usado quando a coluna vier vazia.</small></div>
+      </div>
+      <div id="loteResultado" hidden>
+        <p id="loteArquivo" class="aviso" style="margin:0"></p>
+        <div class="resumo" id="loteResumo"></div>
+        <div class="barra-lote">
+          <div class="acoes">
+            <input type="search" id="loteBusca" placeholder="Buscar identificador ou nome" style="width:240px" aria-label="Buscar no lote">
+            <label class="chk"><input type="checkbox" id="loteSoDiv"> Só divergências e erros</label>
+          </div>
+          <button type="button" class="btn ghost" id="btnExportar">Exportar resultado (CSV)</button>
+        </div>
+        <div class="tabela-wrap"><table class="grade" id="loteGrade"></table></div>
+      </div>
+    </section>
+
+    <div class="conteudo">
+      <article>
+        <section class="card" id="encargos">
+          <h2>Encargos sobre a folha por regime tributário</h2>
+          <div class="tabela-wrap" style="max-height:none">
+          <table class="tab" style="margin:0">
+            <thead><tr><th>Encargo</th><th class="c">Presumido / Real</th><th class="c">Simples (I, II, III e V)</th><th class="c">Simples (Anexo IV)</th></tr></thead>
+            <tbody>
+              <tr><td>INSS patronal (CPP)</td><td class="c">20%</td><td class="c">no DAS</td><td class="c">20%</td></tr>
+              <tr><td>RAT × FAP</td><td class="c">1% a 3% × FAP</td><td class="c">no DAS</td><td class="c">1% a 3% × FAP</td></tr>
+              <tr><td>Terceiros</td><td class="c">~5,8%</td><td class="c">no DAS</td><td class="c">isento</td></tr>
+              <tr><td>FGTS</td><td class="c">8%</td><td class="c">8%</td><td class="c">8%</td></tr>
+              <tr><td><strong>Total sobre a remuneração</strong></td><td class="c"><strong>35,8%</strong></td><td class="c"><strong>8%</strong></td><td class="c"><strong>30%</strong></td></tr>
+            </tbody>
+          </table>
+          </div>
+          <p style="margin-top:12px">Totais com RAT de 2%, FAP 1,0000 e terceiros de 5,8%. A desoneração da folha (CPRB) e regimes especiais, como entidades filantrópicas, têm regras próprias e não estão incluídos.</p>
+          <h3>Provisões mensais</h3>
+          <table class="tab">
+            <thead><tr><th>Provisão</th><th class="c">Percentual do salário</th></tr></thead>
+            <tbody>
+              <tr><td>13º salário</td><td class="c">8,33%</td></tr>
+              <tr><td>Férias + 1/3</td><td class="c">11,11%</td></tr>
+              <tr><td>Encargos sobre 13º e férias</td><td class="c">19,44% × encargos</td></tr>
+              <tr><td>Multa de 40% do FGTS</td><td class="c">40% do FGTS do mês</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="card" id="como-calcular">
+          <h2>Como calcular o custo de um funcionário</h2>
+          <ol>
+            <li><strong>Encargos mensais:</strong> remuneração × (INSS patronal + RAT × FAP + terceiros + FGTS).</li>
+            <li><strong>Provisões:</strong> 1/12 de 13º, 1/12 de férias + 1/3 e os encargos sobre eles; opcionalmente, a multa de 40% do FGTS.</li>
+            <li><strong>Benefícios:</strong> vale-transporte acima dos 6% descontados, refeição, saúde e outros.</li>
+            <li><strong>Custo total:</strong> salário + encargos + provisões + benefícios.</li>
+          </ol>
+          <h3>Exemplo: salário de R$ 3.000,00 no Lucro Presumido (RAT 2%, FAP 1, terceiros 5,8%)</h3>
+          <div class="formula">
+            Encargos: 600,00 (INSS) + 60,00 (RAT) + 174,00 (terceiros) + 240,00 (FGTS) = R$ 1.074,00<br>
+            Provisões: 250,00 (13º) + 333,33 (férias + 1/3) + 208,83 (encargos) + 114,67 (multa FGTS) = R$ 906,83<br>
+            <strong>Custo mensal: 3.000,00 + 1.074,00 + 906,83 = R$ 4.980,83 (1,66 vez o salário)</strong><br>
+            No Simples Nacional (Anexos I, II, III e V), o mesmo funcionário custa R$ 3.984,67.
+          </div>
+          <p><button type="button" class="link" id="btnExemploCalc">Abrir este exemplo na calculadora</button></p>
+        </section>
+
+        <section class="card" id="layout-csv">
+          <h2>Layout do CSV</h2>
+          <p>Primeira linha com o cabeçalho abaixo (maiúsculas, acentos e ordem não importam). Separador ponto e vírgula ou vírgula. <a href="modelo-custo-funcionario.csv" download>Baixe o modelo pronto</a>.</p>
+          <div class="tabela-wrap" style="max-height:none">
+            <table class="tab" style="margin:0">
+              <thead><tr><th>Coluna</th><th>Obrigatória</th><th>Formato</th><th>Descrição</th></tr></thead>
+              <tbody>
+                <tr><td><code>identificador</code></td><td>Não</td><td>Texto</td><td>Matrícula, CPF ou outro código.</td></tr>
+                <tr><td><code>nome</code></td><td>Não</td><td>Texto</td><td>Nome do funcionário.</td></tr>
+                <tr><td><code>salario</code></td><td>Sim</td><td>Valor</td><td>Salário mensal.</td></tr>
+                <tr><td><code>adicionais</code></td><td>Não</td><td>Valor</td><td>Adicionais fixos.</td></tr>
+                <tr><td><code>regime</code></td><td>Não</td><td>Texto</td><td><code>real</code>, <code>presumido</code>, <code>simples</code> ou <code>simples_anexo_iv</code>. Vazio = regime padrão da tela.</td></tr>
+                <tr><td><code>rat</code></td><td>Não</td><td>1, 2 ou 3</td><td>Alíquota do RAT. Vazio = 2.</td></tr>
+                <tr><td><code>fap</code></td><td>Não</td><td>0,5 a 2</td><td>FAP. Vazio = 1.</td></tr>
+                <tr><td><code>terceiros</code></td><td>Não</td><td>%</td><td>Alíquota de terceiros. Vazio = 5,8.</td></tr>
+                <tr><td><code>vale_transporte_custo</code></td><td>Não</td><td>Valor</td><td>Custo mensal das passagens.</td></tr>
+                <tr><td><code>vale_refeicao</code></td><td>Não</td><td>Valor</td><td>Vale-refeição ou alimentação pago pela empresa.</td></tr>
+                <tr><td><code>plano_saude</code></td><td>Não</td><td>Valor</td><td>Parte da empresa no plano de saúde.</td></tr>
+                <tr><td><code>outros_beneficios</code></td><td>Não</td><td>Valor</td><td>Demais benefícios.</td></tr>
+                <tr><td><code>custo_informado</code></td><td>Não</td><td>Valor</td><td>Custo mensal do seu relatório. Se preenchido, a linha é conferida.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top:12px">Nas divergências, a calculadora testa as causas mais comuns: provisões ausentes, multa do FGTS fora, encargos sobre as provisões, regime tributário, FAP e alíquota de terceiros.</p>
+        </section>
+
+        <section class="card faq" id="duvidas">
+          <h2>Dúvidas frequentes</h2>
+          <details open><summary>Quanto custa um funcionário CLT para a empresa?</summary>
+            <p>Depende do regime tributário. No Lucro Presumido ou Real, com RAT de 2% e terceiros de 5,8%, um funcionário custa cerca de 1,66 vez o salário, sem contar benefícios. No Simples Nacional (Anexos I, II, III e V) fica perto de 1,33 vez, porque o INSS patronal já está no DAS.</p></details>
+          <details><summary>Quais são os encargos sobre a folha de pagamento?</summary>
+            <p>INSS patronal de 20%, RAT de 1% a 3% ajustado pelo FAP, contribuições a terceiros (Sistema S, INCRA e salário-educação, em geral 5,8%) e FGTS de 8%. Sobre o 13º e as férias incidem os mesmos encargos.</p></details>
+          <details><summary>Empresa do Simples Nacional paga INSS patronal?</summary>
+            <p>Nos Anexos I, II, III e V, não: a contribuição patronal (CPP) está incluída no DAS, e a empresa recolhe apenas o FGTS e o INSS descontado do empregado. No Anexo IV a empresa paga a CPP de 20% e o RAT à parte, mas não paga terceiros.</p></details>
+          <details><summary>Por que provisionar 13º e férias todo mês?</summary>
+            <p>Porque são custos que o funcionário gera mês a mês, mas que são pagos de uma vez. Reservar 1/12 do 13º e 1/12 das férias mais 1/3, com os encargos, mostra o custo real e evita aperto no caixa em novembro, dezembro e nas férias.</p></details>
+          <details><summary>O que é o FAP?</summary>
+            <p>O Fator Acidentário de Prevenção é um multiplicador de 0,5000 a 2,0000 aplicado ao RAT conforme o histórico de acidentes da empresa. Ele é divulgado anualmente pelo governo e pode ser consultado no portal do FAP.</p></details>
+          <p class="aviso">Ferramenta de apoio ao planejamento. Convenções coletivas, desoneração da folha e regimes especiais podem alterar o custo.</p>
+        </section>
+      </article>
+
+      <aside>
+        <div class="card">
+          <h2>Quer tirar a folha das suas costas?</h2>
+          <p>A dBtz faz o <strong>BPO da sua folha de pagamento</strong>: cálculo, encargos, eSocial e conferência todo mês, com quem entende de <strong>TOTVS Protheus RH</strong>.</p>
+          <ul>
+            <li>✔ Folha, férias, 13º e rescisões</li>
+            <li>✔ eSocial, FGTS Digital e DCTFWeb</li>
+            <li>✔ Relatórios de custo por centro de custo</li>
+          </ul>
+          <a class="btn" href="https://api.whatsapp.com/send?phone=5519999195243&amp;text=Ol%C3%A1!%20Vim%20pela%20Calculadora%20de%20Custo%20do%20Funcion%C3%A1rio%20e%20quero%20saber%20do%20BPO%20de%20folha." target="_blank" rel="noopener">Quero um orçamento de BPO</a>
+          <p style="margin-top:14px">Veja também: <a href="../CalculadoraSalarioLiquido/">Salário líquido</a>, <a href="../CalculadoraHorasExtras/">Horas extras</a> e <a href="../CalculadoraRescisao/">Rescisão</a>.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 <a href="../">dBtz Tecnologia</a> · Consultoria Protheus RH e BPO de Folha · CNPJ 68.756.891/0001-44</span>
+      <span>Tabelas atualizadas em dezembro/2026</span>
+    </div>
+  </footer>
+
+  <script src="../assets/irrf.js"></script>
+  <script src="../assets/custo.js"></script>
+  <script src="../assets/ui.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
