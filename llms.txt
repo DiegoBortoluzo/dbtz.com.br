@@ -33,6 +33,11 @@ Informações-chave:
 - [Calculadora IRRF 2026](https://dbtz.com.br/CalculadoraIRRF/): calculadora gratuita do imposto de renda retido na fonte do salário, 13º salário e férias, com a tabela progressiva mensal (de maio/2023 a 2026), escolha automática entre desconto simplificado (R$ 607,20) e deduções legais (INSS, R$ 189,59 por dependente, pensão alimentícia, previdência privada) e a redução da Lei 15.270/2025 (IRRF zerado para rendimentos até R$ 5.000,00 e redução parcial até R$ 7.350,00). Mostra a memória de cálculo, confere o IRRF informado pela folha e faz conferência em lote importando um CSV (modelo para download na página), apontando a causa provável das divergências. Roda 100% no navegador.
 - [Auditoria de Folha · Protheus](https://dbtz.com.br/AuditoriaFolha/): ferramenta gratuita que recalcula INSS, IRRF e FGTS a partir das tabelas do Protheus (SRC/SRD, SRV, SRA e opcionais SRB, SRR, SR8, SR3) e aponta divergências. Confere também o 13º salário (2ª parcela), verbas por referência (horas extras, DSR, adicionais), cadastro e limites legais, lançamentos manuais e variações em relação ao mês anterior, com diagnóstico do IRRF (inclusive a redução da Lei 15.270/2025). Aceita o pacote ZIP gerado pela rotina U_DBTZAUD ou exportações XML/CSV da Consulta Genérica. Roda 100% no navegador: os arquivos não são enviados a nenhum servidor. É uma ferramenta de apoio à conferência e não substitui a análise do profissional responsável.
 
+## Blog
+
+- [Blog da dBtz](https://dbtz.com.br/blog/): artigos objetivos sobre legislação trabalhista, folha de pagamento, ponto eletrônico, eSocial e Protheus RH.
+- [Fim da escala 6x1: o que muda, prazos e o que o RH precisa fazer](https://dbtz.com.br/blog/fim-da-escala-6x1/): resumo da Emenda Constitucional 141/2026 (PEC 221/2019). Jornada máxima de 42 horas semanais e dois dias de repouso desde 16/12/2026 e 40 horas desde 16/12/2027, sem redução de salário; divisores 210 e 200 (Decreto 13.173/2026); rodízio de domingos da Portaria MTE 2.041/2026; exceções (diploma superior e salário a partir de 2,5 vezes o teto do INSS, terceirizados da administração pública, MEI/ME/EPP, domésticos, turnos ininterruptos, 12x36, teleatendimento); eSocial até 15/01/2027 (S-2206); checklist do RH.
+
 ## Contato
 
 - [WhatsApp](https://api.whatsapp.com/send?phone=5519999195243): (19) 9 9919-5243.

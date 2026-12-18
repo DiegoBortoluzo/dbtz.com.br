@@ -1,0 +1,67 @@
+/* Blog dBtz: complementa ferramentas.css (mesmo topo, hero, cards e rodapé) */
+.post-meta { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; opacity: .85; margin-top: 12px; }
+.post-meta span::before { content: '·'; margin-right: 14px; }
+.post-meta span:first-child::before { content: none; margin: 0; }
+
+.post { font-size: 16px; line-height: 1.7; }
+.post h2 { font-size: 22px; color: var(--primary); margin: 0 0 10px; line-height: 1.25; }
+.post h3 { font-size: 17px; }
+.post p, .post li { margin-bottom: 10px; }
+.post ul, .post ol { padding-left: 22px; }
+.post table.tab { font-size: 14.5px; }
+.post .tabela-wrap { max-height: none; margin: 12px 0 14px; }
+.post .tabela-wrap table.tab { margin: 0; }
+.post .tabela-wrap .tab th, .post .tabela-wrap .tab td { border-left: 0; border-right: 0; }
+
+.resumo-box { background: #e8f6f5; border-left: 4px solid var(--secondary); border-radius: 8px; padding: 16px 20px; }
+.resumo-box h2 { font-size: 17px; margin-bottom: 8px; }
+.resumo-box ul { margin: 0; }
+.resumo-box li { margin-bottom: 6px; }
+
+.alerta-box { background: var(--warn-bg); color: #5c3d00; border-radius: 8px; padding: 12px 16px; font-size: 14.5px; margin: 12px 0; }
+.alerta-box strong { color: var(--warn); }
+
+.linha-tempo { list-style: none; padding: 0 !important; margin: 14px 0 0; border-left: 3px solid var(--line); }
+.linha-tempo li { position: relative; padding: 0 0 16px 22px; margin: 0 !important; }
+.linha-tempo li::before { content: ''; position: absolute; left: -8px; top: 6px; width: 13px; height: 13px; border-radius: 50%; background: #fff; border: 3px solid var(--secondary); }
+.linha-tempo li.feito::before { background: var(--secondary); }
+.linha-tempo b { display: block; color: var(--primary); }
+.linha-tempo small { color: var(--muted); font-size: 13px; }
+
+.checklist { list-style: none; padding: 0 !important; counter-reset: c; }
+.checklist li { counter-increment: c; position: relative; padding: 10px 12px 10px 46px; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 8px !important; }
+.checklist li::before { content: counter(c); position: absolute; left: 12px; top: 10px; width: 24px; height: 24px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 13px; font-weight: 700; display: grid; place-items: center; }
+
+.mini-calc { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 18px; align-items: start; background: #f7f9fc; border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin: 12px 0; }
+.mini-calc .saida table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.mini-calc .saida th, .mini-calc .saida td { padding: 6px 8px; border-bottom: 1px dashed var(--line); text-align: right; font-variant-numeric: tabular-nums; }
+.mini-calc .saida th:first-child, .mini-calc .saida td:first-child { text-align: left; }
+.mini-calc .saida th { font-size: 12px; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); }
+
+.cta-final { background: linear-gradient(135deg, var(--primary), #0b3366); color: #fff; border-radius: 12px; padding: 26px; }
+.cta-final h2 { color: #fff !important; }
+.cta-final p { opacity: .92; }
+.cta-final .acoes { margin-top: 14px; }
+.cta-final .btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.4); }
+.cta-final .btn.ghost:hover { border-color: #fff; color: #fff; }
+
+.fontes { font-size: 13.5px; color: var(--muted); }
+.fontes li { margin-bottom: 4px !important; }
+
+/* Índice do blog */
+.lista-posts { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+.post-card { display: flex; flex-direction: column; gap: 8px; background: #fff; border-radius: 12px; padding: 22px; box-shadow: 0 2px 10px rgba(6,26,59,.07); text-decoration: none; color: var(--text); border: 1px solid transparent; transition: .2s; }
+.post-card:hover { border-color: var(--secondary); transform: translateY(-2px); }
+.post-card .cat { font-size: 12px; font-weight: 700; color: var(--secondary); text-transform: uppercase; letter-spacing: .05em; }
+.post-card h2 { font-size: 19px; color: var(--primary); line-height: 1.3; }
+.post-card p { color: var(--muted); font-size: 14.5px; }
+.post-card .data { font-size: 13px; color: var(--muted); margin-top: auto; }
+.post-card .ler { color: var(--secondary); font-weight: 600; font-size: 14px; }
+
+@media (max-width: 640px) {
+  .mini-calc { grid-template-columns: minmax(0, 1fr); }
+  .post { font-size: 15.5px; }
+}
+@media print {
+  .post-print-hide { display: none !important; }
+}
