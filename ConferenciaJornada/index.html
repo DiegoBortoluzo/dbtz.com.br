@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conferência de Jornada: Interjornada e Intervalo | dBtz</title>
+  <meta name="description" content="Confira as marcações de ponto: interjornada de 11h, intervalo para refeição, limite de 2 horas extras, 7º dia sem folga, hora noturna e jornada semanal. Lote por CSV.">
+  <meta name="keywords" content="conferência de jornada, interjornada 11 horas, intervalo intrajornada, cálculo de jornada de trabalho, espelho de ponto, art. 66 CLT, art. 71 CLT, hora noturna reduzida, sétimo dia sem folga, conferência de ponto eletrônico">
+  <meta name="author" content="dBtz Tecnologia">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://dbtz.com.br/ConferenciaJornada/">
+  <meta name="theme-color" content="#061a3b">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="dBtz Tecnologia">
+  <meta property="og:title" content="Conferência de Jornada e Ponto">
+  <meta property="og:description" content="Interjornada, intervalo, limite de horas extras, folga semanal e hora noturna conferidos a partir das marcações de ponto.">
+  <meta property="og:url" content="https://dbtz.com.br/ConferenciaJornada/">
+  <meta property="og:image" content="https://dbtz.com.br/logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Conferência de Jornada e Ponto">
+  <meta name="twitter:description" content="Interjornada, intervalo, horas extras e folga semanal a partir das marcações.">
+  <meta name="twitter:image" content="https://dbtz.com.br/logo.png">
+  <link rel="icon" href="../logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/ferramentas.css">
+  <style>
+    .oc { margin: 0; padding-left: 16px; font-size: 13px; }
+    .oc li.infracao { color: #b42318; }
+    .oc li.alerta { color: #8a6d00; }
+    .oc li.info, .oc li.erro { color: var(--muted); }
+    .oc li.erro { color: #b42318; }
+    .tag.infracao { background: #fde8e7; color: #b42318; }
+    .tag.alerta { background: #fff6d6; color: #8a6d00; }
+    .tag.folga { background: #f2f4f7; color: #5f6b7a; }
+    tr.sel td { background: #eef8f7; }
+    .grade td.marcas { font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; white-space: nowrap; }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://dbtz.com.br/ConferenciaJornada/#app",
+        "name": "Conferência de Jornada a partir das marcações de ponto",
+        "url": "https://dbtz.com.br/ConferenciaJornada/",
+        "description": "Confere marcações de ponto conforme a CLT: interjornada mínima de 11 horas, intervalo para repouso e alimentação, limite de 2 horas extras por dia, 7º dia consecutivo sem folga, trabalho em domingos e feriados, hora noturna reduzida, jornada semanal e tolerância de 10 minutos, um dia por vez ou em lote por CSV.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Qualquer navegador",
+        "inLanguage": "pt-BR",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" },
+        "featureList": [
+          "Interjornada de 11 horas (art. 66 da CLT)",
+          "Intervalo intrajornada (art. 71 da CLT) e tempo suprimido",
+          "Limite de 2 horas extras por dia e jornada semanal",
+          "7º dia seguido sem folga, domingos e feriados",
+          "Hora noturna reduzida e tolerância de 10 minutos",
+          "Conferência em lote por CSV"
+        ],
+        "publisher": { "@id": "https://dbtz.com.br/#org" }
+      },
+      { "@type": "Organization", "@id": "https://dbtz.com.br/#org", "name": "dBtz Tecnologia", "url": "https://dbtz.com.br/", "logo": "https://dbtz.com.br/logo.png" },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "dBtz Tecnologia", "item": "https://dbtz.com.br/" },
+          { "@type": "ListItem", "position": 2, "name": "Ferramentas", "item": "https://dbtz.com.br/#ferramentas" },
+          { "@type": "ListItem", "position": 3, "name": "Conferência de Jornada", "item": "https://dbtz.com.br/ConferenciaJornada/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "O que é interjornada?",
+            "acceptedAnswer": { "@type": "Answer", "text": "É o descanso entre duas jornadas de trabalho. A CLT (art. 66) exige pelo menos 11 horas consecutivas entre o fim de uma jornada e o início da seguinte. As horas que faltarem são pagas como extras (OJ 355 da SDI-1 do TST)." } },
+          { "@type": "Question", "name": "Qual o intervalo mínimo para almoço?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Para jornadas acima de 6 horas, no mínimo 1 hora e no máximo 2 horas (CLT, art. 71). Entre 4 e 6 horas, 15 minutos. Acordo ou convenção coletiva pode reduzir para 30 minutos em jornadas acima de 6 horas (art. 611-A, III)." } },
+          { "@type": "Question", "name": "Quantas horas extras podem ser feitas por dia?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Até 2 horas extras por dia (CLT, art. 59), ou seja, jornada de no máximo 10 horas para quem trabalha 8 horas, salvo exceções como a escala 12x36 e casos de força maior." } },
+          { "@type": "Question", "name": "Pode trabalhar 7 dias seguidos?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Não. O repouso semanal deve ser concedido dentro de cada semana, e o TST considera irregular a folga concedida depois do 7º dia consecutivo de trabalho (OJ 410 da SDI-1), que deve ser paga em dobro." } },
+          { "@type": "Question", "name": "Atrasos de poucos minutos contam?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Não são descontadas nem pagas as variações de até 5 minutos por marcação, com limite de 10 minutos diários (CLT, art. 58, § 1º). Passando disso, conta todo o tempo." } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topo">
+    <div class="wrap bar">
+      <a href="../" class="brand" aria-label="dBtz Tecnologia, página inicial"><img src="../logo.png" alt="dBtz Tecnologia" width="120" height="46"></a>
+      <nav aria-label="Seções da página">
+        <a href="#dia">Conferir um dia</a>
+        <a href="#lote">Conferência em lote</a>
+        <a href="#regras">Regras</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a href="../#ferramentas" class="cta">Outras ferramentas</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="wrap">
+      <ol class="breadcrumb">
+        <li><a href="../">Início</a></li>
+        <li><a href="../#ferramentas">Ferramentas</a></li>
+        <li aria-current="page">Conferência de Jornada</li>
+      </ol>
+      <h1>Conferência de jornada e marcações de ponto</h1>
+      <p>Confira as marcações antes de fechar o ponto: <strong>interjornada de 11 horas</strong>, <strong>intervalo para refeição</strong>, <strong>limite de 2 horas extras</strong>, <strong>7º dia sem folga</strong>, domingos e feriados, <strong>hora noturna reduzida</strong> e jornada semanal. Um dia por vez ou o mês inteiro por CSV.</p>
+      <div class="selos"><span>Regras da CLT e do TST</span><span>Virada da meia-noite</span><span>Lote por CSV</span><span>Dados não saem do navegador</span></div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section class="card" id="dia" aria-labelledby="t-dia">
+      <h2 id="t-dia">Conferir um dia</h2>
+      <p class="sub">Digite as marcações em ordem, separadas por espaço. O resultado é atualizado enquanto você digita.</p>
+      <div class="calc">
+        <form class="form" id="form" autocomplete="off" onsubmit="return false">
+          <div class="campo">
+            <label for="dData">Data</label>
+            <input type="date" id="dData">
+          </div>
+          <div class="campo">
+            <label for="dJor">Jornada prevista no dia</label>
+            <input id="dJor" value="08:00" inputmode="numeric">
+          </div>
+          <div class="campo full">
+            <label for="dMarcas">Marcações do dia</label>
+            <input id="dMarcas" placeholder="08:00 12:00 13:00 17:00" inputmode="numeric">
+            <small>Entrada, saída, entrada, saída… Uma batida depois da meia-noite é entendida como do dia seguinte.</small>
+          </div>
+          <div class="campo full">
+            <label for="dAnt">Última saída do dia anterior (para a interjornada)</label>
+            <input id="dAnt" placeholder="Ex.: 22:30" inputmode="numeric">
+          </div>
+          <div class="campo">
+            <label for="cIntervalo">Intervalo mínimo (jornada &gt; 6h)</label>
+            <select id="cIntervalo"><option value="60">1 hora (CLT)</option><option value="30">30 minutos (acordo coletivo)</option></select>
+          </div>
+          <div class="campo">
+            <span>&nbsp;</span>
+            <label class="chk"><input type="checkbox" id="cTol" checked> Tolerância de 10 minutos (art. 58)</label>
+          </div>
+          <div class="acoes full">
+            <button type="button" class="btn ghost" id="btnLimpar">Limpar</button>
+            <button type="button" class="btn ghost" id="btnExemplo">Ver um exemplo com problemas</button>
+          </div>
+        </form>
+        <div class="res" aria-live="polite">
+          <div class="res-top"><div><div class="rot">Horas trabalhadas</div><div class="valor" id="rValor">00:00</div><div class="efetiva" id="rSub">Digite as marcações</div></div></div>
+          <div id="rStatus"></div>
+          <div class="info-cards" id="rCards"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="lote" aria-labelledby="t-lote">
+      <h2 id="t-lote">Conferência em lote (CSV de marcações)</h2>
+      <p class="sub">Importe as marcações do mês, uma linha por funcionário e dia. A conferência mostra as infrações por funcionário e cada dia com problema.</p>
+      <div class="aviso-lgpd"><strong>Seus dados não saem deste computador.</strong> O arquivo é lido e processado apenas no seu navegador; nada é enviado a servidor.</div>
+      <div class="acoes" style="margin-bottom:14px">
+        <a class="btn" href="modelo-marcacoes.csv" download>Baixar modelo do CSV</a>
+        <button type="button" class="btn ghost" id="btnExemploLote">Carregar exemplo</button>
+        <a class="btn ghost" href="#layout-csv">Ver layout das colunas</a>
+      </div>
+      <label class="dropzone" id="dropzone">
+        <input type="file" id="inputCsv" accept=".csv,.txt,text/csv" hidden>
+        <strong>Arraste o arquivo CSV aqui ou clique para escolher</strong>
+        <span>Separador ponto e vírgula ou vírgula · horários como 08:00 · datas como 18/12/2026</span>
+      </label>
+      <div class="lote-opcoes">
+        <div class="campo"><label for="lJor">Jornada diária padrão</label><input id="lJor" value="08:00"><small>Quando a coluna jornada_prevista vier vazia.</small></div>
+        <div class="campo"><label for="lSem">Jornada semanal</label><input id="lSem" value="44:00"></div>
+        <div class="campo"><label for="lInt">Intervalo mínimo</label><select id="lInt"><option value="60">1 hora (CLT)</option><option value="30">30 minutos (acordo)</option></select></div>
+        <div class="campo"><label for="lLim">Jornada máxima no dia</label><input id="lLim" value="10:00"><small>Jornada + 2 horas extras.</small></div>
+      </div>
+      <div id="loteResultado" hidden>
+        <p id="loteArquivo" class="aviso" style="margin:0"></p>
+        <div class="resumo" id="loteResumo"></div>
+        <h3>Por funcionário</h3>
+        <div class="tabela-wrap" style="max-height:340px"><table class="grade" id="gradeFunc"></table></div>
+        <h3 style="margin-top:18px">Dias</h3>
+        <div class="barra-lote">
+          <div class="acoes">
+            <input type="search" id="loteBusca" placeholder="Buscar funcionário" style="width:220px" aria-label="Buscar no lote">
+            <select id="loteFiltro" aria-label="Filtrar dias"><option value="problemas">Só dias com infração, alerta ou erro</option><option value="infracao">Só infrações</option><option value="">Todos os dias</option></select>
+          </div>
+          <button type="button" class="btn ghost" id="btnExportar">Exportar resultado (CSV)</button>
+        </div>
+        <div class="tabela-wrap"><table class="grade" id="gradeDias"></table></div>
+      </div>
+    </section>
+
+    <div class="conteudo">
+      <article>
+        <section class="card" id="regras">
+          <h2>Regras conferidas</h2>
+          <div class="tabela-wrap" style="max-height:none">
+          <table class="tab" style="margin:0">
+            <thead><tr><th>Regra</th><th>Como é conferida</th><th>Base legal</th></tr></thead>
+            <tbody>
+              <tr><td>Interjornada</td><td>Mínimo de 11 horas entre a última saída de um dia e a primeira entrada do seguinte.</td><td>CLT, art. 66; OJ 355 SDI-1</td></tr>
+              <tr><td>Intervalo intrajornada</td><td>Acima de 6h: 1 hora (ou 30 min por acordo); de 4h a 6h: 15 min. Mostra o tempo suprimido.</td><td>CLT, art. 71 e art. 611-A, III</td></tr>
+              <tr><td>Intervalo longo</td><td>Alerta para intervalo acima de 2 horas sem acordo escrito.</td><td>CLT, art. 71</td></tr>
+              <tr><td>Limite diário</td><td>Jornada acima de 10 horas (8 + 2 extras), ajustável.</td><td>CLT, art. 59</td></tr>
+              <tr><td>Folga semanal</td><td>Infração a partir do 7º dia seguido com marcação.</td><td>CLT, art. 67; OJ 410 SDI-1</td></tr>
+              <tr><td>Domingos e feriados</td><td>Alerta para trabalho em domingo e em feriado nacional.</td><td>Lei 605/1949; Súmula 146 TST</td></tr>
+              <tr><td>Jornada semanal</td><td>Alerta para semana (segunda a domingo) acima de 44 horas, ajustável.</td><td>CF, art. 7º, XIII</td></tr>
+              <tr><td>Hora noturna</td><td>Tempo entre 22h e 5h convertido para hora de 52min30s.</td><td>CLT, art. 73, § 1º</td></tr>
+              <tr><td>Tolerância</td><td>Diferença de até 10 minutos no dia não gera extra nem falta.</td><td>CLT, art. 58, § 1º</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <p style="margin-top:12px">Escalas especiais (12x36, turnos de revezamento, motoristas), convenções coletivas, banco de horas e prorrogação do horário noturno (Súmula 60 do TST) têm regras próprias que a conferência não aplica automaticamente. Use os ajustes de jornada, intervalo e limite para aproximar a regra da sua empresa.</p>
+        </section>
+
+        <section class="card" id="layout-csv">
+          <h2>Layout do CSV de marcações</h2>
+          <p>Uma linha por funcionário e dia. Maiúsculas, acentos e ordem das colunas não importam. <a href="modelo-marcacoes.csv" download>Baixe o modelo pronto</a>.</p>
+          <div class="tabela-wrap" style="max-height:none">
+            <table class="tab" style="margin:0">
+              <thead><tr><th>Coluna</th><th>Obrigatória</th><th>Descrição</th></tr></thead>
+              <tbody>
+                <tr><td><code>identificador</code></td><td>Sim*</td><td>Matrícula ou CPF. *Ou a coluna nome.</td></tr>
+                <tr><td><code>nome</code></td><td>Não</td><td>Nome do funcionário.</td></tr>
+                <tr><td><code>data</code></td><td>Sim</td><td>DD/MM/AAAA. Dia da primeira entrada.</td></tr>
+                <tr><td><code>entrada1</code> · <code>saida1</code> … <code>entrada4</code> · <code>saida4</code></td><td>Sim**</td><td>Horários HH:MM. Deixe vazias as que não houver.</td></tr>
+                <tr><td><code>marcacoes</code></td><td>Sim**</td><td>**Alternativa às colunas acima: todas as batidas na mesma coluna, separadas por espaço (ex.: <code>08:00 12:00 13:00 17:00</code>).</td></tr>
+                <tr><td><code>jornada_prevista</code></td><td>Não</td><td>HH:MM previsto para o dia (ex.: 04:00 no sábado). Vazio = jornada padrão da tela.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top:12px">Um dia sem nenhuma marcação conta como folga. Se a batida é menor que a anterior, ela é considerada do dia seguinte (turno que vira a meia-noite).</p>
+        </section>
+
+        <section class="card faq" id="duvidas">
+          <h2>Dúvidas frequentes</h2>
+          <details open><summary>O que é interjornada?</summary>
+            <p>É o descanso entre duas jornadas de trabalho. A CLT (art. 66) exige pelo menos 11 horas consecutivas entre o fim de uma jornada e o início da seguinte. As horas que faltarem são pagas como extras (OJ 355 da SDI-1 do TST).</p></details>
+          <details><summary>Qual o intervalo mínimo para almoço?</summary>
+            <p>Para jornadas acima de 6 horas, no mínimo 1 hora e no máximo 2 horas (CLT, art. 71). Entre 4 e 6 horas, 15 minutos. Acordo ou convenção coletiva pode reduzir para 30 minutos em jornadas acima de 6 horas (art. 611-A, III).</p></details>
+          <details><summary>Quantas horas extras podem ser feitas por dia?</summary>
+            <p>Até 2 horas extras por dia (CLT, art. 59), ou seja, jornada de no máximo 10 horas para quem trabalha 8 horas, salvo exceções como a escala 12x36 e casos de força maior.</p></details>
+          <details><summary>Pode trabalhar 7 dias seguidos?</summary>
+            <p>Não. O repouso semanal deve ser concedido dentro de cada semana, e o TST considera irregular a folga concedida depois do 7º dia consecutivo de trabalho (OJ 410 da SDI-1), que deve ser paga em dobro.</p></details>
+          <details><summary>Atrasos de poucos minutos contam?</summary>
+            <p>Não são descontadas nem pagas as variações de até 5 minutos por marcação, com limite de 10 minutos diários (CLT, art. 58, § 1º). Passando disso, conta todo o tempo.</p></details>
+          <p class="aviso">Ferramenta de apoio à conferência. Não substitui a análise do profissional responsável nem as regras da convenção coletiva.</p>
+        </section>
+      </article>
+
+      <aside>
+        <div class="card">
+          <h2>Ponto Eletrônico Protheus sem susto</h2>
+          <p>A dBtz é especialista em <strong>TOTVS Protheus Ponto Eletrônico</strong>: turnos, regras de apontamento, banco de horas e integração com a folha, para o espelho de ponto sair certo.</p>
+          <ul>
+            <li>✔ Parametrização de turnos e eventos</li>
+            <li>✔ Apuração e conferência mensal</li>
+            <li>✔ BPO de folha e ponto</li>
+          </ul>
+          <a class="btn" href="https://api.whatsapp.com/send?phone=5519999195243&amp;text=Ol%C3%A1!%20Vim%20pela%20Confer%C3%AAncia%20de%20Jornada%20e%20quero%20falar%20sobre%20ponto%20eletr%C3%B4nico." target="_blank" rel="noopener">Falar com a dBtz</a>
+          <p style="margin-top:14px">Veja também: <a href="../CalculadoraHorasExtras/">Horas extras e DSR</a>, <a href="../CalendarioObrigacoes/">Calendário de obrigações</a> e <a href="../AuditoriaFolha/">Auditoria de Folha</a>.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 <a href="../">dBtz Tecnologia</a> · Consultoria Protheus RH e BPO de Folha · CNPJ 68.756.891/0001-44</span>
+      <span>Regras atualizadas em dezembro/2026</span>
+    </div>
+  </footer>
+
+  <script src="../assets/irrf.js"></script>
+  <script src="../assets/horasextras.js"></script>
+  <script src="../assets/jornada.js"></script>
+  <script src="../assets/ui.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

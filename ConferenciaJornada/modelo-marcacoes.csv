@@ -1,0 +1,9 @@
+identificador;nome;data;entrada1;saida1;entrada2;saida2;entrada3;saida3;jornada_prevista
+000801;Exemplo Comercial;14/12/2026;08:00;12:00;13:00;17:00;;;
+000801;Exemplo Comercial;15/12/2026;08:02;12:00;13:00;17:05;;;
+000801;Exemplo Comercial;16/12/2026;08:00;12:00;13:00;18:30;;;
+000801;Exemplo Comercial;17/12/2026;08:00;12:00;13:00;17:00;;;
+000801;Exemplo Comercial;18/12/2026;08:00;12:00;13:00;17:00;;;
+000801;Exemplo Comercial;19/12/2026;08:00;12:00;;;;;04:00
+000802;Exemplo Noturno;14/12/2026;22:00;02:00;03:00;06:00;;;07:00
+000802;Exemplo Noturno;15/12/2026;22:00;02:00;03:00;06:00;;;07:00
