@@ -1,0 +1,2483 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//dBtz Tecnologia//Calendario de Obrigacoes Trabalhi
+ stas//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Obrigações trabalhistas (dBtz)
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:P1W
+X-PUBLISHED-TTL:P1W
+BEGIN:VEVENT
+UID:pagamentodossalariosde122025-20260107@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20260107
+DTEND;VALUE=DATE:20260108
+SUMMARY:Pagamento dos salários de 12/2025
+DESCRIPTION:Prazo para pagar os salários da competência 12/2
+ 025: até o 5º dia útil do mês seguinte (sábado conta como d
+ ia útil\; domingos e feriados\, não).\nBase legal: CLT\, ar
+ t. 459\, § 1º\nCalendário: https://dbtz.com.br/CalendarioOb
+ rigacoes/
+CATEGORIES:Pagamento ao empregado
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pagamento dos salários de 12/2025
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:esocialfolhaefechamentode122025-20260115@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20260115
+DTEND;VALUE=DATE:20260116
+SUMMARY:eSocial: folha e fechamento de 12/2025
+DESCRIPTION:Envio dos eventos periódicos da competência 12/2
+ 025 (S-1200\, S-1210 e S-1299). Se o dia 15 não for útil\, 
+ o prazo passa para o primeiro dia útil seguinte.\nBase lega
+ l: Manual de Orientação do eSocial\nCalendário: https://dbt
+ z.com.br/CalendarioObrigacoes/
+CATEGORIES:eSocial
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:eSocial: folha e fechamento de 12/2025
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fgtsdigitalde122025-20260120@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20260120
+DTEND;VALUE=DATE:20260121
+SUMMARY:FGTS Digital de 12/2025
+DESCRIPTION:Pagamento da guia do FGTS Digital da competência
+  12/2025\, incluindo o FGTS do 13º salário. Se o dia 20 não
+  for útil\, o vencimento é antecipado.\nBase legal: Lei 8.0
+ 36/1990\, art. 15 (Lei 14.438/2022)\nCalendário: https://db
+ tz.com.br/CalendarioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:FGTS Digital de 12/2025
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:darfdadctfwebde122025insseirrf-20260120@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20260120
+DTEND;VALUE=DATE:20260121
+SUMMARY:DARF da DCTFWeb de 12/2025 (INSS e IRRF)
+DESCRIPTION:Pagamento das contribuições previdenciárias e do
+  IRRF sobre salários da competência 12/2025\, pelo DARF emi
+ tido na DCTFWeb. Se o dia 20 não for útil\, o vencimento é 
+ antecipado.\nBase legal: Lei 8.212/1991\, art. 30\; Lei 11.
+ 196/2005\, art. 70\nCalendário: https://dbtz.com.br/Calenda
+ rioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DARF da DCTFWeb de 12/2025 (INSS e IRRF)
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dctfwebde122025-20260130@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20260130
+DTEND;VALUE=DATE:20260131
+SUMMARY:DCTFWeb de 12/2025
+DESCRIPTION:Transmissão da DCTFWeb mensal da competência 12/
+ 2025: até o último dia útil do mês seguinte.\nBase legal: I
+ N RFB 2.237/2024\nCalendário: https://dbtz.com.br/Calendari
+ oObrigacoes/
+CATEGORIES:Declarações (DCTFWeb)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCTFWeb de 12/2025
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pagamentodossalariosde012026-20260206@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20260206
+DTEND;VALUE=DATE:20260207
+SUMMARY:Pagamento dos salários de 01/2026
+DESCRIPTION:Prazo para pagar os salários da competência 01/2
+ 026: até o 5º dia útil do mês seguinte (sábado conta como d
+ ia útil\; domingos e feriados\, não).\nBase legal: CLT\, ar
+ t. 459\, § 1º\nCalendário: https://dbtz.com.br/CalendarioOb
+ rigacoes/
+CATEGORIES:Pagamento ao empregado
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pagamento dos salários de 01/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:esocialfolhaefechamentode012026-20260218@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20260218
+DTEND;VALUE=DATE:20260219
+SUMMARY:eSocial: folha e fechamento de 01/2026
+DESCRIPTION:Envio dos eventos periódicos da competência 01/2
+ 026 (S-1200\, S-1210 e S-1299). Se o dia 15 não for útil\, 
+ o prazo passa para o primeiro dia útil seguinte.\nBase lega
+ l: Manual de Orientação do eSocial\nCalendário: https://dbt
+ z.com.br/CalendarioObrigacoes/
+CATEGORIES:eSocial
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:eSocial: folha e fechamento de 01/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fgtsdigitalde012026-20260220@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20260220
+DTEND;VALUE=DATE:20260221
+SUMMARY:FGTS Digital de 01/2026
+DESCRIPTION:Pagamento da guia do FGTS Digital da competência
+  01/2026. Se o dia 20 não for útil\, o vencimento é antecip
+ ado.\nBase legal: Lei 8.036/1990\, art. 15 (Lei 14.438/2022
+ )\nCalendário: https://dbtz.com.br/CalendarioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:FGTS Digital de 01/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:darfdadctfwebde012026insseirrf-20260220@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20260220
+DTEND;VALUE=DATE:20260221
+SUMMARY:DARF da DCTFWeb de 01/2026 (INSS e IRRF)
+DESCRIPTION:Pagamento das contribuições previdenciárias e do
+  IRRF sobre salários da competência 01/2026\, pelo DARF emi
+ tido na DCTFWeb. Se o dia 20 não for útil\, o vencimento é 
+ antecipado.\nBase legal: Lei 8.212/1991\, art. 30\; Lei 11.
+ 196/2005\, art. 70\nCalendário: https://dbtz.com.br/Calenda
+ rioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DARF da DCTFWeb de 01/2026 (INSS e IRRF)
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dctfwebde012026-20260227@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20260227
+DTEND;VALUE=DATE:20260228
+SUMMARY:DCTFWeb de 01/2026
+DESCRIPTION:Transmissão da DCTFWeb mensal da competência 01/
+ 2026: até o último dia útil do mês seguinte.\nBase legal: I
+ N RFB 2.237/2024\nCalendário: https://dbtz.com.br/Calendari
+ oObrigacoes/
+CATEGORIES:Declarações (DCTFWeb)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCTFWeb de 01/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:comprovantederendimentosde2025-20260227@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20260227
+DTEND;VALUE=DATE:20260228
+SUMMARY:Comprovante de rendimentos de 2025
+DESCRIPTION:Entrega do comprovante de rendimentos pagos e de
+  IRRF de 2025 aos empregados.\nBase legal: IN RFB 2.060/202
+ 1\nCalendário: https://dbtz.com.br/CalendarioObrigacoes/
+CATEGORIES:Pagamento ao empregado
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Comprovante de rendimentos de 2025
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pagamentodossalariosde022026-20260306@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20260306
+DTEND;VALUE=DATE:20260307
+SUMMARY:Pagamento dos salários de 02/2026
+DESCRIPTION:Prazo para pagar os salários da competência 02/2
+ 026: até o 5º dia útil do mês seguinte (sábado conta como d
+ ia útil\; domingos e feriados\, não).\nBase legal: CLT\, ar
+ t. 459\, § 1º\nCalendário: https://dbtz.com.br/CalendarioOb
+ rigacoes/
+CATEGORIES:Pagamento ao empregado
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pagamento dos salários de 02/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:esocialfolhaefechamentode022026-20260316@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20260316
+DTEND;VALUE=DATE:20260317
+SUMMARY:eSocial: folha e fechamento de 02/2026
+DESCRIPTION:Envio dos eventos periódicos da competência 02/2
+ 026 (S-1200\, S-1210 e S-1299). Se o dia 15 não for útil\, 
+ o prazo passa para o primeiro dia útil seguinte.\nBase lega
+ l: Manual de Orientação do eSocial\nCalendário: https://dbt
+ z.com.br/CalendarioObrigacoes/
+CATEGORIES:eSocial
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:eSocial: folha e fechamento de 02/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fgtsdigitalde022026-20260320@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20260320
+DTEND;VALUE=DATE:20260321
+SUMMARY:FGTS Digital de 02/2026
+DESCRIPTION:Pagamento da guia do FGTS Digital da competência
+  02/2026. Se o dia 20 não for útil\, o vencimento é antecip
+ ado.\nBase legal: Lei 8.036/1990\, art. 15 (Lei 14.438/2022
+ )\nCalendário: https://dbtz.com.br/CalendarioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:FGTS Digital de 02/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:darfdadctfwebde022026insseirrf-20260320@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20260320
+DTEND;VALUE=DATE:20260321
+SUMMARY:DARF da DCTFWeb de 02/2026 (INSS e IRRF)
+DESCRIPTION:Pagamento das contribuições previdenciárias e do
+  IRRF sobre salários da competência 02/2026\, pelo DARF emi
+ tido na DCTFWeb. Se o dia 20 não for útil\, o vencimento é 
+ antecipado.\nBase legal: Lei 8.212/1991\, art. 30\; Lei 11.
+ 196/2005\, art. 70\nCalendário: https://dbtz.com.br/Calenda
+ rioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DARF da DCTFWeb de 02/2026 (INSS e IRRF)
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dctfwebde022026-20260331@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20260331
+DTEND;VALUE=DATE:20260401
+SUMMARY:DCTFWeb de 02/2026
+DESCRIPTION:Transmissão da DCTFWeb mensal da competência 02/
+ 2026: até o último dia útil do mês seguinte.\nBase legal: I
+ N RFB 2.237/2024\nCalendário: https://dbtz.com.br/Calendari
+ oObrigacoes/
+CATEGORIES:Declarações (DCTFWeb)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCTFWeb de 02/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pagamentodossalariosde032026-20260407@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20260407
+DTEND;VALUE=DATE:20260408
+SUMMARY:Pagamento dos salários de 03/2026
+DESCRIPTION:Prazo para pagar os salários da competência 03/2
+ 026: até o 5º dia útil do mês seguinte (sábado conta como d
+ ia útil\; domingos e feriados\, não).\nBase legal: CLT\, ar
+ t. 459\, § 1º\nCalendário: https://dbtz.com.br/CalendarioOb
+ rigacoes/
+CATEGORIES:Pagamento ao empregado
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pagamento dos salários de 03/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:esocialfolhaefechamentode032026-20260415@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20260415
+DTEND;VALUE=DATE:20260416
+SUMMARY:eSocial: folha e fechamento de 03/2026
+DESCRIPTION:Envio dos eventos periódicos da competência 03/2
+ 026 (S-1200\, S-1210 e S-1299). Se o dia 15 não for útil\, 
+ o prazo passa para o primeiro dia útil seguinte.\nBase lega
+ l: Manual de Orientação do eSocial\nCalendário: https://dbt
+ z.com.br/CalendarioObrigacoes/
+CATEGORIES:eSocial
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:eSocial: folha e fechamento de 03/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fgtsdigitalde032026-20260420@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20260420
+DTEND;VALUE=DATE:20260421
+SUMMARY:FGTS Digital de 03/2026
+DESCRIPTION:Pagamento da guia do FGTS Digital da competência
+  03/2026. Se o dia 20 não for útil\, o vencimento é antecip
+ ado.\nBase legal: Lei 8.036/1990\, art. 15 (Lei 14.438/2022
+ )\nCalendário: https://dbtz.com.br/CalendarioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:FGTS Digital de 03/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:darfdadctfwebde032026insseirrf-20260420@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20260420
+DTEND;VALUE=DATE:20260421
+SUMMARY:DARF da DCTFWeb de 03/2026 (INSS e IRRF)
+DESCRIPTION:Pagamento das contribuições previdenciárias e do
+  IRRF sobre salários da competência 03/2026\, pelo DARF emi
+ tido na DCTFWeb. Se o dia 20 não for útil\, o vencimento é 
+ antecipado.\nBase legal: Lei 8.212/1991\, art. 30\; Lei 11.
+ 196/2005\, art. 70\nCalendário: https://dbtz.com.br/Calenda
+ rioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DARF da DCTFWeb de 03/2026 (INSS e IRRF)
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dctfwebde032026-20260430@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20260430
+DTEND;VALUE=DATE:20260501
+SUMMARY:DCTFWeb de 03/2026
+DESCRIPTION:Transmissão da DCTFWeb mensal da competência 03/
+ 2026: até o último dia útil do mês seguinte.\nBase legal: I
+ N RFB 2.237/2024\nCalendário: https://dbtz.com.br/Calendari
+ oObrigacoes/
+CATEGORIES:Declarações (DCTFWeb)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCTFWeb de 03/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pagamentodossalariosde042026-20260507@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20260507
+DTEND;VALUE=DATE:20260508
+SUMMARY:Pagamento dos salários de 04/2026
+DESCRIPTION:Prazo para pagar os salários da competência 04/2
+ 026: até o 5º dia útil do mês seguinte (sábado conta como d
+ ia útil\; domingos e feriados\, não).\nBase legal: CLT\, ar
+ t. 459\, § 1º\nCalendário: https://dbtz.com.br/CalendarioOb
+ rigacoes/
+CATEGORIES:Pagamento ao empregado
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pagamento dos salários de 04/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:esocialfolhaefechamentode042026-20260515@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20260515
+DTEND;VALUE=DATE:20260516
+SUMMARY:eSocial: folha e fechamento de 04/2026
+DESCRIPTION:Envio dos eventos periódicos da competência 04/2
+ 026 (S-1200\, S-1210 e S-1299). Se o dia 15 não for útil\, 
+ o prazo passa para o primeiro dia útil seguinte.\nBase lega
+ l: Manual de Orientação do eSocial\nCalendário: https://dbt
+ z.com.br/CalendarioObrigacoes/
+CATEGORIES:eSocial
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:eSocial: folha e fechamento de 04/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fgtsdigitalde042026-20260520@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20260520
+DTEND;VALUE=DATE:20260521
+SUMMARY:FGTS Digital de 04/2026
+DESCRIPTION:Pagamento da guia do FGTS Digital da competência
+  04/2026. Se o dia 20 não for útil\, o vencimento é antecip
+ ado.\nBase legal: Lei 8.036/1990\, art. 15 (Lei 14.438/2022
+ )\nCalendário: https://dbtz.com.br/CalendarioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:FGTS Digital de 04/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:darfdadctfwebde042026insseirrf-20260520@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20260520
+DTEND;VALUE=DATE:20260521
+SUMMARY:DARF da DCTFWeb de 04/2026 (INSS e IRRF)
+DESCRIPTION:Pagamento das contribuições previdenciárias e do
+  IRRF sobre salários da competência 04/2026\, pelo DARF emi
+ tido na DCTFWeb. Se o dia 20 não for útil\, o vencimento é 
+ antecipado.\nBase legal: Lei 8.212/1991\, art. 30\; Lei 11.
+ 196/2005\, art. 70\nCalendário: https://dbtz.com.br/Calenda
+ rioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DARF da DCTFWeb de 04/2026 (INSS e IRRF)
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dctfwebde042026-20260529@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20260529
+DTEND;VALUE=DATE:20260530
+SUMMARY:DCTFWeb de 04/2026
+DESCRIPTION:Transmissão da DCTFWeb mensal da competência 04/
+ 2026: até o último dia útil do mês seguinte.\nBase legal: I
+ N RFB 2.237/2024\nCalendário: https://dbtz.com.br/Calendari
+ oObrigacoes/
+CATEGORIES:Declarações (DCTFWeb)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCTFWeb de 04/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pagamentodossalariosde052026-20260605@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20260605
+DTEND;VALUE=DATE:20260606
+SUMMARY:Pagamento dos salários de 05/2026
+DESCRIPTION:Prazo para pagar os salários da competência 05/2
+ 026: até o 5º dia útil do mês seguinte (sábado conta como d
+ ia útil\; domingos e feriados\, não).\nBase legal: CLT\, ar
+ t. 459\, § 1º\nCalendário: https://dbtz.com.br/CalendarioOb
+ rigacoes/
+CATEGORIES:Pagamento ao empregado
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pagamento dos salários de 05/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:esocialfolhaefechamentode052026-20260615@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20260615
+DTEND;VALUE=DATE:20260616
+SUMMARY:eSocial: folha e fechamento de 05/2026
+DESCRIPTION:Envio dos eventos periódicos da competência 05/2
+ 026 (S-1200\, S-1210 e S-1299). Se o dia 15 não for útil\, 
+ o prazo passa para o primeiro dia útil seguinte.\nBase lega
+ l: Manual de Orientação do eSocial\nCalendário: https://dbt
+ z.com.br/CalendarioObrigacoes/
+CATEGORIES:eSocial
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:eSocial: folha e fechamento de 05/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fgtsdigitalde052026-20260619@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20260619
+DTEND;VALUE=DATE:20260620
+SUMMARY:FGTS Digital de 05/2026
+DESCRIPTION:Pagamento da guia do FGTS Digital da competência
+  05/2026. Se o dia 20 não for útil\, o vencimento é antecip
+ ado.\nBase legal: Lei 8.036/1990\, art. 15 (Lei 14.438/2022
+ )\nCalendário: https://dbtz.com.br/CalendarioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:FGTS Digital de 05/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:darfdadctfwebde052026insseirrf-20260619@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20260619
+DTEND;VALUE=DATE:20260620
+SUMMARY:DARF da DCTFWeb de 05/2026 (INSS e IRRF)
+DESCRIPTION:Pagamento das contribuições previdenciárias e do
+  IRRF sobre salários da competência 05/2026\, pelo DARF emi
+ tido na DCTFWeb. Se o dia 20 não for útil\, o vencimento é 
+ antecipado.\nBase legal: Lei 8.212/1991\, art. 30\; Lei 11.
+ 196/2005\, art. 70\nCalendário: https://dbtz.com.br/Calenda
+ rioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DARF da DCTFWeb de 05/2026 (INSS e IRRF)
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dctfwebde052026-20260630@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20260630
+DTEND;VALUE=DATE:20260701
+SUMMARY:DCTFWeb de 05/2026
+DESCRIPTION:Transmissão da DCTFWeb mensal da competência 05/
+ 2026: até o último dia útil do mês seguinte.\nBase legal: I
+ N RFB 2.237/2024\nCalendário: https://dbtz.com.br/Calendari
+ oObrigacoes/
+CATEGORIES:Declarações (DCTFWeb)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCTFWeb de 05/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pagamentodossalariosde062026-20260706@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20260706
+DTEND;VALUE=DATE:20260707
+SUMMARY:Pagamento dos salários de 06/2026
+DESCRIPTION:Prazo para pagar os salários da competência 06/2
+ 026: até o 5º dia útil do mês seguinte (sábado conta como d
+ ia útil\; domingos e feriados\, não).\nBase legal: CLT\, ar
+ t. 459\, § 1º\nCalendário: https://dbtz.com.br/CalendarioOb
+ rigacoes/
+CATEGORIES:Pagamento ao empregado
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pagamento dos salários de 06/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:esocialfolhaefechamentode062026-20260715@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20260715
+DTEND;VALUE=DATE:20260716
+SUMMARY:eSocial: folha e fechamento de 06/2026
+DESCRIPTION:Envio dos eventos periódicos da competência 06/2
+ 026 (S-1200\, S-1210 e S-1299). Se o dia 15 não for útil\, 
+ o prazo passa para o primeiro dia útil seguinte.\nBase lega
+ l: Manual de Orientação do eSocial\nCalendário: https://dbt
+ z.com.br/CalendarioObrigacoes/
+CATEGORIES:eSocial
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:eSocial: folha e fechamento de 06/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fgtsdigitalde062026-20260720@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20260720
+DTEND;VALUE=DATE:20260721
+SUMMARY:FGTS Digital de 06/2026
+DESCRIPTION:Pagamento da guia do FGTS Digital da competência
+  06/2026. Se o dia 20 não for útil\, o vencimento é antecip
+ ado.\nBase legal: Lei 8.036/1990\, art. 15 (Lei 14.438/2022
+ )\nCalendário: https://dbtz.com.br/CalendarioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:FGTS Digital de 06/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:darfdadctfwebde062026insseirrf-20260720@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20260720
+DTEND;VALUE=DATE:20260721
+SUMMARY:DARF da DCTFWeb de 06/2026 (INSS e IRRF)
+DESCRIPTION:Pagamento das contribuições previdenciárias e do
+  IRRF sobre salários da competência 06/2026\, pelo DARF emi
+ tido na DCTFWeb. Se o dia 20 não for útil\, o vencimento é 
+ antecipado.\nBase legal: Lei 8.212/1991\, art. 30\; Lei 11.
+ 196/2005\, art. 70\nCalendário: https://dbtz.com.br/Calenda
+ rioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DARF da DCTFWeb de 06/2026 (INSS e IRRF)
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dctfwebde062026-20260731@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20260731
+DTEND;VALUE=DATE:20260801
+SUMMARY:DCTFWeb de 06/2026
+DESCRIPTION:Transmissão da DCTFWeb mensal da competência 06/
+ 2026: até o último dia útil do mês seguinte.\nBase legal: I
+ N RFB 2.237/2024\nCalendário: https://dbtz.com.br/Calendari
+ oObrigacoes/
+CATEGORIES:Declarações (DCTFWeb)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCTFWeb de 06/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pagamentodossalariosde072026-20260806@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20260806
+DTEND;VALUE=DATE:20260807
+SUMMARY:Pagamento dos salários de 07/2026
+DESCRIPTION:Prazo para pagar os salários da competência 07/2
+ 026: até o 5º dia útil do mês seguinte (sábado conta como d
+ ia útil\; domingos e feriados\, não).\nBase legal: CLT\, ar
+ t. 459\, § 1º\nCalendário: https://dbtz.com.br/CalendarioOb
+ rigacoes/
+CATEGORIES:Pagamento ao empregado
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pagamento dos salários de 07/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:esocialfolhaefechamentode072026-20260817@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20260817
+DTEND;VALUE=DATE:20260818
+SUMMARY:eSocial: folha e fechamento de 07/2026
+DESCRIPTION:Envio dos eventos periódicos da competência 07/2
+ 026 (S-1200\, S-1210 e S-1299). Se o dia 15 não for útil\, 
+ o prazo passa para o primeiro dia útil seguinte.\nBase lega
+ l: Manual de Orientação do eSocial\nCalendário: https://dbt
+ z.com.br/CalendarioObrigacoes/
+CATEGORIES:eSocial
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:eSocial: folha e fechamento de 07/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fgtsdigitalde072026-20260820@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20260820
+DTEND;VALUE=DATE:20260821
+SUMMARY:FGTS Digital de 07/2026
+DESCRIPTION:Pagamento da guia do FGTS Digital da competência
+  07/2026. Se o dia 20 não for útil\, o vencimento é antecip
+ ado.\nBase legal: Lei 8.036/1990\, art. 15 (Lei 14.438/2022
+ )\nCalendário: https://dbtz.com.br/CalendarioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:FGTS Digital de 07/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:darfdadctfwebde072026insseirrf-20260820@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20260820
+DTEND;VALUE=DATE:20260821
+SUMMARY:DARF da DCTFWeb de 07/2026 (INSS e IRRF)
+DESCRIPTION:Pagamento das contribuições previdenciárias e do
+  IRRF sobre salários da competência 07/2026\, pelo DARF emi
+ tido na DCTFWeb. Se o dia 20 não for útil\, o vencimento é 
+ antecipado.\nBase legal: Lei 8.212/1991\, art. 30\; Lei 11.
+ 196/2005\, art. 70\nCalendário: https://dbtz.com.br/Calenda
+ rioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DARF da DCTFWeb de 07/2026 (INSS e IRRF)
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dctfwebde072026-20260831@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20260831
+DTEND;VALUE=DATE:20260901
+SUMMARY:DCTFWeb de 07/2026
+DESCRIPTION:Transmissão da DCTFWeb mensal da competência 07/
+ 2026: até o último dia útil do mês seguinte.\nBase legal: I
+ N RFB 2.237/2024\nCalendário: https://dbtz.com.br/Calendari
+ oObrigacoes/
+CATEGORIES:Declarações (DCTFWeb)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCTFWeb de 07/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pagamentodossalariosde082026-20260905@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20260905
+DTEND;VALUE=DATE:20260906
+SUMMARY:Pagamento dos salários de 08/2026
+DESCRIPTION:Prazo para pagar os salários da competência 08/2
+ 026: até o 5º dia útil do mês seguinte (sábado conta como d
+ ia útil\; domingos e feriados\, não).\nBase legal: CLT\, ar
+ t. 459\, § 1º\nCalendário: https://dbtz.com.br/CalendarioOb
+ rigacoes/
+CATEGORIES:Pagamento ao empregado
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pagamento dos salários de 08/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:esocialfolhaefechamentode082026-20260915@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20260915
+DTEND;VALUE=DATE:20260916
+SUMMARY:eSocial: folha e fechamento de 08/2026
+DESCRIPTION:Envio dos eventos periódicos da competência 08/2
+ 026 (S-1200\, S-1210 e S-1299). Se o dia 15 não for útil\, 
+ o prazo passa para o primeiro dia útil seguinte.\nBase lega
+ l: Manual de Orientação do eSocial\nCalendário: https://dbt
+ z.com.br/CalendarioObrigacoes/
+CATEGORIES:eSocial
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:eSocial: folha e fechamento de 08/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fgtsdigitalde082026-20260918@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20260918
+DTEND;VALUE=DATE:20260919
+SUMMARY:FGTS Digital de 08/2026
+DESCRIPTION:Pagamento da guia do FGTS Digital da competência
+  08/2026. Se o dia 20 não for útil\, o vencimento é antecip
+ ado.\nBase legal: Lei 8.036/1990\, art. 15 (Lei 14.438/2022
+ )\nCalendário: https://dbtz.com.br/CalendarioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:FGTS Digital de 08/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:darfdadctfwebde082026insseirrf-20260918@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20260918
+DTEND;VALUE=DATE:20260919
+SUMMARY:DARF da DCTFWeb de 08/2026 (INSS e IRRF)
+DESCRIPTION:Pagamento das contribuições previdenciárias e do
+  IRRF sobre salários da competência 08/2026\, pelo DARF emi
+ tido na DCTFWeb. Se o dia 20 não for útil\, o vencimento é 
+ antecipado.\nBase legal: Lei 8.212/1991\, art. 30\; Lei 11.
+ 196/2005\, art. 70\nCalendário: https://dbtz.com.br/Calenda
+ rioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DARF da DCTFWeb de 08/2026 (INSS e IRRF)
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dctfwebde082026-20260930@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20260930
+DTEND;VALUE=DATE:20261001
+SUMMARY:DCTFWeb de 08/2026
+DESCRIPTION:Transmissão da DCTFWeb mensal da competência 08/
+ 2026: até o último dia útil do mês seguinte.\nBase legal: I
+ N RFB 2.237/2024\nCalendário: https://dbtz.com.br/Calendari
+ oObrigacoes/
+CATEGORIES:Declarações (DCTFWeb)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCTFWeb de 08/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pagamentodossalariosde092026-20261006@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20261006
+DTEND;VALUE=DATE:20261007
+SUMMARY:Pagamento dos salários de 09/2026
+DESCRIPTION:Prazo para pagar os salários da competência 09/2
+ 026: até o 5º dia útil do mês seguinte (sábado conta como d
+ ia útil\; domingos e feriados\, não).\nBase legal: CLT\, ar
+ t. 459\, § 1º\nCalendário: https://dbtz.com.br/CalendarioOb
+ rigacoes/
+CATEGORIES:Pagamento ao empregado
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pagamento dos salários de 09/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:esocialfolhaefechamentode092026-20261015@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20261015
+DTEND;VALUE=DATE:20261016
+SUMMARY:eSocial: folha e fechamento de 09/2026
+DESCRIPTION:Envio dos eventos periódicos da competência 09/2
+ 026 (S-1200\, S-1210 e S-1299). Se o dia 15 não for útil\, 
+ o prazo passa para o primeiro dia útil seguinte.\nBase lega
+ l: Manual de Orientação do eSocial\nCalendário: https://dbt
+ z.com.br/CalendarioObrigacoes/
+CATEGORIES:eSocial
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:eSocial: folha e fechamento de 09/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fgtsdigitalde092026-20261020@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20261020
+DTEND;VALUE=DATE:20261021
+SUMMARY:FGTS Digital de 09/2026
+DESCRIPTION:Pagamento da guia do FGTS Digital da competência
+  09/2026. Se o dia 20 não for útil\, o vencimento é antecip
+ ado.\nBase legal: Lei 8.036/1990\, art. 15 (Lei 14.438/2022
+ )\nCalendário: https://dbtz.com.br/CalendarioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:FGTS Digital de 09/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:darfdadctfwebde092026insseirrf-20261020@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20261020
+DTEND;VALUE=DATE:20261021
+SUMMARY:DARF da DCTFWeb de 09/2026 (INSS e IRRF)
+DESCRIPTION:Pagamento das contribuições previdenciárias e do
+  IRRF sobre salários da competência 09/2026\, pelo DARF emi
+ tido na DCTFWeb. Se o dia 20 não for útil\, o vencimento é 
+ antecipado.\nBase legal: Lei 8.212/1991\, art. 30\; Lei 11.
+ 196/2005\, art. 70\nCalendário: https://dbtz.com.br/Calenda
+ rioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DARF da DCTFWeb de 09/2026 (INSS e IRRF)
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dctfwebde092026-20261030@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20261030
+DTEND;VALUE=DATE:20261031
+SUMMARY:DCTFWeb de 09/2026
+DESCRIPTION:Transmissão da DCTFWeb mensal da competência 09/
+ 2026: até o último dia útil do mês seguinte.\nBase legal: I
+ N RFB 2.237/2024\nCalendário: https://dbtz.com.br/Calendari
+ oObrigacoes/
+CATEGORIES:Declarações (DCTFWeb)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCTFWeb de 09/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pagamentodossalariosde102026-20261107@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20261107
+DTEND;VALUE=DATE:20261108
+SUMMARY:Pagamento dos salários de 10/2026
+DESCRIPTION:Prazo para pagar os salários da competência 10/2
+ 026: até o 5º dia útil do mês seguinte (sábado conta como d
+ ia útil\; domingos e feriados\, não).\nBase legal: CLT\, ar
+ t. 459\, § 1º\nCalendário: https://dbtz.com.br/CalendarioOb
+ rigacoes/
+CATEGORIES:Pagamento ao empregado
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pagamento dos salários de 10/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:esocialfolhaefechamentode102026-20261116@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20261116
+DTEND;VALUE=DATE:20261117
+SUMMARY:eSocial: folha e fechamento de 10/2026
+DESCRIPTION:Envio dos eventos periódicos da competência 10/2
+ 026 (S-1200\, S-1210 e S-1299). Se o dia 15 não for útil\, 
+ o prazo passa para o primeiro dia útil seguinte.\nBase lega
+ l: Manual de Orientação do eSocial\nCalendário: https://dbt
+ z.com.br/CalendarioObrigacoes/
+CATEGORIES:eSocial
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:eSocial: folha e fechamento de 10/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fgtsdigitalde102026-20261119@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20261119
+DTEND;VALUE=DATE:20261120
+SUMMARY:FGTS Digital de 10/2026
+DESCRIPTION:Pagamento da guia do FGTS Digital da competência
+  10/2026. Se o dia 20 não for útil\, o vencimento é antecip
+ ado.\nBase legal: Lei 8.036/1990\, art. 15 (Lei 14.438/2022
+ )\nCalendário: https://dbtz.com.br/CalendarioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:FGTS Digital de 10/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:darfdadctfwebde102026insseirrf-20261119@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20261119
+DTEND;VALUE=DATE:20261120
+SUMMARY:DARF da DCTFWeb de 10/2026 (INSS e IRRF)
+DESCRIPTION:Pagamento das contribuições previdenciárias e do
+  IRRF sobre salários da competência 10/2026\, pelo DARF emi
+ tido na DCTFWeb. Se o dia 20 não for útil\, o vencimento é 
+ antecipado.\nBase legal: Lei 8.212/1991\, art. 30\; Lei 11.
+ 196/2005\, art. 70\nCalendário: https://dbtz.com.br/Calenda
+ rioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DARF da DCTFWeb de 10/2026 (INSS e IRRF)
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dctfwebde102026-20261130@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20261130
+DTEND;VALUE=DATE:20261201
+SUMMARY:DCTFWeb de 10/2026
+DESCRIPTION:Transmissão da DCTFWeb mensal da competência 10/
+ 2026: até o último dia útil do mês seguinte.\nBase legal: I
+ N RFB 2.237/2024\nCalendário: https://dbtz.com.br/Calendari
+ oObrigacoes/
+CATEGORIES:Declarações (DCTFWeb)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCTFWeb de 10/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:13salario1parcela-20261130@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20261130
+DTEND;VALUE=DATE:20261201
+SUMMARY:13º salário: 1ª parcela
+DESCRIPTION:Prazo para pagar a 1ª parcela do 13º salário (me
+ tade\, sem descontos)\, se não foi paga nas férias.\nBase l
+ egal: Lei 4.749/1965\, art. 2º\nCalendário: https://dbtz.co
+ m.br/CalendarioObrigacoes/
+CATEGORIES:Pagamento ao empregado
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:13º salário: 1ª parcela
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pagamentodossalariosde112026-20261205@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:Pagamento dos salários de 11/2026
+DESCRIPTION:Prazo para pagar os salários da competência 11/2
+ 026: até o 5º dia útil do mês seguinte (sábado conta como d
+ ia útil\; domingos e feriados\, não).\nBase legal: CLT\, ar
+ t. 459\, § 1º\nCalendário: https://dbtz.com.br/CalendarioOb
+ rigacoes/
+CATEGORIES:Pagamento ao empregado
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pagamento dos salários de 11/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:esocialfolhaefechamentode112026-20261215@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:eSocial: folha e fechamento de 11/2026
+DESCRIPTION:Envio dos eventos periódicos da competência 11/2
+ 026 (S-1200\, S-1210 e S-1299). Se o dia 15 não for útil\, 
+ o prazo passa para o primeiro dia útil seguinte.\nBase lega
+ l: Manual de Orientação do eSocial\nCalendário: https://dbt
+ z.com.br/CalendarioObrigacoes/
+CATEGORIES:eSocial
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:eSocial: folha e fechamento de 11/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fgtsdigitalde112026-20261218@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:FGTS Digital de 11/2026
+DESCRIPTION:Pagamento da guia do FGTS Digital da competência
+  11/2026. Se o dia 20 não for útil\, o vencimento é antecip
+ ado.\nBase legal: Lei 8.036/1990\, art. 15 (Lei 14.438/2022
+ )\nCalendário: https://dbtz.com.br/CalendarioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:FGTS Digital de 11/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:darfdadctfwebde112026insseirrf-20261218@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:DARF da DCTFWeb de 11/2026 (INSS e IRRF)
+DESCRIPTION:Pagamento das contribuições previdenciárias e do
+  IRRF sobre salários da competência 11/2026\, pelo DARF emi
+ tido na DCTFWeb. Se o dia 20 não for útil\, o vencimento é 
+ antecipado.\nBase legal: Lei 8.212/1991\, art. 30\; Lei 11.
+ 196/2005\, art. 70\nCalendário: https://dbtz.com.br/Calenda
+ rioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DARF da DCTFWeb de 11/2026 (INSS e IRRF)
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:13salario2parcela-20261218@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:13º salário: 2ª parcela
+DESCRIPTION:Prazo para pagar a 2ª parcela do 13º salário\, j
+ á com os descontos de INSS e IRRF.\nBase legal: Lei 4.749/1
+ 965\, art. 1º\nCalendário: https://dbtz.com.br/CalendarioOb
+ rigacoes/
+CATEGORIES:Pagamento ao empregado
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:13º salário: 2ª parcela
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:esocialfolhaanualdo13de2026-20261218@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:eSocial: folha anual do 13º de 2026
+DESCRIPTION:Envio da folha do 13º salário (S-1200 e S-1299 d
+ e período anual) de 2026.\nBase legal: Manual de Orientação
+  do eSocial\nCalendário: https://dbtz.com.br/CalendarioObri
+ gacoes/
+CATEGORIES:eSocial
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:eSocial: folha anual do 13º de 2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dctfwebanual13de2026-20261218@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:DCTFWeb anual (13º) de 2026
+DESCRIPTION:Transmissão da DCTFWeb do 13º salário de 2026. C
+ onfira a data na agenda tributária da Receita Federal.\nBas
+ e legal: IN RFB 2.237/2024\nCalendário: https://dbtz.com.br
+ /CalendarioObrigacoes/
+CATEGORIES:Declarações (DCTFWeb)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCTFWeb anual (13º) de 2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:darfdo13de2026insseirrf-20261218@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:DARF do 13º de 2026 (INSS e IRRF)
+DESCRIPTION:Pagamento das contribuições previdenciárias e do
+  IRRF sobre o 13º salário de 2026.\nBase legal: Lei 8.212/1
+ 991\, art. 30\, § 1º\nCalendário: https://dbtz.com.br/Calen
+ darioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DARF do 13º de 2026 (INSS e IRRF)
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dctfwebde112026-20261231@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:DCTFWeb de 11/2026
+DESCRIPTION:Transmissão da DCTFWeb mensal da competência 11/
+ 2026: até o último dia útil do mês seguinte.\nBase legal: I
+ N RFB 2.237/2024\nCalendário: https://dbtz.com.br/Calendari
+ oObrigacoes/
+CATEGORIES:Declarações (DCTFWeb)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCTFWeb de 11/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pagamentodossalariosde122026-20270107@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:Pagamento dos salários de 12/2026
+DESCRIPTION:Prazo para pagar os salários da competência 12/2
+ 026: até o 5º dia útil do mês seguinte (sábado conta como d
+ ia útil\; domingos e feriados\, não).\nBase legal: CLT\, ar
+ t. 459\, § 1º\nCalendário: https://dbtz.com.br/CalendarioOb
+ rigacoes/
+CATEGORIES:Pagamento ao empregado
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pagamento dos salários de 12/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:esocialfolhaefechamentode122026-20270115@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:eSocial: folha e fechamento de 12/2026
+DESCRIPTION:Envio dos eventos periódicos da competência 12/2
+ 026 (S-1200\, S-1210 e S-1299). Se o dia 15 não for útil\, 
+ o prazo passa para o primeiro dia útil seguinte.\nBase lega
+ l: Manual de Orientação do eSocial\nCalendário: https://dbt
+ z.com.br/CalendarioObrigacoes/
+CATEGORIES:eSocial
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:eSocial: folha e fechamento de 12/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fgtsdigitalde122026-20270120@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:FGTS Digital de 12/2026
+DESCRIPTION:Pagamento da guia do FGTS Digital da competência
+  12/2026\, incluindo o FGTS do 13º salário. Se o dia 20 não
+  for útil\, o vencimento é antecipado.\nBase legal: Lei 8.0
+ 36/1990\, art. 15 (Lei 14.438/2022)\nCalendário: https://db
+ tz.com.br/CalendarioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:FGTS Digital de 12/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:darfdadctfwebde122026insseirrf-20270120@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:DARF da DCTFWeb de 12/2026 (INSS e IRRF)
+DESCRIPTION:Pagamento das contribuições previdenciárias e do
+  IRRF sobre salários da competência 12/2026\, pelo DARF emi
+ tido na DCTFWeb. Se o dia 20 não for útil\, o vencimento é 
+ antecipado.\nBase legal: Lei 8.212/1991\, art. 30\; Lei 11.
+ 196/2005\, art. 70\nCalendário: https://dbtz.com.br/Calenda
+ rioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DARF da DCTFWeb de 12/2026 (INSS e IRRF)
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dctfwebde122026-20270129@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:DCTFWeb de 12/2026
+DESCRIPTION:Transmissão da DCTFWeb mensal da competência 12/
+ 2026: até o último dia útil do mês seguinte.\nBase legal: I
+ N RFB 2.237/2024\nCalendário: https://dbtz.com.br/Calendari
+ oObrigacoes/
+CATEGORIES:Declarações (DCTFWeb)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCTFWeb de 12/2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pagamentodossalariosde012027-20270205@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270206
+SUMMARY:Pagamento dos salários de 01/2027
+DESCRIPTION:Prazo para pagar os salários da competência 01/2
+ 027: até o 5º dia útil do mês seguinte (sábado conta como d
+ ia útil\; domingos e feriados\, não).\nBase legal: CLT\, ar
+ t. 459\, § 1º\nCalendário: https://dbtz.com.br/CalendarioOb
+ rigacoes/
+CATEGORIES:Pagamento ao empregado
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pagamento dos salários de 01/2027
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:esocialfolhaefechamentode012027-20270215@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:eSocial: folha e fechamento de 01/2027
+DESCRIPTION:Envio dos eventos periódicos da competência 01/2
+ 027 (S-1200\, S-1210 e S-1299). Se o dia 15 não for útil\, 
+ o prazo passa para o primeiro dia útil seguinte.\nBase lega
+ l: Manual de Orientação do eSocial\nCalendário: https://dbt
+ z.com.br/CalendarioObrigacoes/
+CATEGORIES:eSocial
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:eSocial: folha e fechamento de 01/2027
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fgtsdigitalde012027-20270219@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270220
+SUMMARY:FGTS Digital de 01/2027
+DESCRIPTION:Pagamento da guia do FGTS Digital da competência
+  01/2027. Se o dia 20 não for útil\, o vencimento é antecip
+ ado.\nBase legal: Lei 8.036/1990\, art. 15 (Lei 14.438/2022
+ )\nCalendário: https://dbtz.com.br/CalendarioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:FGTS Digital de 01/2027
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:darfdadctfwebde012027insseirrf-20270219@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270220
+SUMMARY:DARF da DCTFWeb de 01/2027 (INSS e IRRF)
+DESCRIPTION:Pagamento das contribuições previdenciárias e do
+  IRRF sobre salários da competência 01/2027\, pelo DARF emi
+ tido na DCTFWeb. Se o dia 20 não for útil\, o vencimento é 
+ antecipado.\nBase legal: Lei 8.212/1991\, art. 30\; Lei 11.
+ 196/2005\, art. 70\nCalendário: https://dbtz.com.br/Calenda
+ rioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DARF da DCTFWeb de 01/2027 (INSS e IRRF)
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dctfwebde012027-20270226@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270227
+SUMMARY:DCTFWeb de 01/2027
+DESCRIPTION:Transmissão da DCTFWeb mensal da competência 01/
+ 2027: até o último dia útil do mês seguinte.\nBase legal: I
+ N RFB 2.237/2024\nCalendário: https://dbtz.com.br/Calendari
+ oObrigacoes/
+CATEGORIES:Declarações (DCTFWeb)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCTFWeb de 01/2027
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:comprovantederendimentosde2026-20270226@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270227
+SUMMARY:Comprovante de rendimentos de 2026
+DESCRIPTION:Entrega do comprovante de rendimentos pagos e de
+  IRRF de 2026 aos empregados.\nBase legal: IN RFB 2.060/202
+ 1\nCalendário: https://dbtz.com.br/CalendarioObrigacoes/
+CATEGORIES:Pagamento ao empregado
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Comprovante de rendimentos de 2026
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pagamentodossalariosde022027-20270305@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270306
+SUMMARY:Pagamento dos salários de 02/2027
+DESCRIPTION:Prazo para pagar os salários da competência 02/2
+ 027: até o 5º dia útil do mês seguinte (sábado conta como d
+ ia útil\; domingos e feriados\, não).\nBase legal: CLT\, ar
+ t. 459\, § 1º\nCalendário: https://dbtz.com.br/CalendarioOb
+ rigacoes/
+CATEGORIES:Pagamento ao empregado
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pagamento dos salários de 02/2027
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:esocialfolhaefechamentode022027-20270315@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:eSocial: folha e fechamento de 02/2027
+DESCRIPTION:Envio dos eventos periódicos da competência 02/2
+ 027 (S-1200\, S-1210 e S-1299). Se o dia 15 não for útil\, 
+ o prazo passa para o primeiro dia útil seguinte.\nBase lega
+ l: Manual de Orientação do eSocial\nCalendário: https://dbt
+ z.com.br/CalendarioObrigacoes/
+CATEGORIES:eSocial
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:eSocial: folha e fechamento de 02/2027
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fgtsdigitalde022027-20270319@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20270319
+DTEND;VALUE=DATE:20270320
+SUMMARY:FGTS Digital de 02/2027
+DESCRIPTION:Pagamento da guia do FGTS Digital da competência
+  02/2027. Se o dia 20 não for útil\, o vencimento é antecip
+ ado.\nBase legal: Lei 8.036/1990\, art. 15 (Lei 14.438/2022
+ )\nCalendário: https://dbtz.com.br/CalendarioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:FGTS Digital de 02/2027
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:darfdadctfwebde022027insseirrf-20270319@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20270319
+DTEND;VALUE=DATE:20270320
+SUMMARY:DARF da DCTFWeb de 02/2027 (INSS e IRRF)
+DESCRIPTION:Pagamento das contribuições previdenciárias e do
+  IRRF sobre salários da competência 02/2027\, pelo DARF emi
+ tido na DCTFWeb. Se o dia 20 não for útil\, o vencimento é 
+ antecipado.\nBase legal: Lei 8.212/1991\, art. 30\; Lei 11.
+ 196/2005\, art. 70\nCalendário: https://dbtz.com.br/Calenda
+ rioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DARF da DCTFWeb de 02/2027 (INSS e IRRF)
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dctfwebde022027-20270331@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:DCTFWeb de 02/2027
+DESCRIPTION:Transmissão da DCTFWeb mensal da competência 02/
+ 2027: até o último dia útil do mês seguinte.\nBase legal: I
+ N RFB 2.237/2024\nCalendário: https://dbtz.com.br/Calendari
+ oObrigacoes/
+CATEGORIES:Declarações (DCTFWeb)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCTFWeb de 02/2027
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pagamentodossalariosde032027-20270406@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20270406
+DTEND;VALUE=DATE:20270407
+SUMMARY:Pagamento dos salários de 03/2027
+DESCRIPTION:Prazo para pagar os salários da competência 03/2
+ 027: até o 5º dia útil do mês seguinte (sábado conta como d
+ ia útil\; domingos e feriados\, não).\nBase legal: CLT\, ar
+ t. 459\, § 1º\nCalendário: https://dbtz.com.br/CalendarioOb
+ rigacoes/
+CATEGORIES:Pagamento ao empregado
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pagamento dos salários de 03/2027
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:esocialfolhaefechamentode032027-20270415@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:eSocial: folha e fechamento de 03/2027
+DESCRIPTION:Envio dos eventos periódicos da competência 03/2
+ 027 (S-1200\, S-1210 e S-1299). Se o dia 15 não for útil\, 
+ o prazo passa para o primeiro dia útil seguinte.\nBase lega
+ l: Manual de Orientação do eSocial\nCalendário: https://dbt
+ z.com.br/CalendarioObrigacoes/
+CATEGORIES:eSocial
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:eSocial: folha e fechamento de 03/2027
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fgtsdigitalde032027-20270420@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20270420
+DTEND;VALUE=DATE:20270421
+SUMMARY:FGTS Digital de 03/2027
+DESCRIPTION:Pagamento da guia do FGTS Digital da competência
+  03/2027. Se o dia 20 não for útil\, o vencimento é antecip
+ ado.\nBase legal: Lei 8.036/1990\, art. 15 (Lei 14.438/2022
+ )\nCalendário: https://dbtz.com.br/CalendarioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:FGTS Digital de 03/2027
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:darfdadctfwebde032027insseirrf-20270420@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20270420
+DTEND;VALUE=DATE:20270421
+SUMMARY:DARF da DCTFWeb de 03/2027 (INSS e IRRF)
+DESCRIPTION:Pagamento das contribuições previdenciárias e do
+  IRRF sobre salários da competência 03/2027\, pelo DARF emi
+ tido na DCTFWeb. Se o dia 20 não for útil\, o vencimento é 
+ antecipado.\nBase legal: Lei 8.212/1991\, art. 30\; Lei 11.
+ 196/2005\, art. 70\nCalendário: https://dbtz.com.br/Calenda
+ rioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DARF da DCTFWeb de 03/2027 (INSS e IRRF)
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dctfwebde032027-20270430@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:DCTFWeb de 03/2027
+DESCRIPTION:Transmissão da DCTFWeb mensal da competência 03/
+ 2027: até o último dia útil do mês seguinte.\nBase legal: I
+ N RFB 2.237/2024\nCalendário: https://dbtz.com.br/Calendari
+ oObrigacoes/
+CATEGORIES:Declarações (DCTFWeb)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCTFWeb de 03/2027
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pagamentodossalariosde042027-20270507@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20270507
+DTEND;VALUE=DATE:20270508
+SUMMARY:Pagamento dos salários de 04/2027
+DESCRIPTION:Prazo para pagar os salários da competência 04/2
+ 027: até o 5º dia útil do mês seguinte (sábado conta como d
+ ia útil\; domingos e feriados\, não).\nBase legal: CLT\, ar
+ t. 459\, § 1º\nCalendário: https://dbtz.com.br/CalendarioOb
+ rigacoes/
+CATEGORIES:Pagamento ao empregado
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pagamento dos salários de 04/2027
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:esocialfolhaefechamentode042027-20270517@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20270517
+DTEND;VALUE=DATE:20270518
+SUMMARY:eSocial: folha e fechamento de 04/2027
+DESCRIPTION:Envio dos eventos periódicos da competência 04/2
+ 027 (S-1200\, S-1210 e S-1299). Se o dia 15 não for útil\, 
+ o prazo passa para o primeiro dia útil seguinte.\nBase lega
+ l: Manual de Orientação do eSocial\nCalendário: https://dbt
+ z.com.br/CalendarioObrigacoes/
+CATEGORIES:eSocial
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:eSocial: folha e fechamento de 04/2027
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fgtsdigitalde042027-20270520@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20270520
+DTEND;VALUE=DATE:20270521
+SUMMARY:FGTS Digital de 04/2027
+DESCRIPTION:Pagamento da guia do FGTS Digital da competência
+  04/2027. Se o dia 20 não for útil\, o vencimento é antecip
+ ado.\nBase legal: Lei 8.036/1990\, art. 15 (Lei 14.438/2022
+ )\nCalendário: https://dbtz.com.br/CalendarioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:FGTS Digital de 04/2027
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:darfdadctfwebde042027insseirrf-20270520@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20270520
+DTEND;VALUE=DATE:20270521
+SUMMARY:DARF da DCTFWeb de 04/2027 (INSS e IRRF)
+DESCRIPTION:Pagamento das contribuições previdenciárias e do
+  IRRF sobre salários da competência 04/2027\, pelo DARF emi
+ tido na DCTFWeb. Se o dia 20 não for útil\, o vencimento é 
+ antecipado.\nBase legal: Lei 8.212/1991\, art. 30\; Lei 11.
+ 196/2005\, art. 70\nCalendário: https://dbtz.com.br/Calenda
+ rioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DARF da DCTFWeb de 04/2027 (INSS e IRRF)
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dctfwebde042027-20270531@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20270531
+DTEND;VALUE=DATE:20270601
+SUMMARY:DCTFWeb de 04/2027
+DESCRIPTION:Transmissão da DCTFWeb mensal da competência 04/
+ 2027: até o último dia útil do mês seguinte.\nBase legal: I
+ N RFB 2.237/2024\nCalendário: https://dbtz.com.br/Calendari
+ oObrigacoes/
+CATEGORIES:Declarações (DCTFWeb)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCTFWeb de 04/2027
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pagamentodossalariosde052027-20270605@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20270605
+DTEND;VALUE=DATE:20270606
+SUMMARY:Pagamento dos salários de 05/2027
+DESCRIPTION:Prazo para pagar os salários da competência 05/2
+ 027: até o 5º dia útil do mês seguinte (sábado conta como d
+ ia útil\; domingos e feriados\, não).\nBase legal: CLT\, ar
+ t. 459\, § 1º\nCalendário: https://dbtz.com.br/CalendarioOb
+ rigacoes/
+CATEGORIES:Pagamento ao empregado
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pagamento dos salários de 05/2027
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:esocialfolhaefechamentode052027-20270615@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20270615
+DTEND;VALUE=DATE:20270616
+SUMMARY:eSocial: folha e fechamento de 05/2027
+DESCRIPTION:Envio dos eventos periódicos da competência 05/2
+ 027 (S-1200\, S-1210 e S-1299). Se o dia 15 não for útil\, 
+ o prazo passa para o primeiro dia útil seguinte.\nBase lega
+ l: Manual de Orientação do eSocial\nCalendário: https://dbt
+ z.com.br/CalendarioObrigacoes/
+CATEGORIES:eSocial
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:eSocial: folha e fechamento de 05/2027
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fgtsdigitalde052027-20270618@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20270618
+DTEND;VALUE=DATE:20270619
+SUMMARY:FGTS Digital de 05/2027
+DESCRIPTION:Pagamento da guia do FGTS Digital da competência
+  05/2027. Se o dia 20 não for útil\, o vencimento é antecip
+ ado.\nBase legal: Lei 8.036/1990\, art. 15 (Lei 14.438/2022
+ )\nCalendário: https://dbtz.com.br/CalendarioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:FGTS Digital de 05/2027
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:darfdadctfwebde052027insseirrf-20270618@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20270618
+DTEND;VALUE=DATE:20270619
+SUMMARY:DARF da DCTFWeb de 05/2027 (INSS e IRRF)
+DESCRIPTION:Pagamento das contribuições previdenciárias e do
+  IRRF sobre salários da competência 05/2027\, pelo DARF emi
+ tido na DCTFWeb. Se o dia 20 não for útil\, o vencimento é 
+ antecipado.\nBase legal: Lei 8.212/1991\, art. 30\; Lei 11.
+ 196/2005\, art. 70\nCalendário: https://dbtz.com.br/Calenda
+ rioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DARF da DCTFWeb de 05/2027 (INSS e IRRF)
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dctfwebde052027-20270630@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:DCTFWeb de 05/2027
+DESCRIPTION:Transmissão da DCTFWeb mensal da competência 05/
+ 2027: até o último dia útil do mês seguinte.\nBase legal: I
+ N RFB 2.237/2024\nCalendário: https://dbtz.com.br/Calendari
+ oObrigacoes/
+CATEGORIES:Declarações (DCTFWeb)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCTFWeb de 05/2027
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pagamentodossalariosde062027-20270706@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20270706
+DTEND;VALUE=DATE:20270707
+SUMMARY:Pagamento dos salários de 06/2027
+DESCRIPTION:Prazo para pagar os salários da competência 06/2
+ 027: até o 5º dia útil do mês seguinte (sábado conta como d
+ ia útil\; domingos e feriados\, não).\nBase legal: CLT\, ar
+ t. 459\, § 1º\nCalendário: https://dbtz.com.br/CalendarioOb
+ rigacoes/
+CATEGORIES:Pagamento ao empregado
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pagamento dos salários de 06/2027
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:esocialfolhaefechamentode062027-20270715@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20270715
+DTEND;VALUE=DATE:20270716
+SUMMARY:eSocial: folha e fechamento de 06/2027
+DESCRIPTION:Envio dos eventos periódicos da competência 06/2
+ 027 (S-1200\, S-1210 e S-1299). Se o dia 15 não for útil\, 
+ o prazo passa para o primeiro dia útil seguinte.\nBase lega
+ l: Manual de Orientação do eSocial\nCalendário: https://dbt
+ z.com.br/CalendarioObrigacoes/
+CATEGORIES:eSocial
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:eSocial: folha e fechamento de 06/2027
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fgtsdigitalde062027-20270720@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20270720
+DTEND;VALUE=DATE:20270721
+SUMMARY:FGTS Digital de 06/2027
+DESCRIPTION:Pagamento da guia do FGTS Digital da competência
+  06/2027. Se o dia 20 não for útil\, o vencimento é antecip
+ ado.\nBase legal: Lei 8.036/1990\, art. 15 (Lei 14.438/2022
+ )\nCalendário: https://dbtz.com.br/CalendarioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:FGTS Digital de 06/2027
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:darfdadctfwebde062027insseirrf-20270720@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20270720
+DTEND;VALUE=DATE:20270721
+SUMMARY:DARF da DCTFWeb de 06/2027 (INSS e IRRF)
+DESCRIPTION:Pagamento das contribuições previdenciárias e do
+  IRRF sobre salários da competência 06/2027\, pelo DARF emi
+ tido na DCTFWeb. Se o dia 20 não for útil\, o vencimento é 
+ antecipado.\nBase legal: Lei 8.212/1991\, art. 30\; Lei 11.
+ 196/2005\, art. 70\nCalendário: https://dbtz.com.br/Calenda
+ rioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DARF da DCTFWeb de 06/2027 (INSS e IRRF)
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dctfwebde062027-20270730@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20270730
+DTEND;VALUE=DATE:20270731
+SUMMARY:DCTFWeb de 06/2027
+DESCRIPTION:Transmissão da DCTFWeb mensal da competência 06/
+ 2027: até o último dia útil do mês seguinte.\nBase legal: I
+ N RFB 2.237/2024\nCalendário: https://dbtz.com.br/Calendari
+ oObrigacoes/
+CATEGORIES:Declarações (DCTFWeb)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCTFWeb de 06/2027
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pagamentodossalariosde072027-20270806@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20270806
+DTEND;VALUE=DATE:20270807
+SUMMARY:Pagamento dos salários de 07/2027
+DESCRIPTION:Prazo para pagar os salários da competência 07/2
+ 027: até o 5º dia útil do mês seguinte (sábado conta como d
+ ia útil\; domingos e feriados\, não).\nBase legal: CLT\, ar
+ t. 459\, § 1º\nCalendário: https://dbtz.com.br/CalendarioOb
+ rigacoes/
+CATEGORIES:Pagamento ao empregado
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pagamento dos salários de 07/2027
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:esocialfolhaefechamentode072027-20270816@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20270816
+DTEND;VALUE=DATE:20270817
+SUMMARY:eSocial: folha e fechamento de 07/2027
+DESCRIPTION:Envio dos eventos periódicos da competência 07/2
+ 027 (S-1200\, S-1210 e S-1299). Se o dia 15 não for útil\, 
+ o prazo passa para o primeiro dia útil seguinte.\nBase lega
+ l: Manual de Orientação do eSocial\nCalendário: https://dbt
+ z.com.br/CalendarioObrigacoes/
+CATEGORIES:eSocial
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:eSocial: folha e fechamento de 07/2027
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fgtsdigitalde072027-20270820@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20270820
+DTEND;VALUE=DATE:20270821
+SUMMARY:FGTS Digital de 07/2027
+DESCRIPTION:Pagamento da guia do FGTS Digital da competência
+  07/2027. Se o dia 20 não for útil\, o vencimento é antecip
+ ado.\nBase legal: Lei 8.036/1990\, art. 15 (Lei 14.438/2022
+ )\nCalendário: https://dbtz.com.br/CalendarioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:FGTS Digital de 07/2027
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:darfdadctfwebde072027insseirrf-20270820@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20270820
+DTEND;VALUE=DATE:20270821
+SUMMARY:DARF da DCTFWeb de 07/2027 (INSS e IRRF)
+DESCRIPTION:Pagamento das contribuições previdenciárias e do
+  IRRF sobre salários da competência 07/2027\, pelo DARF emi
+ tido na DCTFWeb. Se o dia 20 não for útil\, o vencimento é 
+ antecipado.\nBase legal: Lei 8.212/1991\, art. 30\; Lei 11.
+ 196/2005\, art. 70\nCalendário: https://dbtz.com.br/Calenda
+ rioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DARF da DCTFWeb de 07/2027 (INSS e IRRF)
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dctfwebde072027-20270831@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20270831
+DTEND;VALUE=DATE:20270901
+SUMMARY:DCTFWeb de 07/2027
+DESCRIPTION:Transmissão da DCTFWeb mensal da competência 07/
+ 2027: até o último dia útil do mês seguinte.\nBase legal: I
+ N RFB 2.237/2024\nCalendário: https://dbtz.com.br/Calendari
+ oObrigacoes/
+CATEGORIES:Declarações (DCTFWeb)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCTFWeb de 07/2027
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pagamentodossalariosde082027-20270906@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20270906
+DTEND;VALUE=DATE:20270907
+SUMMARY:Pagamento dos salários de 08/2027
+DESCRIPTION:Prazo para pagar os salários da competência 08/2
+ 027: até o 5º dia útil do mês seguinte (sábado conta como d
+ ia útil\; domingos e feriados\, não).\nBase legal: CLT\, ar
+ t. 459\, § 1º\nCalendário: https://dbtz.com.br/CalendarioOb
+ rigacoes/
+CATEGORIES:Pagamento ao empregado
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pagamento dos salários de 08/2027
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:esocialfolhaefechamentode082027-20270915@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20270915
+DTEND;VALUE=DATE:20270916
+SUMMARY:eSocial: folha e fechamento de 08/2027
+DESCRIPTION:Envio dos eventos periódicos da competência 08/2
+ 027 (S-1200\, S-1210 e S-1299). Se o dia 15 não for útil\, 
+ o prazo passa para o primeiro dia útil seguinte.\nBase lega
+ l: Manual de Orientação do eSocial\nCalendário: https://dbt
+ z.com.br/CalendarioObrigacoes/
+CATEGORIES:eSocial
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:eSocial: folha e fechamento de 08/2027
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fgtsdigitalde082027-20270920@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20270920
+DTEND;VALUE=DATE:20270921
+SUMMARY:FGTS Digital de 08/2027
+DESCRIPTION:Pagamento da guia do FGTS Digital da competência
+  08/2027. Se o dia 20 não for útil\, o vencimento é antecip
+ ado.\nBase legal: Lei 8.036/1990\, art. 15 (Lei 14.438/2022
+ )\nCalendário: https://dbtz.com.br/CalendarioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:FGTS Digital de 08/2027
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:darfdadctfwebde082027insseirrf-20270920@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20270920
+DTEND;VALUE=DATE:20270921
+SUMMARY:DARF da DCTFWeb de 08/2027 (INSS e IRRF)
+DESCRIPTION:Pagamento das contribuições previdenciárias e do
+  IRRF sobre salários da competência 08/2027\, pelo DARF emi
+ tido na DCTFWeb. Se o dia 20 não for útil\, o vencimento é 
+ antecipado.\nBase legal: Lei 8.212/1991\, art. 30\; Lei 11.
+ 196/2005\, art. 70\nCalendário: https://dbtz.com.br/Calenda
+ rioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DARF da DCTFWeb de 08/2027 (INSS e IRRF)
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dctfwebde082027-20270930@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20270930
+DTEND;VALUE=DATE:20271001
+SUMMARY:DCTFWeb de 08/2027
+DESCRIPTION:Transmissão da DCTFWeb mensal da competência 08/
+ 2027: até o último dia útil do mês seguinte.\nBase legal: I
+ N RFB 2.237/2024\nCalendário: https://dbtz.com.br/Calendari
+ oObrigacoes/
+CATEGORIES:Declarações (DCTFWeb)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCTFWeb de 08/2027
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pagamentodossalariosde092027-20271006@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20271006
+DTEND;VALUE=DATE:20271007
+SUMMARY:Pagamento dos salários de 09/2027
+DESCRIPTION:Prazo para pagar os salários da competência 09/2
+ 027: até o 5º dia útil do mês seguinte (sábado conta como d
+ ia útil\; domingos e feriados\, não).\nBase legal: CLT\, ar
+ t. 459\, § 1º\nCalendário: https://dbtz.com.br/CalendarioOb
+ rigacoes/
+CATEGORIES:Pagamento ao empregado
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pagamento dos salários de 09/2027
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:esocialfolhaefechamentode092027-20271015@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20271015
+DTEND;VALUE=DATE:20271016
+SUMMARY:eSocial: folha e fechamento de 09/2027
+DESCRIPTION:Envio dos eventos periódicos da competência 09/2
+ 027 (S-1200\, S-1210 e S-1299). Se o dia 15 não for útil\, 
+ o prazo passa para o primeiro dia útil seguinte.\nBase lega
+ l: Manual de Orientação do eSocial\nCalendário: https://dbt
+ z.com.br/CalendarioObrigacoes/
+CATEGORIES:eSocial
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:eSocial: folha e fechamento de 09/2027
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fgtsdigitalde092027-20271020@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20271020
+DTEND;VALUE=DATE:20271021
+SUMMARY:FGTS Digital de 09/2027
+DESCRIPTION:Pagamento da guia do FGTS Digital da competência
+  09/2027. Se o dia 20 não for útil\, o vencimento é antecip
+ ado.\nBase legal: Lei 8.036/1990\, art. 15 (Lei 14.438/2022
+ )\nCalendário: https://dbtz.com.br/CalendarioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:FGTS Digital de 09/2027
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:darfdadctfwebde092027insseirrf-20271020@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20271020
+DTEND;VALUE=DATE:20271021
+SUMMARY:DARF da DCTFWeb de 09/2027 (INSS e IRRF)
+DESCRIPTION:Pagamento das contribuições previdenciárias e do
+  IRRF sobre salários da competência 09/2027\, pelo DARF emi
+ tido na DCTFWeb. Se o dia 20 não for útil\, o vencimento é 
+ antecipado.\nBase legal: Lei 8.212/1991\, art. 30\; Lei 11.
+ 196/2005\, art. 70\nCalendário: https://dbtz.com.br/Calenda
+ rioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DARF da DCTFWeb de 09/2027 (INSS e IRRF)
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dctfwebde092027-20271029@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20271029
+DTEND;VALUE=DATE:20271030
+SUMMARY:DCTFWeb de 09/2027
+DESCRIPTION:Transmissão da DCTFWeb mensal da competência 09/
+ 2027: até o último dia útil do mês seguinte.\nBase legal: I
+ N RFB 2.237/2024\nCalendário: https://dbtz.com.br/Calendari
+ oObrigacoes/
+CATEGORIES:Declarações (DCTFWeb)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCTFWeb de 09/2027
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pagamentodossalariosde102027-20271106@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20271106
+DTEND;VALUE=DATE:20271107
+SUMMARY:Pagamento dos salários de 10/2027
+DESCRIPTION:Prazo para pagar os salários da competência 10/2
+ 027: até o 5º dia útil do mês seguinte (sábado conta como d
+ ia útil\; domingos e feriados\, não).\nBase legal: CLT\, ar
+ t. 459\, § 1º\nCalendário: https://dbtz.com.br/CalendarioOb
+ rigacoes/
+CATEGORIES:Pagamento ao empregado
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pagamento dos salários de 10/2027
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:esocialfolhaefechamentode102027-20271116@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20271116
+DTEND;VALUE=DATE:20271117
+SUMMARY:eSocial: folha e fechamento de 10/2027
+DESCRIPTION:Envio dos eventos periódicos da competência 10/2
+ 027 (S-1200\, S-1210 e S-1299). Se o dia 15 não for útil\, 
+ o prazo passa para o primeiro dia útil seguinte.\nBase lega
+ l: Manual de Orientação do eSocial\nCalendário: https://dbt
+ z.com.br/CalendarioObrigacoes/
+CATEGORIES:eSocial
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:eSocial: folha e fechamento de 10/2027
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fgtsdigitalde102027-20271119@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20271119
+DTEND;VALUE=DATE:20271120
+SUMMARY:FGTS Digital de 10/2027
+DESCRIPTION:Pagamento da guia do FGTS Digital da competência
+  10/2027. Se o dia 20 não for útil\, o vencimento é antecip
+ ado.\nBase legal: Lei 8.036/1990\, art. 15 (Lei 14.438/2022
+ )\nCalendário: https://dbtz.com.br/CalendarioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:FGTS Digital de 10/2027
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:darfdadctfwebde102027insseirrf-20271119@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20271119
+DTEND;VALUE=DATE:20271120
+SUMMARY:DARF da DCTFWeb de 10/2027 (INSS e IRRF)
+DESCRIPTION:Pagamento das contribuições previdenciárias e do
+  IRRF sobre salários da competência 10/2027\, pelo DARF emi
+ tido na DCTFWeb. Se o dia 20 não for útil\, o vencimento é 
+ antecipado.\nBase legal: Lei 8.212/1991\, art. 30\; Lei 11.
+ 196/2005\, art. 70\nCalendário: https://dbtz.com.br/Calenda
+ rioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DARF da DCTFWeb de 10/2027 (INSS e IRRF)
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dctfwebde102027-20271130@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20271130
+DTEND;VALUE=DATE:20271201
+SUMMARY:DCTFWeb de 10/2027
+DESCRIPTION:Transmissão da DCTFWeb mensal da competência 10/
+ 2027: até o último dia útil do mês seguinte.\nBase legal: I
+ N RFB 2.237/2024\nCalendário: https://dbtz.com.br/Calendari
+ oObrigacoes/
+CATEGORIES:Declarações (DCTFWeb)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCTFWeb de 10/2027
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:13salario1parcela-20271130@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20271130
+DTEND;VALUE=DATE:20271201
+SUMMARY:13º salário: 1ª parcela
+DESCRIPTION:Prazo para pagar a 1ª parcela do 13º salário (me
+ tade\, sem descontos)\, se não foi paga nas férias.\nBase l
+ egal: Lei 4.749/1965\, art. 2º\nCalendário: https://dbtz.co
+ m.br/CalendarioObrigacoes/
+CATEGORIES:Pagamento ao empregado
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:13º salário: 1ª parcela
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pagamentodossalariosde112027-20271206@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20271206
+DTEND;VALUE=DATE:20271207
+SUMMARY:Pagamento dos salários de 11/2027
+DESCRIPTION:Prazo para pagar os salários da competência 11/2
+ 027: até o 5º dia útil do mês seguinte (sábado conta como d
+ ia útil\; domingos e feriados\, não).\nBase legal: CLT\, ar
+ t. 459\, § 1º\nCalendário: https://dbtz.com.br/CalendarioOb
+ rigacoes/
+CATEGORIES:Pagamento ao empregado
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pagamento dos salários de 11/2027
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:esocialfolhaefechamentode112027-20271215@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20271215
+DTEND;VALUE=DATE:20271216
+SUMMARY:eSocial: folha e fechamento de 11/2027
+DESCRIPTION:Envio dos eventos periódicos da competência 11/2
+ 027 (S-1200\, S-1210 e S-1299). Se o dia 15 não for útil\, 
+ o prazo passa para o primeiro dia útil seguinte.\nBase lega
+ l: Manual de Orientação do eSocial\nCalendário: https://dbt
+ z.com.br/CalendarioObrigacoes/
+CATEGORIES:eSocial
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:eSocial: folha e fechamento de 11/2027
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fgtsdigitalde112027-20271220@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20271220
+DTEND;VALUE=DATE:20271221
+SUMMARY:FGTS Digital de 11/2027
+DESCRIPTION:Pagamento da guia do FGTS Digital da competência
+  11/2027. Se o dia 20 não for útil\, o vencimento é antecip
+ ado.\nBase legal: Lei 8.036/1990\, art. 15 (Lei 14.438/2022
+ )\nCalendário: https://dbtz.com.br/CalendarioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:FGTS Digital de 11/2027
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:darfdadctfwebde112027insseirrf-20271220@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20271220
+DTEND;VALUE=DATE:20271221
+SUMMARY:DARF da DCTFWeb de 11/2027 (INSS e IRRF)
+DESCRIPTION:Pagamento das contribuições previdenciárias e do
+  IRRF sobre salários da competência 11/2027\, pelo DARF emi
+ tido na DCTFWeb. Se o dia 20 não for útil\, o vencimento é 
+ antecipado.\nBase legal: Lei 8.212/1991\, art. 30\; Lei 11.
+ 196/2005\, art. 70\nCalendário: https://dbtz.com.br/Calenda
+ rioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DARF da DCTFWeb de 11/2027 (INSS e IRRF)
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:13salario2parcela-20271220@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20271220
+DTEND;VALUE=DATE:20271221
+SUMMARY:13º salário: 2ª parcela
+DESCRIPTION:Prazo para pagar a 2ª parcela do 13º salário\, j
+ á com os descontos de INSS e IRRF.\nBase legal: Lei 4.749/1
+ 965\, art. 1º\nCalendário: https://dbtz.com.br/CalendarioOb
+ rigacoes/
+CATEGORIES:Pagamento ao empregado
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:13º salário: 2ª parcela
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:esocialfolhaanualdo13de2027-20271220@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20271220
+DTEND;VALUE=DATE:20271221
+SUMMARY:eSocial: folha anual do 13º de 2027
+DESCRIPTION:Envio da folha do 13º salário (S-1200 e S-1299 d
+ e período anual) de 2027.\nBase legal: Manual de Orientação
+  do eSocial\nCalendário: https://dbtz.com.br/CalendarioObri
+ gacoes/
+CATEGORIES:eSocial
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:eSocial: folha anual do 13º de 2027
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dctfwebanual13de2027-20271220@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20271220
+DTEND;VALUE=DATE:20271221
+SUMMARY:DCTFWeb anual (13º) de 2027
+DESCRIPTION:Transmissão da DCTFWeb do 13º salário de 2027. C
+ onfira a data na agenda tributária da Receita Federal.\nBas
+ e legal: IN RFB 2.237/2024\nCalendário: https://dbtz.com.br
+ /CalendarioObrigacoes/
+CATEGORIES:Declarações (DCTFWeb)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCTFWeb anual (13º) de 2027
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:darfdo13de2027insseirrf-20271220@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20271220
+DTEND;VALUE=DATE:20271221
+SUMMARY:DARF do 13º de 2027 (INSS e IRRF)
+DESCRIPTION:Pagamento das contribuições previdenciárias e do
+  IRRF sobre o 13º salário de 2027.\nBase legal: Lei 8.212/1
+ 991\, art. 30\, § 1º\nCalendário: https://dbtz.com.br/Calen
+ darioObrigacoes/
+CATEGORIES:Recolhimentos (DARF e FGTS)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DARF do 13º de 2027 (INSS e IRRF)
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dctfwebde112027-20271231@dbtz.com.br
+DTSTAMP:20261218T163607Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:DCTFWeb de 11/2027
+DESCRIPTION:Transmissão da DCTFWeb mensal da competência 11/
+ 2027: até o último dia útil do mês seguinte.\nBase legal: I
+ N RFB 2.237/2024\nCalendário: https://dbtz.com.br/Calendari
+ oObrigacoes/
+CATEGORIES:Declarações (DCTFWeb)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCTFWeb de 11/2027
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
