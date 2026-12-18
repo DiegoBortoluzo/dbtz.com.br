@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora IRRF 2026 com Isenção até R$ 5 mil | DBTZ</title>
+  <meta name="description" content="Calculadora IRRF 2026 grátis: imposto de renda na fonte do salário, 13º e férias com a isenção até R$ 5 mil (Lei 15.270) e conferência em lote por CSV.">
+  <meta name="keywords" content="calculadora IRRF, calculadora IRRF 2026, imposto de renda retido na fonte, tabela IRRF 2026, cálculo IRRF, isenção 5 mil, Lei 15.270, redução imposto de renda, IRRF 13º salário, IRRF férias, conferência folha de pagamento">
+  <meta name="author" content="DBTZ Tecnologia">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://dbtz.com.br/CalculadoraIRRF/">
+  <meta name="theme-color" content="#061a3b">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="DBTZ Tecnologia">
+  <meta property="og:title" content="Calculadora IRRF 2026 com a isenção até R$ 5 mil">
+  <meta property="og:description" content="Calcule o IRRF do salário, 13º e férias com a redução da Lei 15.270/2025 e confira a folha inteira importando um CSV. Grátis, sem cadastro e sem enviar dados.">
+  <meta property="og:url" content="https://dbtz.com.br/CalculadoraIRRF/">
+  <meta property="og:image" content="https://dbtz.com.br/logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Calculadora IRRF 2026 com a isenção até R$ 5 mil">
+  <meta name="twitter:description" content="IRRF do salário, 13º e férias com memória de cálculo e conferência em lote por CSV.">
+  <meta name="twitter:image" content="https://dbtz.com.br/logo.png">
+  <link rel="icon" href="../logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://dbtz.com.br/CalculadoraIRRF/#app",
+        "name": "Calculadora IRRF 2026",
+        "url": "https://dbtz.com.br/CalculadoraIRRF/",
+        "description": "Calcula o imposto de renda retido na fonte (IRRF) do salário, 13º salário e férias com a tabela progressiva, o desconto simplificado e a redução da Lei 15.270/2025, e confere a folha em lote a partir de um arquivo CSV.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Qualquer navegador",
+        "inLanguage": "pt-BR",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" },
+        "featureList": [
+          "Tabela progressiva mensal do IRRF de maio/2023 a 2026",
+          "Redução da Lei 15.270/2025 (isenção até R$ 5.000,00)",
+          "Escolha automática entre desconto simplificado e deduções legais",
+          "IRRF do salário mensal, 13º salário e férias",
+          "Conferência em lote por CSV com diagnóstico de divergências"
+        ],
+        "publisher": { "@id": "https://dbtz.com.br/#org" }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://dbtz.com.br/#org",
+        "name": "DBTZ Tecnologia",
+        "url": "https://dbtz.com.br/",
+        "logo": "https://dbtz.com.br/logo.png"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "DBTZ Tecnologia", "item": "https://dbtz.com.br/" },
+          { "@type": "ListItem", "position": 2, "name": "Ferramentas", "item": "https://dbtz.com.br/#ferramentas" },
+          { "@type": "ListItem", "position": 3, "name": "Calculadora IRRF", "item": "https://dbtz.com.br/CalculadoraIRRF/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "Quem ganha até R$ 5.000 paga imposto de renda em 2026?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Não. Desde janeiro de 2026 a Lei 15.270/2025 concede uma redução de até R$ 312,89 no imposto mensal, o que zera o IRRF de quem tem rendimentos tributáveis de até R$ 5.000,00 no mês. Entre R$ 5.000,01 e R$ 7.350,00 a redução é parcial e diminui conforme o rendimento aumenta." } },
+          { "@type": "Question", "name": "Como calcular a redução do IRRF entre R$ 5.000,01 e R$ 7.350,00?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Calcule o imposto normalmente pela tabela progressiva e subtraia a redução de R$ 978,62 menos 0,133145 vezes os rendimentos tributáveis do mês. A redução não pode ser maior que o imposto calculado. Acima de R$ 7.350,00 não há redução." } },
+          { "@type": "Question", "name": "O que é o desconto simplificado do IRRF?",
+            "acceptedAnswer": { "@type": "Answer", "text": "É uma dedução fixa de R$ 607,20 por mês que substitui as deduções legais (INSS, dependentes, pensão alimentícia e previdência privada). A fonte pagadora deve usar a opção mais vantajosa para o trabalhador: o desconto simplificado só vale quando é maior que a soma das deduções legais." } },
+          { "@type": "Question", "name": "Qual o valor da dedução por dependente no IRRF 2026?",
+            "acceptedAnswer": { "@type": "Answer", "text": "R$ 189,59 por dependente por mês. Ela entra nas deduções legais e não é somada ao desconto simplificado." } },
+          { "@type": "Question", "name": "A redução da Lei 15.270/2025 vale para o 13º salário?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Sim. A lei determina que a redução também seja aplicada no imposto cobrado exclusivamente na fonte sobre o 13º salário, que é calculado separadamente dos demais rendimentos do mês." } },
+          { "@type": "Question", "name": "Como conferir o IRRF de vários funcionários de uma vez?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Baixe o modelo de CSV nesta página, preencha uma linha por funcionário com a competência, os rendimentos tributáveis, as deduções e o IRRF calculado pela sua folha, e importe o arquivo. A calculadora recalcula cada linha, aponta as divergências e sugere a causa provável." } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topo">
+    <div class="wrap bar">
+      <a href="../" class="brand" aria-label="DBTZ Tecnologia, página inicial"><img src="../logo.png" alt="DBTZ Tecnologia" width="120" height="46"></a>
+      <nav aria-label="Seções da página">
+        <a href="#calculadora">Calculadora</a>
+        <a href="#lote">Conferência em lote</a>
+        <a href="#tabela-irrf-2026">Tabela 2026</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a href="../#ferramentas" class="cta">Outras ferramentas</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="wrap">
+      <ol class="breadcrumb">
+        <li><a href="../">Início</a></li>
+        <li><a href="../#ferramentas">Ferramentas</a></li>
+        <li aria-current="page">Calculadora IRRF</li>
+      </ol>
+      <h1>Calculadora IRRF 2026</h1>
+      <p>Calcule o imposto de renda retido na fonte do salário, do 13º e das férias com a tabela progressiva, o desconto simplificado e a <strong>isenção até R$ 5 mil da Lei 15.270/2025</strong>. Informe o IRRF da sua folha para conferir, ou importe um CSV e confira a folha inteira de uma vez.</p>
+      <div class="selos"><span>Gratuita e sem cadastro</span><span>Memória de cálculo</span><span>Conferência em lote por CSV</span><span>Dados não saem do navegador</span></div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <!-- Calculadora -->
+    <section class="card" id="calculadora" aria-labelledby="t-calc">
+      <h2 id="t-calc">Calcular o IRRF</h2>
+      <p class="sub">O resultado é atualizado enquanto você digita.</p>
+      <div class="calc">
+        <form class="form" id="form" autocomplete="off" onsubmit="return false">
+          <div class="campo">
+            <label for="cComp">Competência (mês de pagamento)</label>
+            <input type="month" id="cComp" min="2023-05" required>
+          </div>
+          <div class="campo">
+            <span id="lTipo">Tipo de rendimento</span>
+            <div class="seg" role="radiogroup" aria-labelledby="lTipo">
+              <label><input type="radio" name="tipo" value="mensal" checked><span>Salário</span></label>
+              <label><input type="radio" name="tipo" value="13"><span>13º</span></label>
+              <label><input type="radio" name="tipo" value="ferias"><span>Férias</span></label>
+            </div>
+          </div>
+          <div class="campo full">
+            <label for="cBruto">Rendimentos tributáveis</label>
+            <div class="moeda"><input id="cBruto" inputmode="decimal" placeholder="0,00"></div>
+            <small id="ajudaBruto">Salário e demais verbas sujeitas ao IR no mês (horas extras, adicionais, comissões…), antes dos descontos.</small>
+          </div>
+          <div class="campo">
+            <label for="cInss">INSS descontado</label>
+            <div class="moeda"><input id="cInss" inputmode="decimal" placeholder="0,00" disabled></div>
+            <label class="chk"><input type="checkbox" id="cInssAuto" checked> Calcular pela tabela do INSS</label>
+          </div>
+          <div class="campo">
+            <label for="cDep">Dependentes</label>
+            <div class="passo-num">
+              <button type="button" data-dep="-1" aria-label="Diminuir dependentes">−</button>
+              <input id="cDep" type="number" min="0" max="30" value="0" inputmode="numeric">
+              <button type="button" data-dep="1" aria-label="Aumentar dependentes">+</button>
+            </div>
+          </div>
+          <div class="campo">
+            <label for="cPensao">Pensão alimentícia</label>
+            <div class="moeda"><input id="cPensao" inputmode="decimal" placeholder="0,00"></div>
+          </div>
+          <div class="campo">
+            <label for="cPrev">Previdência privada</label>
+            <div class="moeda"><input id="cPrev" inputmode="decimal" placeholder="0,00"></div>
+            <small>PGBL, fundo de pensão ou Funpresp.</small>
+          </div>
+          <div class="campo full">
+            <label for="cModo">Forma de dedução</label>
+            <select id="cModo">
+              <option value="auto">Automática: a mais vantajosa (regra da Receita)</option>
+              <option value="simplificado">Forçar desconto simplificado</option>
+              <option value="legal">Forçar deduções legais</option>
+            </select>
+          </div>
+          <div class="campo full">
+            <label for="cInformado">IRRF da sua folha (opcional, para conferir)</label>
+            <div class="moeda"><input id="cInformado" inputmode="decimal" placeholder="Deixe em branco para só calcular"></div>
+          </div>
+          <div class="acoes full">
+            <button type="button" class="btn ghost" id="btnLimpar">Limpar</button>
+            <button type="button" class="btn ghost" id="btnLink" title="Copia um link com os valores preenchidos">Copiar link do cálculo</button>
+            <button type="button" class="btn ghost" id="btnImprimir">Imprimir / PDF</button>
+          </div>
+        </form>
+
+        <div class="res" id="resultado" aria-live="polite">
+          <div class="res-top">
+            <div>
+              <div class="rot" id="rRotulo">IRRF a reter</div>
+              <div class="valor" id="rValor">R$ 0,00</div>
+              <div class="efetiva" id="rEfetiva">Preencha os rendimentos tributáveis</div>
+            </div>
+          </div>
+          <div id="rStatus"></div>
+          <table class="linhas" id="rLinhas"></table>
+          <div class="comparativo" id="rComparativo"></div>
+          <details class="memoria" id="rMemoria"><summary>Memória de cálculo</summary><ol id="rPassos"></ol></details>
+          <p class="aviso" id="rTabela"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lote -->
+    <section class="card" id="lote" aria-labelledby="t-lote">
+      <h2 id="t-lote">Conferência do IRRF em lote (CSV)</h2>
+      <p class="sub">Importe uma planilha com uma linha por funcionário: a calculadora recalcula o IRRF de cada um, compara com o valor da sua folha e aponta a causa provável das diferenças.</p>
+      <div class="aviso-lgpd"><strong>Seus dados não saem deste computador.</strong> O arquivo é lido e processado apenas no seu navegador; nada é enviado a servidor.</div>
+      <div class="acoes" style="margin-bottom:14px">
+        <a class="btn" href="modelo-conferencia-irrf.csv" download>Baixar modelo do CSV</a>
+        <button type="button" class="btn ghost" id="btnExemploLote">Carregar exemplo</button>
+        <a class="btn ghost" href="#layout-csv">Ver layout das colunas</a>
+      </div>
+      <label class="dropzone" id="dropzone">
+        <input type="file" id="inputCsv" accept=".csv,.txt,text/csv" hidden>
+        <strong>Arraste o arquivo CSV aqui ou clique para escolher</strong>
+        <span>Separador ponto e vírgula (padrão do Excel em português) ou vírgula · valores como 1.234,56 ou 1234.56</span>
+      </label>
+      <div class="lote-opcoes">
+        <div class="campo"><label for="lTol">Tolerância (R$)</label><input id="lTol" type="number" min="0" step="0.01" value="0.01"></div>
+        <div class="campo"><label for="lModo">Forma de dedução</label><select id="lModo"><option value="auto">Automática (mais vantajosa)</option><option value="simplificado">Desconto simplificado</option><option value="legal">Deduções legais</option></select></div>
+        <div class="campo"><label for="lComp">Competência padrão</label><input type="month" id="lComp" min="2023-05"><small>Usada quando a coluna vier vazia.</small></div>
+      </div>
+      <div id="loteResultado" hidden>
+        <p id="loteArquivo" class="aviso" style="margin:0"></p>
+        <div class="resumo" id="loteResumo"></div>
+        <div class="barra-lote">
+          <div class="acoes">
+            <input type="search" id="loteBusca" placeholder="Buscar identificador ou nome" style="width:240px" aria-label="Buscar no lote">
+            <label class="chk"><input type="checkbox" id="loteSoDiv"> Só divergências e erros</label>
+          </div>
+          <button type="button" class="btn ghost" id="btnExportar">Exportar resultado (CSV)</button>
+        </div>
+        <div class="tabela-wrap"><table class="grade" id="loteGrade"></table></div>
+      </div>
+    </section>
+
+    <!-- Conteúdo -->
+    <div class="conteudo">
+      <article>
+        <section class="card" id="tabela-irrf-2026">
+          <h2>Tabela do IRRF 2026 (mensal)</h2>
+          <p>A tabela progressiva mensal em vigor desde maio de 2025 (Lei 15.191/2025) continua valendo em 2026. A novidade de 2026 é a <strong>redução do imposto</strong> criada pela Lei 15.270/2025, aplicada depois do cálculo pela tabela.</p>
+          <table class="tab">
+            <caption>Tabela progressiva mensal do IRRF · 2026</caption>
+            <thead><tr><th>Base de cálculo (R$)</th><th>Alíquota</th><th>Parcela a deduzir (R$)</th></tr></thead>
+            <tbody>
+              <tr><td>Até 2.428,80</td><td>Isento</td><td class="n">0,00</td></tr>
+              <tr><td>De 2.428,81 até 2.826,65</td><td>7,5%</td><td class="n">182,16</td></tr>
+              <tr><td>De 2.826,66 até 3.751,05</td><td>15%</td><td class="n">394,16</td></tr>
+              <tr><td>De 3.751,06 até 4.664,68</td><td>22,5%</td><td class="n">675,49</td></tr>
+              <tr><td>Acima de 4.664,68</td><td>27,5%</td><td class="n">908,73</td></tr>
+            </tbody>
+          </table>
+          <ul>
+            <li><strong>Dedução por dependente:</strong> R$ 189,59 por mês.</li>
+            <li><strong>Desconto simplificado:</strong> R$ 607,20 por mês, no lugar das deduções legais, quando for mais vantajoso.</li>
+          </ul>
+
+          <h3 id="reducao-lei-15270">Redução do IRRF em 2026 (Lei 15.270/2025)</h3>
+          <table class="tab">
+            <caption>Redução mensal do imposto · a partir de janeiro/2026</caption>
+            <thead><tr><th>Rendimentos tributáveis no mês (R$)</th><th>Redução do imposto</th></tr></thead>
+            <tbody>
+              <tr><td>Até 5.000,00</td><td>Até R$ 312,89 (o imposto fica zerado)</td></tr>
+              <tr><td>De 5.000,01 até 7.350,00</td><td>R$ 978,62 − (0,133145 × rendimentos tributáveis)</td></tr>
+              <tr><td>Acima de 7.350,00</td><td>Sem redução</td></tr>
+            </tbody>
+          </table>
+          <p>A redução é calculada sobre os <strong>rendimentos tributáveis</strong> (o valor bruto sujeito ao IR), não sobre a base de cálculo, e nunca pode ser maior que o imposto apurado. Ela também se aplica ao IRRF do 13º salário.</p>
+
+          <h3 id="tabela-inss-2026">Tabela do INSS 2026 (empregado)</h3>
+          <p>O INSS descontado é dedução legal do IRRF. A calculadora usa a tabela progressiva abaixo quando você deixa o cálculo automático.</p>
+          <table class="tab">
+            <caption>Contribuição do empregado · 2026</caption>
+            <thead><tr><th>Salário de contribuição (R$)</th><th>Alíquota</th></tr></thead>
+            <tbody>
+              <tr><td>Até 1.621,00</td><td>7,5%</td></tr>
+              <tr><td>De 1.621,01 até 2.902,84</td><td>9%</td></tr>
+              <tr><td>De 2.902,85 até 4.354,27</td><td>12%</td></tr>
+              <tr><td>De 4.354,28 até 8.475,55 (teto)</td><td>14%</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="card" id="como-calcular">
+          <h2>Como calcular o IRRF passo a passo</h2>
+          <ol>
+            <li><strong>Some os rendimentos tributáveis do mês:</strong> salário, horas extras, adicionais, comissões e demais verbas com incidência de IR.</li>
+            <li><strong>Calcule as deduções legais:</strong> INSS + R$ 189,59 por dependente + pensão alimentícia + previdência privada.</li>
+            <li><strong>Compare com o desconto simplificado</strong> (R$ 607,20) e use o maior dos dois.</li>
+            <li><strong>Encontre a base de cálculo:</strong> rendimentos tributáveis − dedução escolhida.</li>
+            <li><strong>Aplique a tabela:</strong> base × alíquota da faixa − parcela a deduzir.</li>
+            <li><strong>Aplique a redução da Lei 15.270/2025</strong> conforme os rendimentos tributáveis.</li>
+          </ol>
+          <h3>Exemplo: salário de R$ 6.500,00 com 1 dependente (2026)</h3>
+          <div class="formula">
+            INSS (tabela 2026): R$ 711,51<br>
+            Deduções legais: 711,51 + 189,59 = R$ 901,10 (maior que o simplificado de R$ 607,20)<br>
+            Base de cálculo: 6.500,00 − 901,10 = R$ 5.598,90<br>
+            Imposto pela tabela: 5.598,90 × 27,5% − 908,73 = R$ 630,97<br>
+            Redução: 978,62 − 0,133145 × 6.500,00 = R$ 113,18<br>
+            <strong>IRRF a reter: 630,97 − 113,18 = R$ 517,79</strong>
+          </div>
+          <p><button type="button" class="link" id="btnExemploCalc">Abrir este exemplo na calculadora</button></p>
+        </section>
+
+        <section class="card" id="simplificado-ou-legal">
+          <h2>Desconto simplificado ou deduções legais?</h2>
+          <p>Desde maio de 2023 a fonte pagadora pode aplicar o <strong>desconto simplificado mensal</strong> no lugar das deduções legais. A regra é usar o que for mais vantajoso para o trabalhador: na prática, o simplificado ganha quando INSS, dependentes, pensão e previdência privada somam menos de R$ 607,20, o que é comum em salários até cerca de R$ 5.500 sem dependentes.</p>
+          <p>Com o desconto simplificado, o INSS e os dependentes <strong>não</strong> são deduzidos (o simplificado substitui todos). A calculadora mostra os dois cenários lado a lado e destaca o que foi usado.</p>
+        </section>
+
+        <section class="card" id="irrf-13-ferias">
+          <h2>IRRF do 13º salário e das férias</h2>
+          <p><strong>13º salário:</strong> tem tributação exclusiva na fonte, calculada separadamente dos demais rendimentos, no pagamento da 2ª parcela (ou na rescisão). A base é o valor integral do 13º menos o INSS do 13º e as demais deduções. A redução da Lei 15.270/2025 também se aplica.</p>
+          <p><strong>Férias:</strong> o IRRF das férias (com o 1/3 constitucional) é calculado separadamente do salário do mês, no momento do pagamento, com a mesma tabela mensal. Abono pecuniário (venda de 10 dias) e seu 1/3 não são tributados.</p>
+          <p>Para conferir esses casos, selecione <em>13º</em> ou <em>Férias</em> na calculadora, ou use as colunas <code>tipo</code> = 13 ou FERIAS no CSV.</p>
+        </section>
+
+        <section class="card" id="layout-csv">
+          <h2>Layout do CSV para conferência em lote</h2>
+          <p>Use a primeira linha como cabeçalho, com os nomes abaixo (maiúsculas, acentos e a ordem das colunas não importam). O separador pode ser ponto e vírgula ou vírgula. <a href="modelo-conferencia-irrf.csv" download>Baixe o modelo pronto</a> e abra no Excel ou no Google Planilhas.</p>
+          <div class="tabela-wrap" style="max-height:none">
+            <table class="tab" id="tabLayout" style="margin:0">
+              <thead><tr><th>Coluna</th><th>Obrigatória</th><th>Formato</th><th>Descrição</th></tr></thead>
+              <tbody>
+                <tr><td><code>identificador</code></td><td>Não</td><td>Texto</td><td>Matrícula, CPF ou outro código para localizar a linha.</td></tr>
+                <tr><td><code>nome</code></td><td>Não</td><td>Texto</td><td>Nome do funcionário ou descrição.</td></tr>
+                <tr><td><code>competencia</code></td><td>Sim*</td><td>MM/AAAA</td><td>Mês de pagamento: define a tabela aplicada (a partir de 05/2023). Também aceita AAAA-MM ou AAAAMM. *Pode ficar vazia se você escolher a competência padrão na tela.</td></tr>
+                <tr><td><code>tipo</code></td><td>Não</td><td>MENSAL, 13 ou FERIAS</td><td>Tipo de rendimento. Vazio = MENSAL.</td></tr>
+                <tr><td><code>rendimentos_tributaveis</code></td><td>Sim</td><td>Valor (1.234,56)</td><td>Soma dos rendimentos sujeitos ao IR, antes das deduções.</td></tr>
+                <tr><td><code>inss</code></td><td>Não</td><td>Valor</td><td>INSS descontado. Vazio = calculado pela tabela da competência.</td></tr>
+                <tr><td><code>dependentes</code></td><td>Não</td><td>Número inteiro</td><td>Quantidade de dependentes para IR. Vazio = 0.</td></tr>
+                <tr><td><code>pensao_alimenticia</code></td><td>Não</td><td>Valor</td><td>Pensão alimentícia judicial descontada. Vazio = 0.</td></tr>
+                <tr><td><code>previdencia_privada</code></td><td>Não</td><td>Valor</td><td>Previdência complementar dedutível. Vazio = 0.</td></tr>
+                <tr><td><code>irrf_informado</code></td><td>Não</td><td>Valor</td><td>IRRF calculado pela sua folha. Se preenchido, a linha é conferida e a diferença é apontada.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top:12px">Quando há divergência, a calculadora testa as causas mais comuns e mostra a provável: desconto simplificado x deduções legais, redução da Lei 15.270 não aplicada, tabela desatualizada, número de dependentes ou INSS diferente.</p>
+        </section>
+
+        <section class="card faq" id="duvidas">
+          <h2>Dúvidas frequentes sobre o IRRF</h2>
+          <details open><summary>Quem ganha até R$ 5.000 paga imposto de renda em 2026?</summary>
+            <p>Não. Desde janeiro de 2026 a Lei 15.270/2025 concede uma redução de até R$ 312,89 no imposto mensal, o que zera o IRRF de quem tem rendimentos tributáveis de até R$ 5.000,00 no mês. Entre R$ 5.000,01 e R$ 7.350,00 a redução é parcial e diminui conforme o rendimento aumenta.</p></details>
+          <details><summary>Como calcular a redução do IRRF entre R$ 5.000,01 e R$ 7.350,00?</summary>
+            <p>Calcule o imposto normalmente pela tabela progressiva e subtraia a redução de R$ 978,62 menos 0,133145 vezes os rendimentos tributáveis do mês. A redução não pode ser maior que o imposto calculado. Acima de R$ 7.350,00 não há redução.</p></details>
+          <details><summary>O que é o desconto simplificado do IRRF?</summary>
+            <p>É uma dedução fixa de R$ 607,20 por mês que substitui as deduções legais (INSS, dependentes, pensão alimentícia e previdência privada). A fonte pagadora deve usar a opção mais vantajosa para o trabalhador: o desconto simplificado só vale quando é maior que a soma das deduções legais.</p></details>
+          <details><summary>Qual o valor da dedução por dependente no IRRF 2026?</summary>
+            <p>R$ 189,59 por dependente por mês. Ela entra nas deduções legais e não é somada ao desconto simplificado.</p></details>
+          <details><summary>A redução da Lei 15.270/2025 vale para o 13º salário?</summary>
+            <p>Sim. A lei determina que a redução também seja aplicada no imposto cobrado exclusivamente na fonte sobre o 13º salário, que é calculado separadamente dos demais rendimentos do mês.</p></details>
+          <details><summary>Como conferir o IRRF de vários funcionários de uma vez?</summary>
+            <p>Baixe o modelo de CSV nesta página, preencha uma linha por funcionário com a competência, os rendimentos tributáveis, as deduções e o IRRF calculado pela sua folha, e importe o arquivo. A calculadora recalcula cada linha, aponta as divergências e sugere a causa provável.</p></details>
+          <p class="aviso">Ferramenta de apoio à conferência. Não substitui a análise do profissional responsável nem as orientações oficiais da Receita Federal. Casos como PLR, rendimentos recebidos acumuladamente (RRA), moléstia grave e aposentados com 65 anos ou mais têm regras próprias e não são tratados aqui.</p>
+        </section>
+      </article>
+
+      <aside>
+        <div class="card">
+          <h2>Sua folha está no Protheus?</h2>
+          <p>A <a href="../AuditoriaFolha/">Auditoria de Folha</a> recalcula INSS, IRRF e FGTS de todos os funcionários direto das tabelas do Protheus (SRC/SRD, SRV, SRA) e aponta as divergências.</p>
+          <ul>
+            <li>✔ Consultoria TOTVS Protheus RH</li>
+            <li>✔ BPO de Folha de Pagamento</li>
+            <li>✔ Atualizações legais e eSocial</li>
+          </ul>
+          <a class="btn" href="https://api.whatsapp.com/send?phone=5519999195243&amp;text=Ol%C3%A1!%20Vim%20pela%20Calculadora%20IRRF." target="_blank" rel="noopener">Falar com a DBTZ</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 <a href="../">DBTZ Tecnologia</a> · Consultoria Protheus RH e BPO de Folha · CNPJ 68.756.891/0001-44</span>
+      <span>Tabelas atualizadas em dezembro/2026</span>
+    </div>
+  </footer>
+
+  <script src="irrf.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

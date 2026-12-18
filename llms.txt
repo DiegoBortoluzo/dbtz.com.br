@@ -1,0 +1,33 @@
+# DBTZ Tecnologia
+
+> Consultoria especializada em TOTVS Microsiga Protheus nos módulos de RH (Gestão de Pessoal, Ponto Eletrônico e eSocial), BPO de Folha de Pagamento, desenvolvimento de sistemas web e automação com IA. Liderada por Diego Bortoluzo, com vivência de Departamento Pessoal desde 2007 e de Protheus desde 2009. Atendimento 100% remoto para todo o Brasil.
+
+Informações-chave:
+
+- Mais de 19 anos em DP e RH, mais de 17 anos com Protheus e mais de 200 clientes atendidos.
+- Sede em São Paulo/SP (Pinheiros), com atuação presencial em Campinas/SP e região.
+- CNPJ 68.756.891/0001-44.
+- Idioma do site e do atendimento: português (Brasil).
+- Contato: WhatsApp (19) 9 9919-5243, e-mail diego.bortoluzo@dbtz.com.br, LinkedIn https://www.linkedin.com/in/diego-bortoluzo
+
+## Páginas
+
+- [Página inicial](https://dbtz.com.br/): quem é a DBTZ, serviços, competências, ferramentas e contato.
+
+## Serviços
+
+- [Consultoria e Suporte Protheus](https://dbtz.com.br/#servicos): suporte e orientação a usuários em Gestão de Pessoal, Ponto Eletrônico e eSocial; implantação e migração; atualização de versões e releases; demandas legais; treinamento de equipes.
+- [BPO de Folha de Pagamento](https://dbtz.com.br/#servicos): cálculo e conferência da folha, gestão do ponto eletrônico, apuração de encargos e guias, transmissões do eSocial e tratamento de dados conforme a LGPD.
+- [Sistemas Web, IA e Automação](https://dbtz.com.br/#servicos): software sob demanda (Node.js, Express, Prisma), banco de dados Supabase/PostgreSQL, automação de processos com n8n, agentes de IA para rotinas internas, rotinas ADVPL e consultas SQL.
+- [Gestão de Projetos](https://dbtz.com.br/#servicos): projetos de implantação e melhoria com metodologia preditiva ou ágil (Scrum), agendamento de consultores, status reports e documentação completa.
+
+## Ferramentas
+
+- [Calculadora IRRF 2026](https://dbtz.com.br/CalculadoraIRRF/): calculadora gratuita do imposto de renda retido na fonte do salário, 13º salário e férias, com a tabela progressiva mensal (de maio/2023 a 2026), escolha automática entre desconto simplificado (R$ 607,20) e deduções legais (INSS, R$ 189,59 por dependente, pensão alimentícia, previdência privada) e a redução da Lei 15.270/2025 (IRRF zerado para rendimentos até R$ 5.000,00 e redução parcial até R$ 7.350,00). Mostra a memória de cálculo, confere o IRRF informado pela folha e faz conferência em lote importando um CSV (modelo para download na página), apontando a causa provável das divergências. Roda 100% no navegador.
+- [Auditoria de Folha · Protheus](https://dbtz.com.br/AuditoriaFolha/): ferramenta gratuita que recalcula INSS, IRRF e FGTS a partir das tabelas do Protheus (SRC/SRD, SRV, SRA e opcionais SRB, SRR, SR8, SR3) e aponta divergências. Confere também o 13º salário (2ª parcela), verbas por referência (horas extras, DSR, adicionais), cadastro e limites legais, lançamentos manuais e variações em relação ao mês anterior, com diagnóstico do IRRF (inclusive a redução da Lei 15.270/2025). Aceita o pacote ZIP gerado pela rotina U_DBTZAUD ou exportações XML/CSV da Consulta Genérica. Roda 100% no navegador: os arquivos não são enviados a nenhum servidor. É uma ferramenta de apoio à conferência e não substitui a análise do profissional responsável.
+
+## Contato
+
+- [WhatsApp](https://api.whatsapp.com/send?phone=5519999195243): (19) 9 9919-5243.
+- [E-mail](mailto:diego.bortoluzo@dbtz.com.br): diego.bortoluzo@dbtz.com.br.
+- [LinkedIn](https://www.linkedin.com/in/diego-bortoluzo): perfil de Diego Bortoluzo.

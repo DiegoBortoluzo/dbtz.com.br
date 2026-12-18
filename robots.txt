@@ -1,0 +1,11 @@
+User-agent: *
+# Sites de clientes e modelos (não são conteúdo da DBTZ)
+Disallow: /oficina/
+# Piloto do app de quadras
+Disallow: /VaiDarPlay/
+# App de QR Code (roda em outro domínio)
+Disallow: /SeuQR/
+# Versão antiga do currículo
+Disallow: /CV/index_2026-11-30.html
+
+Sitemap: https://dbtz.com.br/sitemap.xml

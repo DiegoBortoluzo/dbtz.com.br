@@ -1,0 +1,6 @@
+identificador;nome;competencia;tipo;rendimentos_tributaveis;inss;dependentes;pensao_alimenticia;previdencia_privada;irrf_informado
+000101;Exemplo isento pela redução;12/2026;MENSAL;4.800,00;;0;0,00;0,00;0,00
+000102;Exemplo com redução parcial;12/2026;MENSAL;6.500,00;;1;0,00;0,00;
+000103;Exemplo sem redução;12/2026;MENSAL;12.000,00;;2;0,00;500,00;
+000104;Exemplo 13º salário;12/2026;13;9.000,00;;0;0,00;0,00;
+000105;Exemplo férias;12/2026;FERIAS;8.000,00;;0;0,00;0,00;
