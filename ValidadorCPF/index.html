@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Validador de CPF, PIS e CNPJ em Lote | dBtz</title>
+  <meta name="description" content="Valide CPF, PIS/PASEP/NIT e CNPJ (inclusive o novo CNPJ alfanumérico) em lote: cole a lista ou importe o CSV de funcionários. Acha duplicados e zeros perdidos.">
+  <meta name="keywords" content="validador de CPF, validar CPF em lote, validar PIS, validador PIS PASEP NIT, validar CNPJ, CNPJ alfanumérico, CPF válido, dígito verificador CPF, conferência cadastral eSocial">
+  <meta name="author" content="dBtz Tecnologia">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://dbtz.com.br/ValidadorCPF/">
+  <meta name="theme-color" content="#061a3b">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="dBtz Tecnologia">
+  <meta property="og:title" content="Validador de CPF, PIS e CNPJ em Lote">
+  <meta property="og:description" content="Cole a lista ou importe o CSV: dígitos verificadores, duplicados, zeros perdidos e o novo CNPJ alfanumérico. Nada sai do navegador.">
+  <meta property="og:url" content="https://dbtz.com.br/ValidadorCPF/">
+  <meta property="og:image" content="https://dbtz.com.br/logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Validador de CPF, PIS e CNPJ em Lote">
+  <meta name="twitter:description" content="Valide documentos em lote, direto no navegador.">
+  <meta name="twitter:image" content="https://dbtz.com.br/logo.png">
+  <link rel="icon" href="../logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/ferramentas.css">
+  <style>
+    #lista { width: 100%; min-height: 180px; font-family: ui-monospace, Consolas, monospace; font-size: 14px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; resize: vertical; }
+    .lista-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 18px; align-items: start; }
+    .val-erros { margin: 0; padding-left: 16px; font-size: 13px; }
+    .val-erros li.e { color: #b42318; }
+    .val-erros li.a { color: #8a6d00; }
+    .tag.erro { background: #fde8e7; color: #b42318; }
+    .tag.alerta { background: #fff6d6; color: #8a6d00; }
+    .grade td.doc { font-family: ui-monospace, Consolas, monospace; font-size: 13px; white-space: nowrap; }
+    @media (max-width: 760px) { .lista-grid { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://dbtz.com.br/ValidadorCPF/#app",
+        "name": "Validador de CPF, PIS e CNPJ em lote",
+        "url": "https://dbtz.com.br/ValidadorCPF/",
+        "description": "Valida os dígitos verificadores de CPF, PIS/PASEP/NIT e CNPJ (inclusive o CNPJ alfanumérico) em lote, a partir de uma lista colada ou de um CSV de funcionários, apontando duplicados, zeros à esquerda perdidos, PIS igual ao CPF e datas de nascimento incoerentes. Tudo roda no navegador.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Qualquer navegador",
+        "inLanguage": "pt-BR",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" },
+        "featureList": [
+          "Validação de CPF, PIS/PASEP/NIT e CNPJ",
+          "CNPJ alfanumérico (IN RFB 2.229/2024)",
+          "Detecção de duplicados e de zeros à esquerda perdidos",
+          "Conferência do cadastro de funcionários por CSV",
+          "Processamento 100% local, sem envio de dados"
+        ],
+        "publisher": { "@id": "https://dbtz.com.br/#org" }
+      },
+      { "@type": "Organization", "@id": "https://dbtz.com.br/#org", "name": "dBtz Tecnologia", "url": "https://dbtz.com.br/", "logo": "https://dbtz.com.br/logo.png" },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "dBtz Tecnologia", "item": "https://dbtz.com.br/" },
+          { "@type": "ListItem", "position": 2, "name": "Ferramentas", "item": "https://dbtz.com.br/#ferramentas" },
+          { "@type": "ListItem", "position": 3, "name": "Validador de CPF, PIS e CNPJ", "item": "https://dbtz.com.br/ValidadorCPF/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "Como saber se um CPF é válido?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Os dois últimos dígitos do CPF são verificadores, calculados a partir dos nove primeiros pelo módulo 11. Se não conferem, o número foi digitado errado. Um CPF com dígitos corretos pode ainda não existir ou estar irregular: a situação cadastral só é confirmada na Receita Federal." } },
+          { "@type": "Question", "name": "O validador consulta a Receita Federal?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Não. Ele confere a estrutura do número (dígitos verificadores, tamanho, repetição) e a consistência da sua planilha, sem enviar nenhum dado. A situação cadastral e a correspondência com nome e data de nascimento devem ser consultadas nos canais oficiais." } },
+          { "@type": "Question", "name": "Por que meu CPF aparece sem os zeros iniciais?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Quando o Excel trata a coluna como número, ele remove os zeros à esquerda (00123456789 vira 123456789). O validador recupera esses zeros e avisa, mas o ideal é formatar a coluna como texto antes de exportar." } },
+          { "@type": "Question", "name": "O que muda com o CNPJ alfanumérico?",
+            "acceptedAnswer": { "@type": "Answer", "text": "A partir de julho de 2026 a Receita Federal passou a emitir CNPJs com letras nas 12 primeiras posições (IN RFB 2.229/2024). Os dois dígitos verificadores continuam numéricos e são calculados convertendo cada caractere pelo código ASCII menos 48. Os CNPJs numéricos existentes continuam válidos." } },
+          { "@type": "Question", "name": "O PIS ainda é obrigatório no eSocial?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Desde o leiaute S-1.0 o trabalhador é identificado no eSocial pelo CPF, e o NIS deixou de ser informado nos eventos. O PIS/PASEP continua sendo usado em outras rotinas, como o abono salarial, e vale manter o cadastro correto." } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topo">
+    <div class="wrap bar">
+      <a href="../" class="brand" aria-label="dBtz Tecnologia, página inicial"><img src="../logo.png" alt="dBtz Tecnologia" width="120" height="46"></a>
+      <nav aria-label="Seções da página">
+        <a href="#lista-sec">Colar lista</a>
+        <a href="#lote">Cadastro por CSV</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a href="../#ferramentas" class="cta">Outras ferramentas</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="wrap">
+      <ol class="breadcrumb">
+        <li><a href="../">Início</a></li>
+        <li><a href="../#ferramentas">Ferramentas</a></li>
+        <li aria-current="page">Validador de CPF, PIS e CNPJ</li>
+      </ol>
+      <h1>Validador de CPF, PIS e CNPJ em lote</h1>
+      <p>Cole uma lista ou importe o cadastro de funcionários e confira de uma vez os <strong>dígitos verificadores</strong> de CPF, PIS/PASEP/NIT e CNPJ (inclusive o <strong>CNPJ alfanumérico</strong>), os <strong>duplicados</strong> e os <strong>zeros à esquerda</strong> que o Excel apaga, antes de enviar ao eSocial.</p>
+      <div class="selos"><span>CPF · PIS/NIT · CNPJ</span><span>CNPJ alfanumérico</span><span>Duplicados e zeros perdidos</span><span>Nada sai do navegador</span></div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section class="card" id="lista-sec" aria-labelledby="t-lista">
+      <h2 id="t-lista">Colar uma lista</h2>
+      <div class="aviso-lgpd"><strong>Os documentos não saem deste computador.</strong> A validação é feita no seu navegador; nada é enviado a servidor nem guardado.</div>
+      <div class="lista-grid">
+        <div class="campo">
+          <label for="lista">Um documento por linha (CPF, PIS ou CNPJ, com ou sem pontuação)</label>
+          <textarea id="lista" spellcheck="false" placeholder="529.982.247-25&#10;12.ABC.345/01DE-35&#10;170.33259.50-4"></textarea>
+          <div class="acoes" style="margin-top:8px"><button type="button" class="btn ghost" id="btnLimpar">Limpar</button><button type="button" class="btn ghost" id="btnExemplo">Ver exemplo</button><button type="button" class="btn ghost" id="btnExportarLista">Exportar (CSV)</button></div>
+        </div>
+        <div>
+          <div class="resumo" id="listaResumo"></div>
+          <div class="tabela-wrap" style="max-height:420px"><table class="grade" id="listaGrade"></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="lote" aria-labelledby="t-lote">
+      <h2 id="t-lote">Conferir o cadastro de funcionários (CSV)</h2>
+      <p class="sub">Importe a lista de funcionários com CPF, PIS e data de nascimento: a conferência aponta documentos inválidos, repetidos, PIS igual ao CPF e idades incoerentes.</p>
+      <div class="acoes" style="margin-bottom:14px">
+        <a class="btn" href="modelo-cadastro.csv" download>Baixar modelo do CSV</a>
+        <button type="button" class="btn ghost" id="btnExemploLote">Carregar exemplo</button>
+        <a class="btn ghost" href="#layout-csv">Ver layout das colunas</a>
+      </div>
+      <label class="dropzone" id="dropzone">
+        <input type="file" id="inputCsv" accept=".csv,.txt,text/csv" hidden>
+        <strong>Arraste o arquivo CSV aqui ou clique para escolher</strong>
+        <span>Separador ponto e vírgula ou vírgula</span>
+      </label>
+      <div id="loteResultado" hidden>
+        <p id="loteArquivo" class="aviso" style="margin:0"></p>
+        <div class="resumo" id="loteResumo"></div>
+        <div class="barra-lote">
+          <div class="acoes">
+            <input type="search" id="loteBusca" placeholder="Buscar nome ou matrícula" style="width:240px" aria-label="Buscar no lote">
+            <label class="chk"><input type="checkbox" id="loteSoDiv" checked> Só erros e alertas</label>
+          </div>
+          <button type="button" class="btn ghost" id="btnExportar">Exportar resultado (CSV)</button>
+        </div>
+        <div class="tabela-wrap"><table class="grade" id="loteGrade"></table></div>
+      </div>
+    </section>
+
+    <div class="conteudo">
+      <article>
+        <section class="card" id="como-funciona">
+          <h2>Como funciona a validação</h2>
+          <div class="tabela-wrap" style="max-height:none">
+          <table class="tab" style="margin:0">
+            <thead><tr><th>Documento</th><th>Formato</th><th>Dígito verificador</th></tr></thead>
+            <tbody>
+              <tr><td>CPF</td><td>000.000.000-00 (11 dígitos)</td><td>Dois dígitos pelo módulo 11, com pesos de 10 a 2 e de 11 a 2. O 9º dígito indica a região fiscal de emissão.</td></tr>
+              <tr><td>PIS/PASEP/NIT/NIS</td><td>000.00000.00-0 (11 dígitos)</td><td>Um dígito pelo módulo 11, com pesos 3, 2, 9, 8, 7, 6, 5, 4, 3 e 2 (resto 10 ou 11 vira 0).</td></tr>
+              <tr><td>CNPJ</td><td>00.000.000/0000-00 (14 caracteres)</td><td>Dois dígitos pelo módulo 11, com pesos de 5 a 2 e de 9 a 2. No CNPJ alfanumérico, cada caractere vale o código ASCII menos 48.</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <h3>O que a conferência aponta</h3>
+          <ul>
+            <li><strong>Inválidos:</strong> tamanho errado, todos os dígitos iguais ou dígito verificador que não confere.</li>
+            <li><strong>Zeros perdidos:</strong> CPF com menos de 11 dígitos que fica válido ao completar com zeros à esquerda.</li>
+            <li><strong>Duplicados:</strong> o mesmo CPF ou PIS em mais de uma linha.</li>
+            <li><strong>PIS igual ao CPF:</strong> erro comum de digitação no cadastro.</li>
+            <li><strong>Idade:</strong> menor de 14 anos, acima de 100 ou data inexistente (erro) e menor de 18 (alerta).</li>
+          </ul>
+          <p>A validação confere a <strong>estrutura</strong> do número. A <strong>situação cadastral</strong> (CPF regular, nome e data de nascimento iguais aos da Receita) só é confirmada nos canais oficiais.</p>
+        </section>
+
+        <section class="card" id="layout-csv">
+          <h2>Layout do CSV de funcionários</h2>
+          <p>Primeira linha com o cabeçalho (maiúsculas, acentos e ordem não importam). Basta uma das colunas de documento. <a href="modelo-cadastro.csv" download>Baixe o modelo pronto</a>.</p>
+          <div class="tabela-wrap" style="max-height:none">
+            <table class="tab" style="margin:0">
+              <thead><tr><th>Coluna</th><th>Descrição</th></tr></thead>
+              <tbody>
+                <tr><td><code>matricula</code></td><td>Matrícula ou código do funcionário.</td></tr>
+                <tr><td><code>nome</code></td><td>Nome do funcionário.</td></tr>
+                <tr><td><code>cpf</code></td><td>CPF com ou sem pontuação.</td></tr>
+                <tr><td><code>pis</code></td><td>PIS/PASEP/NIT com ou sem pontuação.</td></tr>
+                <tr><td><code>data_nascimento</code></td><td>DD/MM/AAAA.</td></tr>
+                <tr><td><code>cnpj</code></td><td>CNPJ do empregador ou do estabelecimento (opcional).</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top:12px">Dica: no Excel, formate as colunas de CPF e PIS como <em>Texto</em> antes de digitar ou exportar, para não perder os zeros à esquerda.</p>
+        </section>
+
+        <section class="card faq" id="duvidas">
+          <h2>Dúvidas frequentes</h2>
+          <details open><summary>Como saber se um CPF é válido?</summary>
+            <p>Os dois últimos dígitos do CPF são verificadores, calculados a partir dos nove primeiros pelo módulo 11. Se não conferem, o número foi digitado errado. Um CPF com dígitos corretos pode ainda não existir ou estar irregular: a situação cadastral só é confirmada na Receita Federal.</p></details>
+          <details><summary>O validador consulta a Receita Federal?</summary>
+            <p>Não. Ele confere a estrutura do número (dígitos verificadores, tamanho, repetição) e a consistência da sua planilha, sem enviar nenhum dado. A situação cadastral e a correspondência com nome e data de nascimento devem ser consultadas nos canais oficiais.</p></details>
+          <details><summary>Por que meu CPF aparece sem os zeros iniciais?</summary>
+            <p>Quando o Excel trata a coluna como número, ele remove os zeros à esquerda (00123456789 vira 123456789). O validador recupera esses zeros e avisa, mas o ideal é formatar a coluna como texto antes de exportar.</p></details>
+          <details><summary>O que muda com o CNPJ alfanumérico?</summary>
+            <p>A partir de julho de 2026 a Receita Federal passou a emitir CNPJs com letras nas 12 primeiras posições (IN RFB 2.229/2024). Os dois dígitos verificadores continuam numéricos e são calculados convertendo cada caractere pelo código ASCII menos 48. Os CNPJs numéricos existentes continuam válidos.</p></details>
+          <details><summary>O PIS ainda é obrigatório no eSocial?</summary>
+            <p>Desde o leiaute S-1.0 o trabalhador é identificado no eSocial pelo CPF, e o NIS deixou de ser informado nos eventos. O PIS/PASEP continua sendo usado em outras rotinas, como o abono salarial, e vale manter o cadastro correto.</p></details>
+          <p class="aviso">Ferramenta de apoio. Não substitui a consulta da situação cadastral nos órgãos oficiais.</p>
+        </section>
+      </article>
+
+      <aside>
+        <div class="card">
+          <h2>Cadastro limpo, eSocial sem rejeição</h2>
+          <p>A dBtz faz a <strong>saneamento do cadastro de funcionários</strong> e a conferência da folha no <strong>TOTVS Protheus</strong>, para os eventos do eSocial não voltarem com erro.</p>
+          <ul>
+            <li>✔ Saneamento cadastral antes do eSocial</li>
+            <li>✔ Auditoria de folha e encargos</li>
+            <li>✔ BPO de folha de pagamento</li>
+          </ul>
+          <a class="btn" href="https://api.whatsapp.com/send?phone=5519999195243&amp;text=Ol%C3%A1!%20Vim%20pelo%20Validador%20de%20CPF%20e%20PIS%20e%20quero%20falar%20sobre%20o%20cadastro%20de%20funcion%C3%A1rios." target="_blank" rel="noopener">Falar com a dBtz</a>
+          <p style="margin-top:14px">Veja também: <a href="../Tabela03eSocial/">Tabela 03 do eSocial</a>, <a href="../AuditoriaFolha/">Auditoria de Folha</a> e <a href="../CalendarioObrigacoes/">Calendário de obrigações</a>.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 <a href="../">dBtz Tecnologia</a> · Consultoria Protheus RH e BPO de Folha · CNPJ 68.756.891/0001-44</span>
+      <span>Validação local, sem envio de dados</span>
+    </div>
+  </footer>
+
+  <script src="../assets/irrf.js"></script>
+  <script src="../assets/documentos.js"></script>
+  <script src="../assets/ui.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
