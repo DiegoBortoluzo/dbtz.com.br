@@ -1,0 +1,604 @@
+/* Caminho do Bem · app de obrigações e caráter
+ * O app registra e celebra; não promete prêmio. Toda escrita passa por funções
+ * do banco (ver setup.sql): a criança não tem como se auto-aprovar. */
+(function () {
+  "use strict";
+  var CFG = window.CAMINHO_CONFIG || {};
+  var sb = window.supabase.createClient(CFG.url, CFG.key, {
+    auth: { persistSession: true, autoRefreshToken: true, storageKey: "caminho-do-bem" }
+  });
+  var app = document.getElementById("app"), modal = document.getElementById("modal");
+
+  var AVATARES = ["🦁", "🐻", "🐶", "🐱", "🦊", "🐼", "🐸", "🐵", "🐯", "🐰", "🦖", "🐢", "🚀", "⚽", "🦄", "🐧"];
+  // A plantinha cresce com as estrelas: só visual, sem prêmio atrelado
+  var FASES = [
+    { min: 0, ic: "🌰", nome: "Sementinha" },
+    { min: 10, ic: "🌱", nome: "Brotinho" },
+    { min: 25, ic: "🌿", nome: "Plantinha" },
+    { min: 50, ic: "🪴", nome: "Planta forte" },
+    { min: 90, ic: "🌳", nome: "Árvore" },
+    { min: 150, ic: "🍎", nome: "Árvore com frutos" }
+  ];
+  var SEGURAR_MS = 2000, ADMIN_OCIOSO_MS = 3 * 60 * 1000;
+
+  var S = {
+    familia: null, perfis: [], categorias: [], obrigacoes: [], versiculos: {},
+    crianca: null, pinCrianca: null,
+    admin: null, aba: "aprovar", ultimoToque: 0
+  };
+
+  // ------------------------------------------------------------ utilidades
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function hoje() {
+    return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date());
+  }
+  function dataCurta(d) {
+    var p = d.split("-"); return p[2] + "/" + p[1];
+  }
+  function fase(estrelas) {
+    var f = FASES[0], prox = null;
+    for (var i = 0; i < FASES.length; i++) {
+      if (estrelas >= FASES[i].min) { f = FASES[i]; prox = FASES[i + 1] || null; }
+    }
+    return { atual: f, prox: prox };
+  }
+  function msgErro(e) {
+    var m = (e && (e.message || e.error_description)) || String(e);
+    if (/Failed to fetch|NetworkError|Load failed/i.test(m)) return "Sem conexão. Tente de novo.";
+    if (/Invalid login credentials/i.test(m)) return "E-mail ou senha incorretos.";
+    return m;
+  }
+  function rpc(nome, args) {
+    return sb.rpc(nome, args || {}).then(function (r) {
+      if (r.error) throw r.error;
+      return r.data;
+    });
+  }
+  function q(builder) {
+    return builder.then(function (r) { if (r.error) throw r.error; return r; });
+  }
+  function $(sel) { return app.querySelector(sel) || modal.querySelector(sel); }
+  function falar(texto) {
+    if (!("speechSynthesis" in window)) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(texto);
+    u.lang = "pt-BR"; u.rate = 0.9;
+    speechSynthesis.speak(u);
+  }
+  function confete() {
+    var box = document.createElement("div"), it = ["⭐", "✨", "🌟", "💛", "🎉"];
+    box.className = "confete";
+    for (var i = 0; i < 18; i++) {
+      var s = document.createElement("span");
+      s.textContent = it[i % it.length];
+      s.style.left = Math.random() * 100 + "%";
+      s.style.animationDelay = Math.random() * 0.5 + "s";
+      box.appendChild(s);
+    }
+    document.body.appendChild(box);
+    setTimeout(function () { box.remove(); }, 2600);
+  }
+
+  // Pressionar e segurar: abre o modo do responsável. Toque curto faz outra coisa (ou nada).
+  function segurar(el, aoSegurar, aoTocar) {
+    var t = null, disparou = false;
+    function inicio(e) {
+      disparou = false;
+      clearTimeout(t);
+      t = setTimeout(function () { disparou = true; t = null; aoSegurar(); }, SEGURAR_MS);
+      if (e.pointerType !== "mouse") e.preventDefault();
+    }
+    function fim() {
+      if (t) { clearTimeout(t); t = null; if (!disparou && aoTocar) aoTocar(); }
+    }
+    function cancela() { clearTimeout(t); t = null; }
+    el.addEventListener("pointerdown", inicio);
+    el.addEventListener("pointerup", fim);
+    el.addEventListener("pointerleave", cancela);
+    el.addEventListener("pointercancel", cancela);
+    el.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  }
+
+  // ------------------------------------------------------------ modal
+  function abrirModal(html) {
+    modal.innerHTML = '<div class="caixa" role="dialog" aria-modal="true">' + html + "</div>";
+    modal.hidden = false;
+    return modal.firstChild;
+  }
+  function fecharModal() {
+    modal.hidden = true; modal.innerHTML = "";
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+  }
+  modal.addEventListener("click", function (e) { if (e.target === modal && modal.dataset.fixo !== "1") fecharModal(); });
+
+  // Teclado de PIN. validar(pin) devolve Promise<string|null> (null = ok).
+  function pedirPin(titulo, digitos, validar) {
+    var pin = "", ocupado = false;
+    modal.dataset.fixo = "1";
+    var cx = abrirModal(
+      "<h2>" + esc(titulo) + "</h2>" +
+      '<div class="pontos">' + new Array(digitos + 1).join("<i></i>") + "</div>" +
+      '<p class="pin-erro" id="pinErro"></p>' +
+      '<div class="teclado">' +
+      [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (n) { return '<button data-n="' + n + '">' + n + "</button>"; }).join("") +
+      '<button data-x="1" aria-label="Cancelar">✕</button><button data-n="0">0</button>' +
+      '<button data-b="1" aria-label="Apagar">⌫</button></div>');
+    var pontos = cx.querySelector(".pontos"), erro = cx.querySelector("#pinErro");
+    function pinta() {
+      var is = pontos.children;
+      for (var i = 0; i < is.length; i++) is[i].className = i < pin.length ? "on" : "";
+    }
+    cx.querySelector(".teclado").addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b || ocupado) return;
+      if (b.dataset.x) { modal.dataset.fixo = ""; fecharModal(); return; }
+      if (b.dataset.b) { pin = pin.slice(0, -1); pinta(); return; }
+      if (pin.length >= digitos) return;
+      pin += b.dataset.n; erro.textContent = ""; pinta();
+      if (pin.length === digitos) {
+        ocupado = true;
+        validar(pin).then(function (msg) {
+          ocupado = false;
+          if (msg) {
+            erro.textContent = msg; pin = ""; pinta();
+            pontos.classList.remove("erro"); void pontos.offsetWidth; pontos.classList.add("erro");
+          }
+        }, function (e) { ocupado = false; erro.textContent = msgErro(e); pin = ""; pinta(); });
+      }
+    });
+  }
+
+  // ------------------------------------------------------------ carga
+  function carregarFamilia() {
+    return Promise.all([
+      q(sb.from("familias").select("id,nome").limit(1)),
+      q(sb.from("perfis").select("id,tipo,nome,avatar,idade,is_admin,tem_pin_curto,ativo,ordem").order("ordem").order("criado_em")),
+      q(sb.from("categorias").select("*").order("ordem")),
+      q(sb.from("obrigacoes").select("*").order("ordem")),
+      q(sb.from("versiculos").select("id,texto_parafraseado,referencia_original"))
+    ]).then(function (r) {
+      S.familia = r[0].data[0] || null;
+      S.perfis = r[1].data;
+      S.categorias = r[2].data;
+      S.obrigacoes = r[3].data;
+      S.versiculos = {};
+      r[4].data.forEach(function (v) { S.versiculos[v.id] = v; });
+    });
+  }
+  function criancas() { return S.perfis.filter(function (p) { return p.tipo === "crianca" && p.ativo; }); }
+  function categoria(slug) {
+    for (var i = 0; i < S.categorias.length; i++) if (S.categorias[i].slug === slug) return S.categorias[i];
+    return { slug: slug, nome: slug, icone: "⭐" };
+  }
+
+  // ------------------------------------------------------------ início
+  function iniciar() {
+    sb.auth.getSession().then(function (r) {
+      if (!r.data.session) return telaLogin();
+      return carregarFamilia().then(function () {
+        if (!S.familia) return telaConfigurar();
+        telaQuem();
+      });
+    }).catch(function (e) {
+      app.innerHTML = '<div class="cartao" style="margin-top:20vh;text-align:center"><p>' + esc(msgErro(e)) +
+        '</p><button class="btn largo" id="denovo">Tentar de novo</button></div>';
+      $("#denovo").onclick = iniciar;
+    });
+  }
+
+  function telaLogin() {
+    app.innerHTML =
+      '<div class="quem"><div style="font-size:64px">🌱</div><h1>Caminho do Bem</h1>' +
+      "<p>Entrada do responsável neste aparelho.<br>Depois disso, ninguém precisa digitar senha.</p></div>" +
+      '<form class="cartao form" id="f">' +
+      '<label>E-mail<input type="email" name="email" autocomplete="username" required></label>' +
+      '<label>Senha<input type="password" name="senha" autocomplete="current-password" required></label>' +
+      '<p class="erro-msg" id="erro"></p><button class="btn" type="submit">Entrar</button></form>';
+    $("#f").onsubmit = function (e) {
+      e.preventDefault();
+      var b = e.target.querySelector("button"); b.disabled = true;
+      sb.auth.signInWithPassword({ email: e.target.email.value.trim(), password: e.target.senha.value })
+        .then(function (r) { if (r.error) throw r.error; iniciar(); })
+        .catch(function (err) { $("#erro").textContent = msgErro(err); b.disabled = false; });
+    };
+  }
+
+  function telaConfigurar() {
+    var avatar = AVATARES[0];
+    app.innerHTML =
+      '<div class="quem" style="margin-top:4vh"><div style="font-size:56px">🏡</div><h1>Vamos começar</h1>' +
+      "<p>Isto aparece uma vez só.</p></div>" +
+      '<form class="cartao form" id="f">' +
+      '<label>Nome da família<input type="text" name="familia" placeholder="Família Silva" maxlength="60" required></label>' +
+      '<label>Seu nome (responsável)<input type="text" name="pai" placeholder="Papai" maxlength="40" required></label>' +
+      '<label>PIN do responsável (6 dígitos)<input type="password" name="pin" inputmode="numeric" pattern="\\d{6}" maxlength="6" autocomplete="new-password" required>' +
+      '<span class="dica">É ele que libera as aprovações. A criança não deve saber.</span></label>' +
+      '<label>Repita o PIN<input type="password" name="pin2" inputmode="numeric" pattern="\\d{6}" maxlength="6" autocomplete="new-password" required></label>' +
+      '<label>Nome da criança<input type="text" name="crianca" maxlength="40" required></label>' +
+      '<label>Idade<input type="number" name="idade" min="1" max="17" value="6"></label>' +
+      '<div><label style="margin-bottom:6px">Escolha o bichinho</label><div class="avatares" id="av">' +
+      AVATARES.map(function (a, i) { return '<button type="button" class="' + (i ? "" : "sel") + '">' + a + "</button>"; }).join("") +
+      '</div></div><p class="erro-msg" id="erro"></p><button class="btn" type="submit">Criar</button></form>';
+    $("#av").onclick = function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      avatar = b.textContent;
+      [].forEach.call(this.children, function (c) { c.classList.toggle("sel", c === b); });
+    };
+    $("#f").onsubmit = function (e) {
+      e.preventDefault();
+      var f = e.target, b = f.querySelector("button[type=submit]");
+      if (!/^\d{6}$/.test(f.pin.value)) { $("#erro").textContent = "O PIN precisa ter 6 números."; return; }
+      if (f.pin.value !== f.pin2.value) { $("#erro").textContent = "Os PINs não são iguais."; return; }
+      b.disabled = true;
+      rpc("criar_familia", {
+        p_nome_familia: f.familia.value, p_nome_pai: f.pai.value, p_pin_pai: f.pin.value,
+        p_nome_crianca: f.crianca.value, p_avatar: avatar, p_idade: parseInt(f.idade.value, 10) || null
+      }).then(iniciar).catch(function (err) { $("#erro").textContent = msgErro(err); b.disabled = false; });
+    };
+  }
+
+  // ------------------------------------------------------------ quem é você
+  function telaQuem() {
+    S.crianca = null; S.pinCrianca = null;
+    var lista = criancas();
+    app.innerHTML =
+      '<div class="topo"><div class="icone-perfil" id="casa" aria-hidden="true">🏡</div>' +
+      '<div class="titulo"><b>' + esc(S.familia.nome) + "</b></div></div>" +
+      '<div class="quem"><h1>Quem é você?</h1><p>Toque no seu bichinho</p></div>' +
+      '<div class="criancas">' +
+      lista.map(function (p) {
+        return '<button class="crianca-btn" data-id="' + p.id + '"><span>' + esc(p.avatar) + "</span>" + esc(p.nome) + "</button>";
+      }).join("") + "</div>";
+    segurar($("#casa"), entrarAdmin);
+    app.querySelector(".criancas").onclick = function (e) {
+      var b = e.target.closest(".crianca-btn"); if (!b) return;
+      var p = S.perfis.filter(function (x) { return x.id === b.dataset.id; })[0];
+      if (!p.tem_pin_curto) return abrirCrianca(p, null);
+      pedirPin("Oi, " + p.nome + "! Qual é o seu PIN?", 4, function (pin) {
+        return rpc("entrar_crianca", { p_perfil: p.id, p_pin: pin }).then(function (r) {
+          if (!r.ok) return r.erro;
+          modal.dataset.fixo = ""; fecharModal(); abrirCrianca(p, pin); return null;
+        });
+      });
+    };
+  }
+
+  // ------------------------------------------------------------ criança
+  function abrirCrianca(p, pin) {
+    S.crianca = p; S.pinCrianca = pin;
+    app.innerHTML = '<p class="carregando">' + esc(p.avatar) + "</p>";
+    telaCrianca(true);
+  }
+
+  function telaCrianca(comCelebracao) {
+    var p = S.crianca, dia = hoje();
+    Promise.all([
+      q(sb.from("registros").select("id,obrigacao_id,status,versiculo_id").eq("perfil_id", p.id).eq("data", dia)),
+      q(sb.from("registros").select("id", { count: "exact", head: true }).eq("perfil_id", p.id).eq("status", "aprovado")),
+      comCelebracao
+        ? q(sb.from("registros").select("id,obrigacao_id,versiculo_id").eq("perfil_id", p.id).eq("status", "aprovado").eq("celebrado", false).order("aprovado_em"))
+        : Promise.resolve({ data: [] })
+    ]).then(function (r) {
+      var porObrig = {};
+      r[0].data.forEach(function (x) { porObrig[x.obrigacao_id] = x; });
+      var estrelas = r[1].count || 0, ativas = S.obrigacoes.filter(function (o) { return o.ativo; });
+      var feitas = ativas.filter(function (o) { return porObrig[o.id] && porObrig[o.id].status === "aprovado"; }).length;
+      var fz = fase(estrelas);
+      var pctFase = fz.prox ? Math.round((estrelas - fz.atual.min) / (fz.prox.min - fz.atual.min) * 100) : 100;
+
+      var html =
+        '<div class="topo"><div class="icone-perfil" id="eu" aria-label="Trocar de perfil">' + esc(p.avatar) + "</div>" +
+        '<div class="titulo"><h1>Oi, ' + esc(p.nome) + "!</h1><small>" +
+        new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long", timeZone: "America/Sao_Paulo" }) +
+        "</small></div></div>" +
+        '<div class="planta"><div class="fase">' + fz.atual.ic + '</div><div class="info"><b>' + fz.atual.nome + "</b>" +
+        '<div class="estrelas">⭐ ' + estrelas + " estrela" + (estrelas === 1 ? "" : "s") + "</div>" +
+        (fz.prox ? '<div class="barra"><i style="width:' + pctFase + '%"></i></div><div class="barra-legenda">Faltam ' +
+          (fz.prox.min - estrelas) + " para virar " + fz.prox.nome.toLowerCase() + " " + fz.prox.ic + "</div>"
+          : '<div class="barra-legenda">Sua árvore está cheia de frutos!</div>') +
+        "</div></div>" +
+        '<h2>Hoje: ' + feitas + " de " + ativas.length + "</h2>" +
+        '<div class="barra" style="margin:-4px 4px 14px"><i style="width:' + (ativas.length ? feitas / ativas.length * 100 : 0) + '%"></i></div>' +
+        '<div class="lista">' +
+        ativas.map(function (o) {
+          var reg = porObrig[o.id], st = reg ? reg.status : "", sub = "", ic = "";
+          if (st === "aprovado") { ic = "⭐"; sub = "Feito!"; }
+          else if (st === "pendente") { ic = "👀"; sub = "Esperando o papai ou a mamãe ver"; }
+          else if (st === "recusado") { ic = "🌅"; sub = "Amanhã é um novo dia"; }
+          else if (o.exige_aprovacao) sub = "O papai ou a mamãe confirma";
+          return '<button class="tarefa ' + st + '" data-id="' + o.id + '"><span class="ic">' + esc(o.icone) + "</span>" +
+            '<span class="nome">' + esc(o.nome) + (sub ? "<small>" + sub + "</small>" : "") + "</span>" +
+            '<span class="estado">' + ic + "</span></button>";
+        }).join("") + "</div>";
+      if (!ativas.length) html += '<div class="vazio"><div>🌤️</div>Nada por aqui hoje.</div>';
+      app.innerHTML = html;
+
+      segurar($("#eu"), entrarAdmin, telaQuem);
+      app.querySelector(".lista").onclick = function (e) {
+        var b = e.target.closest(".tarefa"); if (!b) return;
+        var o = S.obrigacoes.filter(function (x) { return x.id === b.dataset.id; })[0], reg = porObrig[o.id];
+        if (!reg) return marcar(o, b);
+        if (reg.status === "recusado") return mostrarRecusado(o);
+        if (reg.status === "aprovado" && o.exige_aprovacao) return mostrarVersiculo(o, reg.versiculo_id);
+        perguntarDesfazer(o, reg);
+      };
+      if (r[2].data.length) celebrarAprovados(r[2].data);
+    }).catch(function (e) {
+      app.innerHTML = '<div class="cartao" style="margin-top:20vh;text-align:center"><p>' + esc(msgErro(e)) +
+        '</p><button class="btn largo" id="denovo">Tentar de novo</button></div>';
+      $("#denovo").onclick = function () { telaCrianca(comCelebracao); };
+    });
+  }
+
+  function marcar(o, botao) {
+    botao.disabled = true;
+    rpc("marcar_feita", { p_perfil: S.crianca.id, p_obrigacao: o.id, p_pin: S.pinCrianca }).then(function (r) {
+      if (!r.ok) { botao.disabled = false; return alert(r.erro); }
+      if (r.status === "aprovado") {
+        confete();
+        caixaCelebracao("🎉", "Muito bem, " + S.crianca.nome + "!", "Você ganhou uma estrela ⭐", r.versiculo);
+      } else if (r.status === "pendente") {
+        caixaSimples("👀", "Pronto!", "Agora o papai ou a mamãe vai ver o que você fez.");
+      }
+      telaCrianca(false);
+    }).catch(function (e) { botao.disabled = false; alert(msgErro(e)); });
+  }
+
+  function caixaCelebracao(grande, titulo, sub, v) {
+    modal.dataset.fixo = "";
+    var cx = abrirModal('<div class="grande">' + grande + "</div><h2>" + esc(titulo) + '</h2><p class="sub">' + esc(sub) + "</p>" +
+      (v ? '<div class="versiculo">' + esc(v.texto) + "<cite>" + esc(v.referencia) + "</cite></div>" +
+        '<button class="ouvir" id="ouvir">🔊 Ouvir</button>' : "") +
+      '<button class="btn largo" id="ok">Continuar</button>');
+    if (v) cx.querySelector("#ouvir").onclick = function () { falar(v.texto + ". " + v.referencia.replace(":", ", versículo ")); };
+    cx.querySelector("#ok").onclick = fecharModal;
+  }
+  function caixaSimples(grande, titulo, sub) {
+    modal.dataset.fixo = "";
+    var cx = abrirModal('<div class="grande">' + grande + "</div><h2>" + esc(titulo) + '</h2><p class="sub">' + esc(sub) +
+      '</p><button class="btn largo" id="ok">Ok</button>');
+    cx.querySelector("#ok").onclick = fecharModal;
+  }
+  function versiculo(id) {
+    var v = S.versiculos[id];
+    return v ? { texto: v.texto_parafraseado, referencia: v.referencia_original } : null;
+  }
+  function mostrarVersiculo(o, vid) {
+    caixaCelebracao("⭐", o.nome, "Isso já está feito hoje!", versiculo(vid));
+  }
+  function mostrarRecusado() {
+    caixaCelebracao("🌅", "Amanhã é um novo dia", "Hoje essa não deu certo. Amanhã você pode tentar de novo.",
+      { texto: "O carinho de Deus é novinho todas as manhãs.", referencia: "Lamentações 3:22-23" });
+  }
+  function perguntarDesfazer(o, reg) {
+    modal.dataset.fixo = "";
+    var cx = abrirModal('<div class="grande">' + esc(o.icone) + "</div><h2>" + esc(o.nome) + "</h2>" +
+      '<p class="sub">' + (reg.status === "pendente" ? "Está esperando o papai ou a mamãe ver." : "Isso já está feito hoje!") + "</p>" +
+      (reg.status === "aprovado" && versiculo(reg.versiculo_id)
+        ? '<div class="versiculo">' + esc(versiculo(reg.versiculo_id).texto) + "<cite>" + esc(versiculo(reg.versiculo_id).referencia) + "</cite></div>" : "") +
+      '<button class="btn largo" id="ok">Ok</button><button class="link" id="desf" style="margin-top:10px">Marquei sem querer</button>');
+    cx.querySelector("#ok").onclick = fecharModal;
+    cx.querySelector("#desf").onclick = function () {
+      rpc("desmarcar", { p_perfil: S.crianca.id, p_obrigacao: o.id, p_pin: S.pinCrianca })
+        .then(function () { fecharModal(); telaCrianca(false); })
+        .catch(function (e) { alert(msgErro(e)); });
+    };
+  }
+
+  function celebrarAprovados(regs) {
+    var nomes = regs.map(function (r) {
+      var o = S.obrigacoes.filter(function (x) { return x.id === r.obrigacao_id; })[0];
+      return o ? o.icone + " " + o.nome : "";
+    }).filter(Boolean);
+    var v = null;
+    for (var i = regs.length - 1; i >= 0 && !v; i--) v = versiculo(regs[i].versiculo_id);
+    confete();
+    modal.dataset.fixo = "";
+    var cx = abrirModal('<div class="grande">🌟</div><h2>O papai ou a mamãe viu!</h2>' +
+      '<p class="sub">' + nomes.map(esc).join("<br>") + "</p>" +
+      '<p class="sub" style="margin-top:8px"><b>+' + regs.length + " estrela" + (regs.length === 1 ? "" : "s") + " ⭐</b></p>" +
+      (v ? '<div class="versiculo">' + esc(v.texto) + "<cite>" + esc(v.referencia) + '</cite></div><button class="ouvir" id="ouvir">🔊 Ouvir</button>' : "") +
+      '<button class="btn largo" id="ok">Continuar</button>');
+    if (v) cx.querySelector("#ouvir").onclick = function () { falar(v.texto + ". " + v.referencia.replace(":", ", versículo ")); };
+    cx.querySelector("#ok").onclick = fecharModal;
+    rpc("marcar_celebrado", { p_perfil: S.crianca.id, p_registros: regs.map(function (r) { return r.id; }) }).catch(function () {});
+  }
+
+  // ------------------------------------------------------------ responsável
+  function entrarAdmin() {
+    if (navigator.vibrate) navigator.vibrate(30);
+    pedirPin("PIN", 6, function (pin) {
+      return rpc("entrar_admin", { p_pin: pin }).then(function (r) {
+        if (!r.ok) return r.erro;
+        modal.dataset.fixo = ""; fecharModal();
+        S.admin = { token: r.token, nome: r.nome }; S.aba = "aprovar"; S.ultimoToque = Date.now();
+        telaAdmin();
+        return null;
+      });
+    });
+  }
+  function sairAdmin() {
+    if (S.admin) rpc("sair_admin", { p_token: S.admin.token }).catch(function () {});
+    S.admin = null; fecharModal();
+    carregarFamilia().then(telaQuem, telaQuem);
+  }
+  // Trava sozinho se o responsável largar o aparelho no modo admin
+  document.addEventListener("pointerdown", function () { S.ultimoToque = Date.now(); }, true);
+  setInterval(function () {
+    if (S.admin && Date.now() - S.ultimoToque > ADMIN_OCIOSO_MS) sairAdmin();
+  }, 15000);
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden && S.admin) sairAdmin();
+  });
+
+  function falhaAdmin(e) {
+    var m = msgErro(e);
+    if (/expirou/i.test(m)) { S.admin = null; alert(m); carregarFamilia().then(telaQuem, telaQuem); return; }
+    alert(m);
+  }
+
+  function telaAdmin() {
+    if (!S.admin) return telaQuem();
+    rpc("admin_fila", { p_token: S.admin.token }).then(function (fila) {
+      var n = fila.pendentes.length;
+      var html =
+        '<div class="topo"><div class="icone-perfil">🔒</div><div class="titulo"><h1>Responsável</h1><small>' +
+        esc(S.admin.nome) + " · " + esc(S.familia.nome) + "</small></div>" +
+        '<button class="btn peq claro" id="sair">Sair</button></div>' +
+        '<div class="abas">' +
+        aba("aprovar", "Aprovar" + (n ? '<span class="badge">' + n + "</span>" : "")) +
+        aba("hoje", "Hoje") + aba("obrigacoes", "Obrigações") + aba("ajustes", "Ajustes") + "</div>" +
+        '<div id="conteudo"></div>';
+      app.innerHTML = html;
+      $("#sair").onclick = sairAdmin;
+      app.querySelector(".abas").onclick = function (e) {
+        var b = e.target.closest("button"); if (!b) return;
+        S.aba = b.dataset.aba; telaAdmin();
+      };
+      var c = $("#conteudo");
+      if (S.aba === "aprovar") abaAprovar(c, fila.pendentes);
+      else if (S.aba === "hoje") abaHoje(c, fila.hoje);
+      else if (S.aba === "obrigacoes") abaObrigacoes(c);
+      else abaAjustes(c);
+    }).catch(falhaAdmin);
+  }
+  function aba(id, rotulo) {
+    return '<button data-aba="' + id + '" class="' + (S.aba === id ? "on" : "") + '">' + rotulo + "</button>";
+  }
+
+  function abaAprovar(c, pend) {
+    if (!pend.length) { c.innerHTML = '<div class="vazio"><div>✅</div>Nada esperando aprovação.</div>'; return; }
+    var dia = hoje();
+    c.innerHTML = '<div class="secao">' + pend.map(function (r) {
+      return '<div class="item" data-id="' + r.id + '"><span class="ic">' + esc(r.icone) + "</span>" +
+        '<div class="txt"><b>' + esc(r.obrigacao) + "</b><small>" + esc(r.avatar) + " " + esc(r.perfil) +
+        (r.data !== dia ? " · " + dataCurta(r.data) : "") + "</small></div>" +
+        '<div class="acoes"><button class="redondo nao" data-a="0" aria-label="Recusar">✕</button>' +
+        '<button class="redondo sim" data-a="1" aria-label="Aprovar">✓</button></div></div>';
+    }).join("") + "</div>";
+    c.onclick = function (e) {
+      var b = e.target.closest("button[data-a]"); if (!b) return;
+      var it = b.closest(".item"); it.style.opacity = ".4";
+      rpc("decidir", { p_token: S.admin.token, p_registro: it.dataset.id, p_aprovar: b.dataset.a === "1" })
+        .then(telaAdmin).catch(function (err) { it.style.opacity = ""; falhaAdmin(err); });
+    };
+  }
+
+  function abaHoje(c, regs) {
+    if (!regs.length) { c.innerHTML = '<div class="vazio"><div>🌤️</div>Nada registrado hoje ainda.</div>'; return; }
+    c.innerHTML = '<p class="dica" style="margin:0 4px 10px">Toque no selo para mudar a decisão.</p><div class="secao">' +
+      regs.map(function (r) {
+        return '<div class="item" data-id="' + r.id + '" data-st="' + r.status + '"><span class="ic">' + esc(r.icone) + "</span>" +
+          '<div class="txt"><b>' + esc(r.obrigacao) + "</b><small>" + esc(r.avatar) + " " + esc(r.perfil) +
+          (r.exige_aprovacao ? "" : " · marcou sozinho") + "</small></div>" +
+          '<button class="tag ' + r.status + '">' + (r.status === "aprovado" ? "Aprovado" : "Recusado") + "</button></div>";
+      }).join("") + "</div>";
+    c.onclick = function (e) {
+      var b = e.target.closest("button.tag"); if (!b) return;
+      var it = b.closest(".item"), aprovar = it.dataset.st !== "aprovado";
+      if (!confirm(aprovar ? "Mudar para aprovado?" : "Mudar para recusado? A estrela sai.")) return;
+      rpc("decidir", { p_token: S.admin.token, p_registro: it.dataset.id, p_aprovar: aprovar })
+        .then(telaAdmin).catch(falhaAdmin);
+    };
+  }
+
+  function abaObrigacoes(c) {
+    c.innerHTML = '<div class="secao">' + S.obrigacoes.map(function (o) {
+      var cat = categoria(o.categoria);
+      return '<button class="item" data-id="' + o.id + '" style="text-align:left;width:100%"><span class="ic">' + esc(o.icone) + "</span>" +
+        '<div class="txt"><b>' + esc(o.nome) + "</b><small>" + esc(cat.nome) +
+        (o.exige_aprovacao ? " · precisa de aprovação" : " · a criança marca sozinha") + "</small></div>" +
+        (o.ativo ? "" : '<span class="tag desligado">Desligada</span>') + "</button>";
+    }).join("") + '</div><button class="btn largo" id="nova">+ Nova obrigação</button>';
+    c.onclick = function (e) {
+      if (e.target.closest("#nova")) return editarObrigacao(null);
+      var b = e.target.closest(".item"); if (!b) return;
+      editarObrigacao(S.obrigacoes.filter(function (o) { return o.id === b.dataset.id; })[0]);
+    };
+  }
+
+  function editarObrigacao(o) {
+    modal.dataset.fixo = "";
+    var novo = !o;
+    o = o || { nome: "", categoria: S.categorias[0] && S.categorias[0].slug, icone: "⭐", exige_aprovacao: false, ativo: true };
+    var cx = abrirModal('<h2 style="margin-bottom:14px">' + (novo ? "Nova obrigação" : "Editar obrigação") + "</h2>" +
+      '<form class="form" id="fo">' +
+      '<label>Nome<input type="text" name="nome" maxlength="80" required value="' + esc(o.nome) + '"></label>' +
+      '<label>Ícone (um emoji)<input type="text" name="icone" maxlength="8" value="' + esc(o.icone) + '"></label>' +
+      '<label>Categoria<select name="categoria">' + S.categorias.map(function (c) {
+        return '<option value="' + esc(c.slug) + '"' + (c.slug === o.categoria ? " selected" : "") + ">" + esc(c.icone + " " + c.nome) + "</option>";
+      }).join("") + "</select><span class=\"dica\">Define de onde vêm os versículos.</span></label>" +
+      '<label class="check"><input type="checkbox" name="aprov"' + (o.exige_aprovacao ? " checked" : "") + "> Precisa da minha aprovação</label>" +
+      '<label class="check"><input type="checkbox" name="ativo"' + (o.ativo ? " checked" : "") + "> Ativa (aparece para a criança)</label>" +
+      '<p class="erro-msg" id="erroO"></p>' +
+      '<button class="btn" type="submit">Salvar</button><button class="btn claro" type="button" id="canc">Cancelar</button></form>');
+    cx.querySelector("#canc").onclick = fecharModal;
+    cx.querySelector("#fo").onsubmit = function (e) {
+      e.preventDefault();
+      var f = e.target;
+      rpc("salvar_obrigacao", {
+        p_token: S.admin.token, p_id: novo ? null : o.id, p_nome: f.nome.value, p_categoria: f.categoria.value,
+        p_icone: f.icone.value.trim(), p_exige_aprovacao: f.aprov.checked, p_ativo: f.ativo.checked
+      }).then(function () { fecharModal(); return carregarFamilia(); }).then(telaAdmin)
+        .catch(function (err) {
+          if (/expirou/i.test(msgErro(err))) { fecharModal(); return falhaAdmin(err); }
+          cx.querySelector("#erroO").textContent = msgErro(err);
+        });
+    };
+  }
+
+  function abaAjustes(c) {
+    var lista = criancas();
+    c.innerHTML =
+      '<div class="cartao form"><b>Trocar meu PIN</b>' +
+      '<label>Novo PIN (6 dígitos)<input type="password" id="np1" inputmode="numeric" maxlength="6" autocomplete="new-password"></label>' +
+      '<label>Repita<input type="password" id="np2" inputmode="numeric" maxlength="6" autocomplete="new-password"></label>' +
+      '<p class="erro-msg" id="erroPin"></p><button class="btn" id="trocar">Trocar PIN</button></div>' +
+      '<h2>PIN das crianças</h2><div class="secao">' +
+      lista.map(function (p) {
+        return '<div class="item" data-id="' + p.id + '"><span class="ic">' + esc(p.avatar) + '</span><div class="txt"><b>' + esc(p.nome) +
+          "</b><small>" + (p.tem_pin_curto ? "Com PIN de 4 dígitos" : "Entra só tocando no bichinho") + "</small></div>" +
+          '<button class="btn peq claro" data-pin="1">' + (p.tem_pin_curto ? "Mudar" : "Criar") + "</button>" +
+          (p.tem_pin_curto ? '<button class="btn peq claro" data-tirar="1">Tirar</button>' : "") + "</div>";
+      }).join("") + "</div>" +
+      '<p class="dica" style="margin:10px 4px 0">O PIN da criança é opcional; serve quando houver irmãos usando o mesmo aparelho.</p>' +
+      '<div class="rodape-admin"><span class="dica">Para entrar aqui: segure o ícone do topo por 2 segundos.</span></div>' +
+      '<button class="btn largo vermelho" id="logout">Desconectar este aparelho</button>';
+
+    $("#trocar").onclick = function () {
+      var a = $("#np1").value, b = $("#np2").value, er = $("#erroPin");
+      if (!/^\d{6}$/.test(a)) { er.textContent = "O PIN precisa ter 6 números."; return; }
+      if (a !== b) { er.textContent = "Os PINs não são iguais."; return; }
+      rpc("trocar_pin_admin", { p_token: S.admin.token, p_novo: a }).then(function () {
+        $("#np1").value = $("#np2").value = ""; er.textContent = ""; alert("PIN trocado.");
+      }).catch(falhaAdmin);
+    };
+    c.querySelector(".secao").onclick = function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      var id = b.closest(".item").dataset.id;
+      if (b.dataset.tirar) {
+        if (!confirm("Tirar o PIN desta criança?")) return;
+        return rpc("definir_pin_crianca", { p_token: S.admin.token, p_perfil: id, p_pin: null })
+          .then(function () { return carregarFamilia(); }).then(telaAdmin).catch(falhaAdmin);
+      }
+      pedirPin("Novo PIN da criança", 4, function (pin) {
+        return rpc("definir_pin_crianca", { p_token: S.admin.token, p_perfil: id, p_pin: pin }).then(function () {
+          modal.dataset.fixo = ""; fecharModal();
+          return carregarFamilia().then(telaAdmin).then(function () { return null; });
+        });
+      });
+    };
+    $("#logout").onclick = function () {
+      if (!confirm("Desconectar? Vai precisar do e-mail e da senha para entrar de novo neste aparelho.")) return;
+      if (S.admin) rpc("sair_admin", { p_token: S.admin.token }).catch(function () {});
+      S.admin = null;
+      sb.auth.signOut().then(function () { location.reload(); });
+    };
+  }
+
+  iniciar();
+})();

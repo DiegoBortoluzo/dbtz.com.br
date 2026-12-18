@@ -7,6 +7,8 @@ Allow: /llms.txt
 Disallow: /oficina/
 # Piloto do app de quadras
 Disallow: /VaiDarPlay/
+# App da família (uso privado)
+Disallow: /CaminhoDoBem/
 # App de QR Code (roda em outro domínio)
 Disallow: /SeuQR/
 # Versão antiga do currículo
