@@ -25,7 +25,10 @@
 .linha-tempo li { position: relative; padding: 0 0 16px 22px; margin: 0 !important; }
 .linha-tempo li::before { content: ''; position: absolute; left: -8px; top: 6px; width: 13px; height: 13px; border-radius: 50%; background: #fff; border: 3px solid var(--secondary); }
 .linha-tempo li.feito::before { background: var(--secondary); }
+.linha-tempo li.feito { opacity: .75; }
+.linha-tempo li.proximo::before { border-color: #c27c00; box-shadow: 0 0 0 4px var(--warn-bg); }
 .linha-tempo b { display: block; color: var(--primary); }
+.selo-prazo { display: inline-block; margin-left: 8px; padding: 1px 9px; border-radius: 99px; background: var(--warn-bg); color: var(--warn); font-size: 12px; font-weight: 700; vertical-align: 1px; }
 .linha-tempo small { color: var(--muted); font-size: 13px; }
 
 .checklist { list-style: none; padding: 0 !important; counter-reset: c; }
