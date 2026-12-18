@@ -1,0 +1,5 @@
+identificador;nome;competencia;salario;adicionais;dependentes;pensao_alimenticia;previdencia_privada;vale_transporte_custo;plano_saude;vale_refeicao;adiantamento;outros_descontos;liquido_informado
+000501;Exemplo com VT e plano de saúde;12/2026;6.500,00;0,00;1;0,00;0,00;300,00;150,00;0,00;0,00;0,00;
+000502;Exemplo isento de IR;12/2026;4.800,00;0,00;0;0,00;0,00;250,00;0,00;0,00;1.920,00;0,00;
+000503;Exemplo com horas extras;12/2026;3.200,00;1.100,00;0;0,00;0,00;400,00;0,00;40,00;0,00;0,00;
+000504;Exemplo acima do teto do INSS;12/2026;11.000,00;0,00;2;0,00;400,00;0,00;320,00;0,00;0,00;0,00;

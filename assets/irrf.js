@@ -98,11 +98,12 @@
   // Normaliza competência: aceita AAAA-MM, MM/AAAA, AAAAMM, AAAA/MM, M/AAAA
   function competencia(v) {
     const t = String(v == null ? '' : v).trim();
-    let m;
-    if ((m = t.match(/^(\d{4})[-/.]?(\d{1,2})$/))) return m[1] + '-' + m[2].padStart(2, '0');
-    if ((m = t.match(/^(\d{1,2})[-/.](\d{4})$/))) return m[2] + '-' + m[1].padStart(2, '0');
-    if ((m = t.match(/^\d{1,2}\/(\d{1,2})\/(\d{4})$/))) return m[2] + '-' + m[1].padStart(2, '0');
-    return '';
+    let m, ano, mes;
+    if ((m = t.match(/^(\d{4})[-/.]?(\d{1,2})$/))) [ano, mes] = [m[1], +m[2]];
+    else if ((m = t.match(/^(\d{1,2})[-/.](\d{4})$/))) [ano, mes] = [m[2], +m[1]];
+    else if ((m = t.match(/^\d{1,2}\/(\d{1,2})\/(\d{4})$/))) [ano, mes] = [m[2], +m[1]];
+    else return '';
+    return mes >= 1 && mes <= 12 ? ano + '-' + String(mes).padStart(2, '0') : '';
   }
 
   /**

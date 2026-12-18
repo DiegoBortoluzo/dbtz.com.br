@@ -198,3 +198,17 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 .alertas p { background: var(--warn-bg); color: var(--warn); border-radius: 6px; padding: 8px 10px; font-size: 13px; }
 .campo[hidden] { display: none; }
 .tab td.c, .tab th.c { text-align: center; }
+
+/* Barra de composição do salário */
+.barra-comp { display: flex; height: 14px; border-radius: 99px; overflow: hidden; margin-top: 14px; background: #eef1f6; }
+.barra-comp span { height: 100%; }
+.barra-comp .b-liq { background: var(--secondary); }
+.barra-comp .b-inss { background: #0b3366; }
+.barra-comp .b-irrf { background: #b42318; }
+.barra-comp .b-outros { background: #c9a227; }
+.legenda-comp { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+.legenda-comp i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.inverso { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 16px; }
+.inverso .linha { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+.inverso .linha .campo { flex: 1; min-width: 180px; }
+.inverso .saida { margin-top: 10px; font-size: 14px; }

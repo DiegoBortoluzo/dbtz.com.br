@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Salário Líquido 2026 (CLT) | dBtz</title>
+  <meta name="description" content="Calcule o salário líquido 2026: INSS, IRRF com isenção até R$ 5 mil, vale-transporte e outros descontos. Descubra também o salário bruto para um líquido desejado.">
+  <meta name="keywords" content="calculadora salário líquido, salário líquido 2026, cálculo salário líquido, bruto para líquido, líquido para bruto, desconto INSS 2026, desconto IRRF, vale-transporte 6%, holerite">
+  <meta name="author" content="dBtz Tecnologia">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://dbtz.com.br/CalculadoraSalarioLiquido/">
+  <meta name="theme-color" content="#061a3b">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="dBtz Tecnologia">
+  <meta property="og:title" content="Calculadora de Salário Líquido 2026">
+  <meta property="og:description" content="Do bruto ao líquido (e do líquido ao bruto) com INSS, IRRF 2026, vale-transporte e demais descontos. Confira a folha por CSV.">
+  <meta property="og:url" content="https://dbtz.com.br/CalculadoraSalarioLiquido/">
+  <meta property="og:image" content="https://dbtz.com.br/logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Calculadora de Salário Líquido 2026">
+  <meta name="twitter:description" content="Bruto para líquido e líquido para bruto, com INSS e IRRF 2026.">
+  <meta name="twitter:image" content="https://dbtz.com.br/logo.png">
+  <link rel="icon" href="../logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/ferramentas.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://dbtz.com.br/CalculadoraSalarioLiquido/#app",
+        "name": "Calculadora de Salário Líquido 2026",
+        "url": "https://dbtz.com.br/CalculadoraSalarioLiquido/",
+        "description": "Calcula o salário líquido CLT com INSS, IRRF 2026 (redução da Lei 15.270/2025), vale-transporte, pensão, previdência privada e outros descontos; calcula o salário bruto necessário para um líquido desejado e confere a folha em lote por CSV.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Qualquer navegador",
+        "inLanguage": "pt-BR",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" },
+        "featureList": [
+          "Salário líquido com INSS e IRRF 2026",
+          "Cálculo inverso: salário bruto para um líquido desejado",
+          "Vale-transporte limitado a 6% do salário básico",
+          "Pensão, previdência privada, plano de saúde e outros descontos",
+          "Conferência do líquido da folha em lote por CSV"
+        ],
+        "publisher": { "@id": "https://dbtz.com.br/#org" }
+      },
+      { "@type": "Organization", "@id": "https://dbtz.com.br/#org", "name": "dBtz Tecnologia", "url": "https://dbtz.com.br/", "logo": "https://dbtz.com.br/logo.png" },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "dBtz Tecnologia", "item": "https://dbtz.com.br/" },
+          { "@type": "ListItem", "position": 2, "name": "Ferramentas", "item": "https://dbtz.com.br/#ferramentas" },
+          { "@type": "ListItem", "position": 3, "name": "Calculadora de Salário Líquido", "item": "https://dbtz.com.br/CalculadoraSalarioLiquido/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "Como calcular o salário líquido?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Do salário bruto (salário mais horas extras e adicionais), desconte o INSS pela tabela progressiva, depois o imposto de renda sobre o bruto menos INSS e deduções (ou o desconto simplificado), e por fim os demais descontos: vale-transporte, pensão, plano de saúde, vale-refeição e adiantamentos." } },
+          { "@type": "Question", "name": "Quanto é o desconto do vale-transporte?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Até 6% do salário básico, sem contar horas extras e adicionais. Se o custo das passagens for menor que 6% do salário, desconta-se apenas o custo." } },
+          { "@type": "Question", "name": "Quem ganha R$ 5.000 tem desconto de imposto de renda em 2026?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Não. Com a Lei 15.270/2025, quem tem rendimentos tributáveis de até R$ 5.000,00 no mês fica com o IRRF zerado. O INSS continua sendo descontado normalmente." } },
+          { "@type": "Question", "name": "O FGTS é descontado do salário?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Não. O FGTS de 8% é um depósito feito pela empresa na conta do trabalhador, além do salário. Ele aparece no holerite apenas como informação." } },
+          { "@type": "Question", "name": "Como saber o salário bruto para receber um líquido desejado?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Use o cálculo inverso desta página: informe o líquido que deseja e os mesmos descontos (dependentes, vale-transporte, plano de saúde), e a calculadora encontra o menor salário bruto que chega a esse valor." } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topo">
+    <div class="wrap bar">
+      <a href="../" class="brand" aria-label="dBtz Tecnologia, página inicial"><img src="../logo.png" alt="dBtz Tecnologia" width="120" height="46"></a>
+      <nav aria-label="Seções da página">
+        <a href="#calculadora">Calculadora</a>
+        <a href="#lote">Conferência em lote</a>
+        <a href="#descontos">Descontos</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a href="../#ferramentas" class="cta">Outras ferramentas</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="wrap">
+      <ol class="breadcrumb">
+        <li><a href="../">Início</a></li>
+        <li><a href="../#ferramentas">Ferramentas</a></li>
+        <li aria-current="page">Calculadora de Salário Líquido</li>
+      </ol>
+      <h1>Calculadora de Salário Líquido 2026</h1>
+      <p>Descubra quanto cai na conta: do salário bruto saem o <strong>INSS</strong>, o <strong>IRRF 2026</strong> (com a isenção até R$ 5 mil), o vale-transporte e os demais descontos. E faça o caminho inverso: <strong>quanto de bruto é preciso para um líquido desejado</strong>.</p>
+      <div class="selos"><span>Bruto → líquido e líquido → bruto</span><span>Tabelas 2026</span><span>Conferência em lote por CSV</span><span>Dados não saem do navegador</span></div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section class="card" id="calculadora" aria-labelledby="t-calc">
+      <h2 id="t-calc">Calcular o salário líquido</h2>
+      <p class="sub">O resultado é atualizado enquanto você digita.</p>
+      <div class="calc">
+        <form class="form" id="form" autocomplete="off" onsubmit="return false">
+          <div class="campo">
+            <label for="cComp">Competência</label>
+            <input type="month" id="cComp" min="2023-05">
+          </div>
+          <div class="campo">
+            <label for="cDep">Dependentes para IR</label>
+            <input id="cDep" type="number" min="0" max="30" value="0">
+          </div>
+          <div class="campo">
+            <label for="cSal">Salário bruto</label>
+            <div class="moeda"><input id="cSal" inputmode="decimal" placeholder="0,00"></div>
+          </div>
+          <div class="campo">
+            <label for="cAdic">Horas extras e adicionais</label>
+            <div class="moeda"><input id="cAdic" inputmode="decimal" placeholder="0,00"></div>
+          </div>
+          <div class="campo">
+            <label for="cVt">Custo do vale-transporte</label>
+            <div class="moeda"><input id="cVt" inputmode="decimal" placeholder="0,00"></div>
+            <small>Desconto de até 6% do salário.</small>
+          </div>
+          <div class="campo">
+            <label for="cSaude">Plano de saúde / odonto</label>
+            <div class="moeda"><input id="cSaude" inputmode="decimal" placeholder="0,00"></div>
+          </div>
+          <div class="campo">
+            <label for="cRef">Vale-refeição / alimentação</label>
+            <div class="moeda"><input id="cRef" inputmode="decimal" placeholder="0,00"></div>
+          </div>
+          <div class="campo">
+            <label for="cPensao">Pensão alimentícia</label>
+            <div class="moeda"><input id="cPensao" inputmode="decimal" placeholder="0,00"></div>
+          </div>
+          <div class="campo">
+            <label for="cPrev">Previdência privada</label>
+            <div class="moeda"><input id="cPrev" inputmode="decimal" placeholder="0,00"></div>
+          </div>
+          <div class="campo">
+            <label for="cAdiant">Adiantamento (vale) no mês</label>
+            <div class="moeda"><input id="cAdiant" inputmode="decimal" placeholder="0,00"></div>
+          </div>
+          <div class="campo full">
+            <label for="cOutros">Outros descontos</label>
+            <div class="moeda"><input id="cOutros" inputmode="decimal" placeholder="0,00"></div>
+            <small>Empréstimo consignado, contribuição sindical autorizada, faltas…</small>
+          </div>
+          <div class="campo full">
+            <label for="cInformado">Líquido do seu holerite (opcional, para conferir)</label>
+            <div class="moeda"><input id="cInformado" inputmode="decimal" placeholder="Deixe em branco para só calcular"></div>
+          </div>
+          <div class="acoes full">
+            <button type="button" class="btn ghost" id="btnLimpar">Limpar</button>
+            <button type="button" class="btn ghost" id="btnLink">Copiar link do cálculo</button>
+            <button type="button" class="btn ghost" id="btnImprimir">Imprimir / PDF</button>
+          </div>
+        </form>
+
+        <div class="res" id="resultado" aria-live="polite">
+          <div class="res-top">
+            <div>
+              <div class="rot">Salário líquido</div>
+              <div class="valor" id="rValor">R$ 0,00</div>
+              <div class="efetiva" id="rSub">Preencha o salário bruto</div>
+            </div>
+          </div>
+          <div id="rStatus"></div>
+          <div class="barra-comp" id="rBarra" aria-hidden="true"></div>
+          <div class="legenda-comp" id="rLegenda"></div>
+          <table class="trct" id="rTrct"></table>
+          <div class="info-cards" id="rCards"></div>
+          <details class="memoria" id="rMemoria"><summary>Memória de cálculo</summary><ol id="rPassos"></ol></details>
+
+          <div class="inverso" id="inverso">
+            <h3 style="margin-top:0">Quanto de bruto para um líquido desejado?</h3>
+            <div class="linha">
+              <div class="campo"><label for="iLiq">Líquido desejado</label><div class="moeda"><input id="iLiq" inputmode="decimal" placeholder="0,00"></div></div>
+              <button type="button" class="btn" id="btnInverso">Calcular bruto</button>
+            </div>
+            <div class="saida" id="iSaida"><small style="color:var(--muted)">Usa a competência, os dependentes e os descontos preenchidos ao lado. Horas extras e adicionais entram como estão.</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="lote" aria-labelledby="t-lote">
+      <h2 id="t-lote">Conferência do líquido em lote (CSV)</h2>
+      <p class="sub">Importe uma planilha com um funcionário por linha: a calculadora refaz o líquido de cada um, compara com a sua folha e aponta a causa provável das diferenças.</p>
+      <div class="aviso-lgpd"><strong>Seus dados não saem deste computador.</strong> O arquivo é lido e processado apenas no seu navegador; nada é enviado a servidor.</div>
+      <div class="acoes" style="margin-bottom:14px">
+        <a class="btn" href="modelo-conferencia-liquido.csv" download>Baixar modelo do CSV</a>
+        <button type="button" class="btn ghost" id="btnExemploLote">Carregar exemplo</button>
+        <a class="btn ghost" href="#layout-csv">Ver layout das colunas</a>
+      </div>
+      <label class="dropzone" id="dropzone">
+        <input type="file" id="inputCsv" accept=".csv,.txt,text/csv" hidden>
+        <strong>Arraste o arquivo CSV aqui ou clique para escolher</strong>
+        <span>Separador ponto e vírgula ou vírgula · valores como 1.234,56</span>
+      </label>
+      <div class="lote-opcoes">
+        <div class="campo"><label for="lTol">Tolerância (R$)</label><input id="lTol" type="number" min="0" step="0.01" value="0.05"></div>
+        <div class="campo"><label for="lComp">Competência padrão</label><input type="month" id="lComp" min="2023-05"><small>Usada quando a coluna vier vazia.</small></div>
+      </div>
+      <div id="loteResultado" hidden>
+        <p id="loteArquivo" class="aviso" style="margin:0"></p>
+        <div class="resumo" id="loteResumo"></div>
+        <div class="barra-lote">
+          <div class="acoes">
+            <input type="search" id="loteBusca" placeholder="Buscar identificador ou nome" style="width:240px" aria-label="Buscar no lote">
+            <label class="chk"><input type="checkbox" id="loteSoDiv"> Só divergências e erros</label>
+          </div>
+          <button type="button" class="btn ghost" id="btnExportar">Exportar resultado (CSV)</button>
+        </div>
+        <div class="tabela-wrap"><table class="grade" id="loteGrade"></table></div>
+      </div>
+    </section>
+
+    <div class="conteudo">
+      <article>
+        <section class="card" id="descontos">
+          <h2>Descontos do salário em 2026</h2>
+          <div class="tabela-wrap" style="max-height:none">
+          <table class="tab" style="margin:0">
+            <thead><tr><th>Desconto</th><th>Como é calculado</th></tr></thead>
+            <tbody>
+              <tr><td>INSS</td><td>Tabela progressiva de 7,5% a 14% sobre o bruto, até o teto de R$ 8.475,55 (desconto máximo de R$ 988,09).</td></tr>
+              <tr><td>IRRF</td><td>Tabela progressiva de 0% a 27,5% sobre o bruto menos INSS e deduções (ou desconto simplificado de R$ 607,20), com a redução da Lei 15.270/2025: zero até R$ 5.000,00 de rendimento.</td></tr>
+              <tr><td>Vale-transporte</td><td>Até 6% do salário básico, limitado ao custo das passagens.</td></tr>
+              <tr><td>Pensão alimentícia</td><td>Conforme a decisão judicial; também reduz a base do IR.</td></tr>
+              <tr><td>Previdência privada</td><td>Contribuição do empregado ao plano; reduz a base do IR (PGBL e fundos de pensão).</td></tr>
+              <tr><td>Benefícios</td><td>Plano de saúde, odontológico e vale-refeição conforme a política da empresa (o vale-refeição no PAT tem limite de desconto de 20% do benefício).</td></tr>
+              <tr><td>Adiantamento</td><td>O vale pago no meio do mês é abatido no pagamento do mês.</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <p style="margin-top:12px">Veja as tabelas completas na <a href="../CalculadoraIRRF/#tabela-irrf-2026">Calculadora IRRF 2026</a>.</p>
+        </section>
+
+        <section class="card" id="como-calcular">
+          <h2>Como calcular o salário líquido</h2>
+          <ol>
+            <li><strong>Bruto:</strong> salário + horas extras e adicionais do mês.</li>
+            <li><strong>INSS:</strong> aplique cada faixa da tabela progressiva sobre o bruto e some.</li>
+            <li><strong>IRRF:</strong> bruto − INSS − R$ 189,59 por dependente − pensão − previdência (ou − R$ 607,20, se for maior); aplique a tabela e a redução da Lei 15.270.</li>
+            <li><strong>Demais descontos:</strong> vale-transporte (até 6% do salário), benefícios e adiantamentos.</li>
+            <li><strong>Líquido:</strong> bruto − todos os descontos.</li>
+          </ol>
+          <h3>Exemplo: salário de R$ 6.500,00, 1 dependente, VT de R$ 300 e plano de saúde de R$ 150 (2026)</h3>
+          <div class="formula">
+            INSS: R$ 711,51 · IRRF: R$ 517,79 (já com a redução de R$ 113,18)<br>
+            Vale-transporte: 6% de 6.500,00 = 390,00, limitado ao custo → R$ 300,00 · Plano de saúde: R$ 150,00<br>
+            <strong>Líquido: 6.500,00 − 711,51 − 517,79 − 300,00 − 150,00 = R$ 4.820,70</strong>
+          </div>
+          <p><button type="button" class="link" id="btnExemploCalc">Abrir este exemplo na calculadora</button></p>
+        </section>
+
+        <section class="card" id="layout-csv">
+          <h2>Layout do CSV para conferência em lote</h2>
+          <p>Primeira linha com o cabeçalho abaixo (maiúsculas, acentos e ordem não importam). Separador ponto e vírgula ou vírgula. <a href="modelo-conferencia-liquido.csv" download>Baixe o modelo pronto</a>.</p>
+          <div class="tabela-wrap" style="max-height:none">
+            <table class="tab" style="margin:0">
+              <thead><tr><th>Coluna</th><th>Obrigatória</th><th>Formato</th><th>Descrição</th></tr></thead>
+              <tbody>
+                <tr><td><code>identificador</code></td><td>Não</td><td>Texto</td><td>Matrícula, CPF ou outro código.</td></tr>
+                <tr><td><code>nome</code></td><td>Não</td><td>Texto</td><td>Nome do funcionário.</td></tr>
+                <tr><td><code>competencia</code></td><td>Sim*</td><td>MM/AAAA</td><td>*Pode ficar vazia se você escolher a competência padrão na tela.</td></tr>
+                <tr><td><code>salario</code></td><td>Sim</td><td>Valor</td><td>Salário bruto do mês.</td></tr>
+                <tr><td><code>adicionais</code></td><td>Não</td><td>Valor</td><td>Horas extras e adicionais.</td></tr>
+                <tr><td><code>dependentes</code></td><td>Não</td><td>Inteiro</td><td>Dependentes para IR.</td></tr>
+                <tr><td><code>pensao_alimenticia</code></td><td>Não</td><td>Valor</td><td>Pensão descontada.</td></tr>
+                <tr><td><code>previdencia_privada</code></td><td>Não</td><td>Valor</td><td>Contribuição do empregado.</td></tr>
+                <tr><td><code>vale_transporte_custo</code></td><td>Não</td><td>Valor</td><td>Custo mensal das passagens (o desconto é limitado a 6% do salário).</td></tr>
+                <tr><td><code>plano_saude</code></td><td>Não</td><td>Valor</td><td>Desconto de plano de saúde e odontológico.</td></tr>
+                <tr><td><code>vale_refeicao</code></td><td>Não</td><td>Valor</td><td>Desconto de vale-refeição ou alimentação.</td></tr>
+                <tr><td><code>adiantamento</code></td><td>Não</td><td>Valor</td><td>Adiantamento salarial do mês.</td></tr>
+                <tr><td><code>outros_descontos</code></td><td>Não</td><td>Valor</td><td>Demais descontos.</td></tr>
+                <tr><td><code>liquido_informado</code></td><td>Não</td><td>Valor</td><td>Líquido do holerite. Se preenchido, a linha é conferida.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top:12px">Nas divergências, a calculadora testa as causas mais comuns: redução da Lei 15.270 não aplicada, simplificado x deduções legais, vale-transporte sobre o bruto, tabela de INSS do ano anterior e dependentes.</p>
+        </section>
+
+        <section class="card faq" id="duvidas">
+          <h2>Dúvidas frequentes sobre salário líquido</h2>
+          <details open><summary>Como calcular o salário líquido?</summary>
+            <p>Do salário bruto (salário mais horas extras e adicionais), desconte o INSS pela tabela progressiva, depois o imposto de renda sobre o bruto menos INSS e deduções (ou o desconto simplificado), e por fim os demais descontos: vale-transporte, pensão, plano de saúde, vale-refeição e adiantamentos.</p></details>
+          <details><summary>Quanto é o desconto do vale-transporte?</summary>
+            <p>Até 6% do salário básico, sem contar horas extras e adicionais. Se o custo das passagens for menor que 6% do salário, desconta-se apenas o custo.</p></details>
+          <details><summary>Quem ganha R$ 5.000 tem desconto de imposto de renda em 2026?</summary>
+            <p>Não. Com a Lei 15.270/2025, quem tem rendimentos tributáveis de até R$ 5.000,00 no mês fica com o IRRF zerado. O INSS continua sendo descontado normalmente.</p></details>
+          <details><summary>O FGTS é descontado do salário?</summary>
+            <p>Não. O FGTS de 8% é um depósito feito pela empresa na conta do trabalhador, além do salário. Ele aparece no holerite apenas como informação.</p></details>
+          <details><summary>Como saber o salário bruto para receber um líquido desejado?</summary>
+            <p>Use o cálculo inverso desta página: informe o líquido que deseja e os mesmos descontos (dependentes, vale-transporte, plano de saúde), e a calculadora encontra o menor salário bruto que chega a esse valor.</p></details>
+          <p class="aviso">Ferramenta de apoio. Não substitui a análise do profissional responsável.</p>
+        </section>
+      </article>
+
+      <aside>
+        <div class="card">
+          <h2>Quer o holerite certo todo mês?</h2>
+          <p>A dBtz faz o <strong>BPO da sua folha de pagamento</strong> e dá consultoria em <strong>TOTVS Protheus RH</strong>.</p>
+          <ul>
+            <li>✔ Cálculo e conferência da folha</li>
+            <li>✔ eSocial, FGTS Digital e DCTFWeb</li>
+            <li>✔ Consultoria Protheus Gestão de Pessoal</li>
+          </ul>
+          <a class="btn" href="https://api.whatsapp.com/send?phone=5519999195243&amp;text=Ol%C3%A1!%20Vim%20pela%20Calculadora%20de%20Sal%C3%A1rio%20L%C3%ADquido." target="_blank" rel="noopener">Falar com a dBtz</a>
+          <p style="margin-top:14px">Veja também: <a href="../CalculadoraIRRF/">IRRF</a>, <a href="../CalculadoraFerias/">Férias</a>, <a href="../CalculadoraDecimoTerceiro/">13º salário</a> e <a href="../CalculadoraRescisao/">Rescisão</a>.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 <a href="../">dBtz Tecnologia</a> · Consultoria Protheus RH e BPO de Folha · CNPJ 68.756.891/0001-44</span>
+      <span>Tabelas atualizadas em dezembro/2026</span>
+    </div>
+  </footer>
+
+  <script src="../assets/irrf.js"></script>
+  <script src="../assets/liquido.js"></script>
+  <script src="../assets/ui.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
