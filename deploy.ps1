@@ -27,7 +27,7 @@ $raiz = $PSScriptRoot
 
 # Padrões (caminho relativo com /) que nunca sobem
 $Excluir = @(
-  '.gitignore', '*/.gitignore', '.vscode/*', '.claude/*', 'deploy.ps1',
+  '.gitignore', '*/.gitignore', '.vscode/*', '.claude/*', 'deploy.ps1', '_rascunhos/*',
   '*.prw', '*.tlpp', '*.md', '*.sql',
   'AuditoriaFolha/amostras/*', 'sorteio/links.txt', 'sorteio/gerar.js',
   'CalendarioObrigacoes/gerar-ics.js', 'Tabela03eSocial/atualizar-tabelas.js',
