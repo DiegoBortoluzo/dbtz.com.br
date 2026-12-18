@@ -122,8 +122,8 @@
 
         <section class="card" id="prazos">
           <h2>Linha do tempo</h2>
-          <!-- O estado de cada etapa (concluída / próxima / futura) é recalculado pela data de hoje no script do fim da página. -->
-          <ol class="linha-tempo" id="linhaTempo">
+          <!-- O estado de cada etapa (concluída / próxima / futura) é recalculado pela data de hoje em assets/blog.js. -->
+          <ol class="linha-tempo" data-dinamica>
             <li data-data="2026-10-14" class="feito"><b>14/10/2026: Senado aprova a PEC 221/2019</b><small>75 votos a 1, nos dois turnos. A Câmara havia aprovado em maio.</small></li>
             <li data-data="2026-10-16" class="feito"><b>16/10/2026: promulgação e publicação da EC 141/2026</b><small>DOU, edição extra. É daqui que contam todos os prazos.</small></li>
             <li data-data="2026-12-16" class="feito"><b>16/12/2026: 42 horas e duas folgas</b><small>Fim da 6x1. Cláusulas coletivas incompatíveis perdem efeito.</small></li>
@@ -300,33 +300,7 @@
       inp.addEventListener('input', calc);
       calc();
     })();
-
-    // Linha do tempo: marca como concluídas as etapas já ocorridas e destaca a próxima.
-    // Prazos (data-ultimo-dia) só contam como concluídos no dia seguinte; marcos, no próprio dia.
-    (function () {
-      const hoje = new Date();
-      const dia = d => d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
-      const h = dia(hoje);
-      const DIAS = 864e5;
-      let proximoMarcado = false;
-      document.querySelectorAll('#linhaTempo li[data-data]').forEach(li => {
-        const [a, m, d] = li.dataset.data.split('-').map(Number);
-        const alvo = new Date(a, m - 1, d);
-        const concluido = li.hasAttribute('data-ultimo-dia') ? h > dia(alvo) : h >= dia(alvo);
-        li.classList.toggle('feito', concluido);
-        li.classList.remove('proximo');
-        li.querySelector('.selo-prazo')?.remove();
-        if (!concluido && !proximoMarcado) {
-          proximoMarcado = true;
-          li.classList.add('proximo');
-          const faltam = Math.round((alvo - new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate())) / DIAS);
-          const selo = document.createElement('span');
-          selo.className = 'selo-prazo';
-          selo.textContent = faltam === 0 ? 'Hoje' : faltam === 1 ? 'Amanhã' : `Próxima etapa · faltam ${faltam} dias`;
-          li.querySelector('b').append(selo);
-        }
-      });
-    })();
   </script>
+  <script src="../../assets/blog.js"></script>
 </body>
 </html>
