@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Validador de CPF, PIS e CNPJ em Lote | dBtz</title>
-  <meta name="description" content="Valide CPF, PIS/PASEP/NIT e CNPJ (inclusive o novo CNPJ alfanumérico) em lote: cole a lista ou importe o CSV de funcionários. Acha duplicados e zeros perdidos.">
-  <meta name="keywords" content="validador de CPF, validar CPF em lote, validar PIS, validador PIS PASEP NIT, validar CNPJ, CNPJ alfanumérico, CPF válido, dígito verificador CPF, conferência cadastral eSocial">
+  <meta name="description" content="Valide CPF, PIS/PASEP/NIT e CNPJ (inclusive o alfanumérico) em lote e consulte a situação cadastral dos CNPJs na Receita. Acha duplicados e zeros perdidos.">
+  <meta name="keywords" content="validador de CPF, validar CPF em lote, validar PIS, validador PIS PASEP NIT, validar CNPJ, consultar CNPJ em lote, situação cadastral CNPJ, CNPJ alfanumérico, CPF válido, dígito verificador CPF, conferência cadastral eSocial">
   <meta name="author" content="dBtz Tecnologia">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://dbtz.com.br/ValidadorCPF/">
@@ -14,7 +14,7 @@
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="dBtz Tecnologia">
   <meta property="og:title" content="Validador de CPF, PIS e CNPJ em Lote">
-  <meta property="og:description" content="Cole a lista ou importe o CSV: dígitos verificadores, duplicados, zeros perdidos e o novo CNPJ alfanumérico. Nada sai do navegador.">
+  <meta property="og:description" content="Cole a lista ou importe o CSV: dígitos verificadores, duplicados, zeros perdidos, CNPJ alfanumérico e situação do CNPJ na Receita.">
   <meta property="og:url" content="https://dbtz.com.br/ValidadorCPF/">
   <meta property="og:image" content="https://dbtz.com.br/logo.png">
   <meta name="twitter:card" content="summary">
@@ -35,6 +35,11 @@
     .tag.erro { background: #fde8e7; color: #b42318; }
     .tag.alerta { background: #fff6d6; color: #8a6d00; }
     .grade td.doc { font-family: ui-monospace, Consolas, monospace; font-size: 13px; white-space: nowrap; }
+    .grade small.rf { font-family: Inter, system-ui, sans-serif; white-space: normal; display: inline-block; max-width: 340px; }
+    .rf-ok b { color: var(--ok); }
+    .rf-alerta { color: #8a6d00; }
+    .rf-erro { color: var(--muted); }
+    .consulta-status { font-size: 13px; color: var(--muted); margin: 8px 0 0; min-height: 1em; }
     @media (max-width: 760px) { .lista-grid { grid-template-columns: minmax(0, 1fr); } }
   </style>
 
@@ -47,7 +52,7 @@
         "@id": "https://dbtz.com.br/ValidadorCPF/#app",
         "name": "Validador de CPF, PIS e CNPJ em lote",
         "url": "https://dbtz.com.br/ValidadorCPF/",
-        "description": "Valida os dígitos verificadores de CPF, PIS/PASEP/NIT e CNPJ (inclusive o CNPJ alfanumérico) em lote, a partir de uma lista colada ou de um CSV de funcionários, apontando duplicados, zeros à esquerda perdidos, PIS igual ao CPF e datas de nascimento incoerentes. Tudo roda no navegador.",
+        "description": "Valida os dígitos verificadores de CPF, PIS/PASEP/NIT e CNPJ (inclusive o CNPJ alfanumérico) em lote, a partir de uma lista colada ou de um CSV de funcionários, apontando duplicados, zeros à esquerda perdidos, PIS igual ao CPF e datas de nascimento incoerentes. Consulta opcional da situação cadastral do CNPJ nos dados abertos da Receita Federal; CPF e PIS são validados só no navegador.",
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Qualquer navegador",
         "inLanguage": "pt-BR",
@@ -58,7 +63,8 @@
           "CNPJ alfanumérico (IN RFB 2.229/2024)",
           "Detecção de duplicados e de zeros à esquerda perdidos",
           "Conferência do cadastro de funcionários por CSV",
-          "Processamento 100% local, sem envio de dados"
+          "Consulta em lote da situação cadastral do CNPJ (dados abertos da Receita Federal)",
+          "CPF e PIS validados localmente, sem envio de dados"
         ],
         "publisher": { "@id": "https://dbtz.com.br/#org" }
       },
@@ -77,7 +83,7 @@
           { "@type": "Question", "name": "Como saber se um CPF é válido?",
             "acceptedAnswer": { "@type": "Answer", "text": "Os dois últimos dígitos do CPF são verificadores, calculados a partir dos nove primeiros pelo módulo 11. Se não conferem, o número foi digitado errado. Um CPF com dígitos corretos pode ainda não existir ou estar irregular: a situação cadastral só é confirmada na Receita Federal." } },
           { "@type": "Question", "name": "O validador consulta a Receita Federal?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Não. Ele confere a estrutura do número (dígitos verificadores, tamanho, repetição) e a consistência da sua planilha, sem enviar nenhum dado. A situação cadastral e a correspondência com nome e data de nascimento devem ser consultadas nos canais oficiais." } },
+            "acceptedAnswer": { "@type": "Answer", "text": "Só para CNPJ, e só quando você clica em Consultar CNPJs na Receita: a situação cadastral (ativa, baixada, inapta, suspensa ou nula) e a razão social vêm dos dados abertos da Receita Federal, pela BrasilAPI. CPF e PIS não têm consulta pública aberta, por isso o validador confere apenas a estrutura deles, sem enviar nada. A situação do CPF e a correspondência com nome e data de nascimento são confirmadas no site da Receita ou na Consulta Qualificação Cadastral do eSocial." } },
           { "@type": "Question", "name": "Por que meu CPF aparece sem os zeros iniciais?",
             "acceptedAnswer": { "@type": "Answer", "text": "Quando o Excel trata a coluna como número, ele remove os zeros à esquerda (00123456789 vira 123456789). O validador recupera esses zeros e avisa, mas o ideal é formatar a coluna como texto antes de exportar." } },
           { "@type": "Question", "name": "O que muda com o CNPJ alfanumérico?",
@@ -112,20 +118,21 @@
         <li aria-current="page">Validador de CPF, PIS e CNPJ</li>
       </ol>
       <h1>Validador de CPF, PIS e CNPJ em lote</h1>
-      <p>Cole uma lista ou importe o cadastro de funcionários e confira de uma vez os <strong>dígitos verificadores</strong> de CPF, PIS/PASEP/NIT e CNPJ (inclusive o <strong>CNPJ alfanumérico</strong>), os <strong>duplicados</strong> e os <strong>zeros à esquerda</strong> que o Excel apaga, antes de enviar ao eSocial.</p>
-      <div class="selos"><span>CPF · PIS/NIT · CNPJ</span><span>CNPJ alfanumérico</span><span>Duplicados e zeros perdidos</span><span>Nada sai do navegador</span></div>
+      <p>Cole uma lista ou importe o cadastro de funcionários e confira de uma vez os <strong>dígitos verificadores</strong> de CPF, PIS/PASEP/NIT e CNPJ (inclusive o <strong>CNPJ alfanumérico</strong>), os <strong>duplicados</strong> e os <strong>zeros à esquerda</strong> que o Excel apaga, e consulte a <strong>situação cadastral dos CNPJs</strong> na Receita, antes de enviar ao eSocial.</p>
+      <div class="selos"><span>CPF · PIS/NIT · CNPJ</span><span>CNPJ alfanumérico</span><span>Duplicados e zeros perdidos</span><span>Situação do CNPJ na Receita</span></div>
     </div>
   </div>
 
   <main class="wrap">
     <section class="card" id="lista-sec" aria-labelledby="t-lista">
       <h2 id="t-lista">Colar uma lista</h2>
-      <div class="aviso-lgpd"><strong>Os documentos não saem deste computador.</strong> A validação é feita no seu navegador; nada é enviado a servidor nem guardado.</div>
+      <div class="aviso-lgpd"><strong>CPF e PIS não saem deste computador.</strong> A validação é feita no seu navegador. Só se você clicar em <em>Consultar CNPJs na Receita</em> os números de CNPJ (dados públicos) são enviados à BrasilAPI, que responde com os dados abertos da Receita Federal. Nada é guardado.</div>
       <div class="lista-grid">
         <div class="campo">
           <label for="lista">Um documento por linha (CPF, PIS ou CNPJ, com ou sem pontuação)</label>
           <textarea id="lista" spellcheck="false" placeholder="529.982.247-25&#10;12.ABC.345/01DE-35&#10;170.33259.50-4"></textarea>
-          <div class="acoes" style="margin-top:8px"><button type="button" class="btn ghost" id="btnLimpar">Limpar</button><button type="button" class="btn ghost" id="btnExemplo">Ver exemplo</button><button type="button" class="btn ghost" id="btnExportarLista">Exportar (CSV)</button></div>
+          <div class="acoes" style="margin-top:8px"><button type="button" class="btn ghost" id="btnLimpar">Limpar</button><button type="button" class="btn ghost" id="btnExemplo">Ver exemplo</button><button type="button" class="btn ghost" id="btnExportarLista">Exportar (CSV)</button><button type="button" class="btn" id="btnConsultarLista">Consultar CNPJs na Receita</button></div>
+          <p class="consulta-status" id="listaConsulta" aria-live="polite"></p>
         </div>
         <div>
           <div class="resumo" id="listaResumo"></div>
@@ -155,8 +162,9 @@
             <input type="search" id="loteBusca" placeholder="Buscar nome ou matrícula" style="width:240px" aria-label="Buscar no lote">
             <label class="chk"><input type="checkbox" id="loteSoDiv" checked> Só erros e alertas</label>
           </div>
-          <button type="button" class="btn ghost" id="btnExportar">Exportar resultado (CSV)</button>
+          <div class="acoes"><button type="button" class="btn" id="btnConsultarLote" hidden>Consultar CNPJs na Receita</button><button type="button" class="btn ghost" id="btnExportar">Exportar resultado (CSV)</button></div>
         </div>
+        <p class="consulta-status" id="loteConsulta" aria-live="polite"></p>
         <div class="tabela-wrap"><table class="grade" id="loteGrade"></table></div>
       </div>
     </section>
@@ -182,8 +190,9 @@
             <li><strong>Duplicados:</strong> o mesmo CPF ou PIS em mais de uma linha.</li>
             <li><strong>PIS igual ao CPF:</strong> erro comum de digitação no cadastro.</li>
             <li><strong>Idade:</strong> menor de 14 anos, acima de 100 ou data inexistente (erro) e menor de 18 (alerta).</li>
+            <li><strong>Situação do CNPJ</strong> (opcional, com o botão <em>Consultar CNPJs na Receita</em>): CNPJ baixado, inapto, suspenso, nulo ou não encontrado vira alerta, com a razão social para conferência.</li>
           </ul>
-          <p>A validação confere a <strong>estrutura</strong> do número. A <strong>situação cadastral</strong> (CPF regular, nome e data de nascimento iguais aos da Receita) só é confirmada nos canais oficiais.</p>
+          <p>A situação do CNPJ vem dos <strong>dados abertos da Receita Federal</strong>, publicados mensalmente: um CNPJ aberto ou baixado há poucos dias pode ainda não aparecer atualizado. Para CPF e PIS a validação confere só a <strong>estrutura</strong> do número; a situação cadastral (CPF regular, nome e data de nascimento iguais aos da Receita) é confirmada no site da Receita ou na Consulta Qualificação Cadastral do eSocial.</p>
         </section>
 
         <section class="card" id="layout-csv">
@@ -210,7 +219,7 @@
           <details open><summary>Como saber se um CPF é válido?</summary>
             <p>Os dois últimos dígitos do CPF são verificadores, calculados a partir dos nove primeiros pelo módulo 11. Se não conferem, o número foi digitado errado. Um CPF com dígitos corretos pode ainda não existir ou estar irregular: a situação cadastral só é confirmada na Receita Federal.</p></details>
           <details><summary>O validador consulta a Receita Federal?</summary>
-            <p>Não. Ele confere a estrutura do número (dígitos verificadores, tamanho, repetição) e a consistência da sua planilha, sem enviar nenhum dado. A situação cadastral e a correspondência com nome e data de nascimento devem ser consultadas nos canais oficiais.</p></details>
+            <p>Só para CNPJ, e só quando você clica em Consultar CNPJs na Receita: a situação cadastral (ativa, baixada, inapta, suspensa ou nula) e a razão social vêm dos dados abertos da Receita Federal, pela BrasilAPI. CPF e PIS não têm consulta pública aberta, por isso o validador confere apenas a estrutura deles, sem enviar nada. A situação do CPF e a correspondência com nome e data de nascimento são confirmadas no site da Receita ou na Consulta Qualificação Cadastral do eSocial.</p></details>
           <details><summary>Por que meu CPF aparece sem os zeros iniciais?</summary>
             <p>Quando o Excel trata a coluna como número, ele remove os zeros à esquerda (00123456789 vira 123456789). O validador recupera esses zeros e avisa, mas o ideal é formatar a coluna como texto antes de exportar.</p></details>
           <details><summary>O que muda com o CNPJ alfanumérico?</summary>
@@ -240,7 +249,7 @@
   <footer>
     <div class="wrap">
       <span>&copy; 2026 <a href="../">dBtz Tecnologia</a> · Consultoria Protheus RH e BPO de Folha · CNPJ 68.756.891/0001-44</span>
-      <span>Validação local, sem envio de dados</span>
+      <span>CPF e PIS validados localmente, sem envio de dados</span>
     </div>
   </footer>
 
