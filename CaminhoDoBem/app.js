@@ -208,7 +208,8 @@
       r[4].data.forEach(function (v) { S.versiculos[v.id] = v; });
     });
   }
-  function criancas() { return S.perfis.filter(function (p) { return p.tipo === "crianca" && p.ativo; }); }
+  function criancas(todas) { return S.perfis.filter(function (p) { return p.tipo === "crianca" && (todas || p.ativo); }); }
+  function obrigacoesDe(perfilId) { return S.obrigacoes.filter(function (o) { return o.perfil_id === perfilId; }); }
   function categoria(slug) {
     for (var i = 0; i < S.categorias.length; i++) if (S.categorias[i].slug === slug) return S.categorias[i];
     return { slug: slug, nome: slug, icone: "⭐" };
@@ -324,7 +325,7 @@
     ]).then(function (r) {
       var porObrig = {};
       r[0].data.forEach(function (x) { porObrig[x.obrigacao_id] = x; });
-      var estrelas = r[1].count || 0, ativas = S.obrigacoes.filter(function (o) { return o.ativo; });
+      var estrelas = r[1].count || 0, ativas = obrigacoesDe(p.id).filter(function (o) { return o.ativo; });
       var feitas = ativas.filter(function (o) { return porObrig[o.id] && porObrig[o.id].status === "aprovado"; }).length;
       var fz = fase(estrelas);
       var pctFase = fz.prox ? Math.round((estrelas - fz.atual.min) / (fz.prox.min - fz.atual.min) * 100) : 100;
@@ -560,14 +561,17 @@
   // Todas as obrigações de hoje, por criança. O responsável pode marcar "não fez" (trava
   // a atividade até amanhã, com carinha triste), destravar, ou aprovar uma travada.
   function abaHoje(c, regs) {
-    var ativas = S.obrigacoes.filter(function (o) { return o.ativo; }), lista = criancas();
+    var lista = criancas();
     var porChave = {};
     regs.forEach(function (r) { porChave[r.perfil_id + ":" + r.obrigacao_id] = r; });
-    if (!ativas.length || !lista.length) { c.innerHTML = '<div class="vazio"><div>🌤️</div>Nenhuma obrigação ativa.</div>'; return; }
+    if (!lista.length) { c.innerHTML = '<div class="vazio"><div>🌤️</div>Nenhuma criança ativa.</div>'; return; }
     c.innerHTML = '<p class="dica" style="margin:0 4px 10px">😢 Não fez: trava a atividade até amanhã. ' +
       "A criança vê uma carinha triste e não consegue marcar.</p>" +
       lista.map(function (p) {
-        return (lista.length > 1 ? "<h2>" + esc(p.avatar + " " + p.nome) + "</h2>" : "") + '<div class="secao">' +
+        var ativas = obrigacoesDe(p.id).filter(function (o) { return o.ativo; });
+        return (lista.length > 1 ? "<h2>" + esc(p.avatar + " " + p.nome) + "</h2>" : "") +
+          (ativas.length ? "" : '<p class="dica" style="margin:0 4px 14px">Nenhuma obrigação ativa.</p>') +
+          '<div class="secao">' +
           ativas.map(function (o) {
             var r = porChave[p.id + ":" + o.id], st = r ? r.status : "", estado, botoes;
             if (st === "aprovado") estado = '<span class="tag aprovado">⭐ Feito</span>';
@@ -596,25 +600,36 @@
   }
 
   function abaObrigacoes(c) {
-    c.innerHTML = '<div class="secao">' + S.obrigacoes.map(function (o) {
-      var cat = categoria(o.categoria);
-      return '<button class="item" data-id="' + o.id + '" style="text-align:left;width:100%"><span class="ic">' + esc(o.icone) + "</span>" +
-        '<div class="txt"><b>' + esc(o.nome) + "</b><small>" + esc(cat.nome) +
-        (o.exige_aprovacao ? " · precisa de aprovação" : " · a criança marca sozinha") + "</small></div>" +
-        (o.ativo ? "" : '<span class="tag desligado">Desligada</span>') + "</button>";
-    }).join("") + '</div><button class="btn largo" id="nova">+ Nova obrigação</button>';
+    // Cada criança tem a sua lista
+    var lista = criancas(), varias = lista.length > 1;
+    c.innerHTML = lista.map(function (p) {
+      var obs = obrigacoesDe(p.id);
+      return (varias ? "<h2>" + esc(p.avatar + " " + p.nome) + "</h2>" : "") +
+        (obs.length ? '<div class="secao">' + obs.map(function (o) {
+          var cat = categoria(o.categoria);
+          return '<button class="item" data-id="' + o.id + '" style="text-align:left;width:100%"><span class="ic">' + esc(o.icone) + "</span>" +
+            '<div class="txt"><b>' + esc(o.nome) + "</b><small>" + esc(cat.nome) +
+            (o.exige_aprovacao ? " · precisa de aprovação" : " · a criança marca sozinha") + "</small></div>" +
+            (o.ativo ? "" : '<span class="tag desligado">Desligada</span>') + "</button>";
+        }).join("") + "</div>" : '<p class="dica" style="margin:0 4px">A lista está vazia.</p>') +
+        '<button class="btn largo claro" data-nova="' + p.id + '" style="margin:10px 0 18px">+ Nova obrigação' +
+        (varias ? " para " + esc(p.nome) : "") + "</button>";
+    }).join("") +
+      '<p class="dica" style="margin:0 4px">Para adicionar outra criança: aba Ajustes.</p>';
     c.onclick = function (e) {
-      if (e.target.closest("#nova")) return editarObrigacao(null);
+      var n = e.target.closest("[data-nova]"); if (n) return editarObrigacao(null, n.dataset.nova);
       var b = e.target.closest(".item"); if (!b) return;
       editarObrigacao(S.obrigacoes.filter(function (o) { return o.id === b.dataset.id; })[0]);
     };
   }
 
-  function editarObrigacao(o) {
+  function editarObrigacao(o, perfilId) {
     modal.dataset.fixo = "";
     var novo = !o;
-    o = o || { nome: "", categoria: S.categorias[0] && S.categorias[0].slug, icone: "⭐", exige_aprovacao: false, ativo: true };
-    var cx = abrirModal('<h2 style="margin-bottom:14px">' + (novo ? "Nova obrigação" : "Editar obrigação") + "</h2>" +
+    o = o || { nome: "", categoria: S.categorias[0] && S.categorias[0].slug, icone: "⭐", exige_aprovacao: false, ativo: true, perfil_id: perfilId };
+    var dono = S.perfis.filter(function (p) { return p.id === o.perfil_id; })[0];
+    var cx = abrirModal('<h2 style="margin-bottom:14px">' + (novo ? "Nova obrigação" : "Editar obrigação") +
+      (dono && criancas().length > 1 ? " · " + esc(dono.avatar + " " + dono.nome) : "") + "</h2>" +
       '<form class="form" id="fo">' +
       '<label>Nome<input type="text" name="nome" maxlength="80" required value="' + esc(o.nome) + '"></label>' +
       '<label>O que é (lido para a criança)<textarea name="descricao" maxlength="200" rows="2">' + esc(o.descricao || "") + "</textarea>" +
@@ -634,7 +649,7 @@
       rpc("salvar_obrigacao", {
         p_token: S.admin.token, p_id: novo ? null : o.id, p_nome: f.nome.value, p_categoria: f.categoria.value,
         p_icone: f.icone.value.trim(), p_exige_aprovacao: f.aprov.checked, p_ativo: f.ativo.checked,
-        p_descricao: f.descricao.value
+        p_descricao: f.descricao.value, p_perfil: o.perfil_id
       }).then(function () { fecharModal(); return carregarFamilia(); }).then(telaAdmin)
         .catch(function (err) {
           if (/expirou/i.test(msgErro(err))) { fecharModal(); return falhaAdmin(err); }
@@ -644,7 +659,7 @@
   }
 
   function abaAjustes(c) {
-    var lista = criancas();
+    var lista = criancas(true);
     c.innerHTML =
       '<div class="cartao form" style="margin-bottom:14px"><b>Voz da leitura</b>' +
       '<label>Voz deste aparelho<select id="voz"></select>' +
@@ -654,14 +669,16 @@
       '<label>Novo PIN (6 dígitos)<input type="password" id="np1" inputmode="numeric" maxlength="6" autocomplete="new-password"></label>' +
       '<label>Repita<input type="password" id="np2" inputmode="numeric" maxlength="6" autocomplete="new-password"></label>' +
       '<p class="erro-msg" id="erroPin"></p><button class="btn" id="trocar">Trocar PIN</button></div>' +
-      '<h2>PIN das crianças</h2><div class="secao">' +
+      '<h2>Crianças</h2><div class="secao" id="criancas">' +
       lista.map(function (p) {
         return '<div class="item" data-id="' + p.id + '"><span class="ic">' + esc(p.avatar) + '</span><div class="txt"><b>' + esc(p.nome) +
-          "</b><small>" + (p.tem_pin_curto ? "Com PIN de 4 dígitos" : "Entra só tocando no bichinho") + "</small></div>" +
-          '<button class="btn peq claro" data-pin="1">' + (p.tem_pin_curto ? "Mudar" : "Criar") + "</button>" +
-          (p.tem_pin_curto ? '<button class="btn peq claro" data-tirar="1">Tirar</button>' : "") + "</div>";
+          "</b><small>" + (p.ativo ? "" : '<span class="tag desligado">Desligada</span> ') +
+          (p.tem_pin_curto ? "Com PIN de 4 dígitos" : "Entra só tocando no bichinho") + "</small></div>" +
+          '<div class="acoes"><button class="btn peq claro" data-editar="1">Editar</button>' +
+          '<button class="btn peq claro" data-pin="1">' + (p.tem_pin_curto ? "PIN" : "+ PIN") + "</button></div></div>";
       }).join("") + "</div>" +
-      '<p class="dica" style="margin:10px 4px 0">O PIN da criança é opcional; serve quando houver irmãos usando o mesmo aparelho.</p>' +
+      '<button class="btn largo" id="novaCrianca" style="margin-top:10px">+ Adicionar criança</button>' +
+      '<p class="dica" style="margin:10px 4px 0">O PIN da criança é opcional; serve para um irmão não entrar no perfil do outro.</p>' +
       '<div class="rodape-admin"><span class="dica">Para entrar aqui: segure o ícone do topo por 2 segundos.</span></div>' +
       '<button class="btn largo vermelho" id="logout">Desconectar este aparelho</button>';
 
@@ -691,26 +708,87 @@
         $("#np1").value = $("#np2").value = ""; er.textContent = ""; alert("PIN trocado.");
       }).catch(falhaAdmin);
     };
-    c.querySelector(".secao").onclick = function (e) {
+    $("#novaCrianca").onclick = function () { editarCrianca(null); };
+    $("#criancas").onclick = function (e) {
       var b = e.target.closest("button"); if (!b) return;
-      var id = b.closest(".item").dataset.id;
-      if (b.dataset.tirar) {
-        if (!confirm("Tirar o PIN desta criança?")) return;
-        return rpc("definir_pin_crianca", { p_token: S.admin.token, p_perfil: id, p_pin: null })
-          .then(function () { return carregarFamilia(); }).then(telaAdmin).catch(falhaAdmin);
+      var id = b.closest(".item").dataset.id, p = S.perfis.filter(function (x) { return x.id === id; })[0];
+      if (b.dataset.editar) return editarCrianca(p);
+      if (p.tem_pin_curto) {
+        modal.dataset.fixo = "";
+        var cx = abrirModal("<h2>PIN de " + esc(p.nome) + "</h2>" +
+          '<button class="btn largo" id="pinNovo">Criar um PIN novo</button>' +
+          '<button class="btn largo vermelho" id="pinTirar" style="margin-top:10px">Tirar o PIN</button>' +
+          '<button class="btn largo claro" id="pinCanc" style="margin-top:10px">Cancelar</button>');
+        cx.querySelector("#pinCanc").onclick = fecharModal;
+        cx.querySelector("#pinNovo").onclick = function () { novoPin(); };
+        cx.querySelector("#pinTirar").onclick = function () {
+          fecharModal();
+          rpc("definir_pin_crianca", { p_token: S.admin.token, p_perfil: id, p_pin: null })
+            .then(function () { return carregarFamilia(); }).then(telaAdmin).catch(falhaAdmin);
+        };
+        return;
       }
-      pedirPin("Novo PIN da criança", 4, function (pin) {
+      novoPin();
+      function novoPin() {
+      pedirPin("Novo PIN de " + p.nome, 4, function (pin) {
         return rpc("definir_pin_crianca", { p_token: S.admin.token, p_perfil: id, p_pin: pin }).then(function () {
           modal.dataset.fixo = ""; fecharModal();
           return carregarFamilia().then(telaAdmin).then(function () { return null; });
         });
       });
+      }
     };
     $("#logout").onclick = function () {
       if (!confirm("Desconectar? Vai precisar do e-mail e da senha para entrar de novo neste aparelho.")) return;
       if (S.admin) rpc("sair_admin", { p_token: S.admin.token }).catch(function () {});
       S.admin = null;
       sb.auth.signOut().then(function () { location.reload(); });
+    };
+  }
+
+  // Adicionar ou editar uma criança. Ao adicionar, escolhe a lista inicial.
+  function editarCrianca(p) {
+    modal.dataset.fixo = "";
+    var novo = !p, outras = criancas(true);
+    p = p || { nome: "", avatar: AVATARES[1], idade: "", ativo: true };
+    var avatar = p.avatar;
+    var cx = abrirModal('<h2 style="margin-bottom:14px">' + (novo ? "Adicionar criança" : "Editar " + esc(p.nome)) + "</h2>" +
+      '<form class="form" id="fc">' +
+      '<label>Nome<input type="text" name="nome" maxlength="40" required value="' + esc(p.nome) + '"></label>' +
+      '<label>Idade<input type="number" name="idade" min="1" max="17" value="' + esc(p.idade == null ? "" : p.idade) + '"></label>' +
+      '<div><label style="margin-bottom:6px">Bichinho</label><div class="avatares" id="avc">' +
+      AVATARES.map(function (a) { return '<button type="button" class="' + (a === avatar ? "sel" : "") + '">' + a + "</button>"; }).join("") +
+      "</div></div>" +
+      (novo
+        ? '<label>Lista de obrigações<select name="lista">' +
+          '<option value="sugerida">Começar com a lista sugerida</option>' +
+          outras.map(function (o) { return '<option value="' + o.id + '">Copiar a lista de ' + esc(o.nome) + "</option>"; }).join("") +
+          '<option value="vazia">Começar vazia (eu monto)</option></select>' +
+          '<span class="dica">Depois você ajusta na aba Obrigações. Cada criança tem a sua lista.</span></label>'
+        : '<label class="check"><input type="checkbox" name="ativo"' + (p.ativo ? " checked" : "") +
+          "> Ativa (aparece em \"Quem é você?\")</label>") +
+      '<p class="erro-msg" id="erroC"></p>' +
+      '<button class="btn" type="submit">' + (novo ? "Adicionar" : "Salvar") + "</button>" +
+      '<button class="btn claro" type="button" id="cancC">Cancelar</button></form>');
+    cx.querySelector("#avc").onclick = function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      avatar = b.textContent;
+      [].forEach.call(this.children, function (x) { x.classList.toggle("sel", x === b); });
+    };
+    cx.querySelector("#cancC").onclick = fecharModal;
+    cx.querySelector("#fc").onsubmit = function (e) {
+      e.preventDefault();
+      var f = e.target, bt = f.querySelector("button[type=submit]"); bt.disabled = true;
+      rpc("salvar_crianca", {
+        p_token: S.admin.token, p_id: novo ? null : p.id, p_nome: f.nome.value, p_avatar: avatar,
+        p_idade: parseInt(f.idade.value, 10) || null, p_ativo: novo ? true : f.ativo.checked,
+        p_lista: novo ? f.lista.value : null
+      }).then(function () { fecharModal(); return carregarFamilia(); }).then(telaAdmin)
+        .catch(function (err) {
+          bt.disabled = false;
+          if (/expirou/i.test(msgErro(err))) { fecharModal(); return falhaAdmin(err); }
+          cx.querySelector("#erroC").textContent = msgErro(err);
+        });
     };
   }
 
