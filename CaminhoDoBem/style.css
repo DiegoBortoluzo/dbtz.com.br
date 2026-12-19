@@ -206,3 +206,21 @@ input, select { font: inherit; color: inherit; }
 }
 .chip.on { background: var(--verde-claro); color: var(--verde); border-color: var(--verde); opacity: 1; }
 .chip:disabled { opacity: .5; }
+
+/* Lista pronta */
+.filtros { margin: 0 0 12px; }
+.filtros .chip { opacity: 1; }
+.item.sug { width: 100%; text-align: left; border: 3px solid transparent; }
+.item.sug.sel { border-color: var(--verde); background: var(--verde-claro); }
+.item.sug .txt small.ja { color: var(--verde); font-weight: 600; margin-top: 2px; }
+.item.sug .marca {
+  flex: none; width: 30px; height: 30px; border-radius: 50%; border: 2px dashed var(--linha);
+  display: grid; place-items: center; color: #fff; font-weight: 700;
+}
+.item.sug.sel .marca { background: var(--verde); border: 0; }
+.sugestoes { padding-bottom: 150px; }
+.barra-sug {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  background: var(--cartao); box-shadow: 0 -6px 20px rgba(0, 0, 0, .1);
+}
+.barra-sug .btn.largo { margin-top: 10px; }

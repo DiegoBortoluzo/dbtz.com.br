@@ -622,10 +622,12 @@
               esc(p.avatar) + " " + esc(p.nome) + "</button>";
           }).join("") + "</div></div>";
       }).join("") + "</div>" : '<div class="vazio"><div>📝</div>Nenhuma atividade cadastrada.</div>') +
-      '<button class="btn largo" id="nova">+ Nova atividade</button>' +
+      '<button class="btn largo" id="pronta">📚 Escolher da lista pronta</button>' +
+      '<button class="btn largo claro" id="nova" style="margin-top:10px">+ Criar atividade minha</button>' +
       '<p class="dica" style="margin:10px 4px 0">Para adicionar outra criança: aba Ajustes.</p>';
     c.onclick = function (e) {
       if (e.target.closest("#nova")) return editarObrigacao(null);
+      if (e.target.closest("#pronta")) return listaPronta(c);
       var it = e.target.closest(".item"); if (!it) return;
       var o = S.obrigacoes.filter(function (x) { return x.id === it.dataset.id; })[0];
       if (e.target.closest("[data-editar]")) return editarObrigacao(o);
@@ -637,6 +639,80 @@
         .catch(function (err) { ch.classList.toggle("on", !ligar); falhaAdmin(err); })
         .then(function () { ch.disabled = false; });
     };
+  }
+
+  // Lista pronta: escolhe várias sugestões de uma vez e liga às crianças marcadas.
+  var FAIXAS = [["", "Tudo"], ["todas", "Todas as idades"], ["3-5", "3 a 5 anos"], ["6-8", "6 a 8 anos"], ["9-12", "9 a 12 anos"]];
+  function chaveNome(t) {
+    return String(t || "").trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  }
+  function listaPronta(c) {
+    c.innerHTML = '<p class="carregando">📚</p>';
+    q(sb.from("sugestoes").select("*").order("ordem")).then(function (r) {
+      var sug = r.data, marcadas = {}, filtro = "", lista = criancas();
+      var jaTem = {};
+      S.obrigacoes.forEach(function (o) { jaTem[chaveNome(o.nome)] = o; });
+      function desenhar() {
+        var vis = sug.filter(function (s) { return !filtro || s.faixa === filtro; });
+        var n = Object.keys(marcadas).length;
+        c.innerHTML =
+          '<button class="link" id="voltar">‹ Voltar para Obrigações</button>' +
+          '<p class="dica" style="margin:8px 4px 10px">Toque para escolher. As atividades escolhidas entram no seu cadastro e ' +
+          "ficam ligadas às crianças marcadas lá embaixo.</p>" +
+          '<div class="chips filtros">' + FAIXAS.map(function (fx) {
+            return '<button class="chip' + (filtro === fx[0] ? " on" : "") + '" data-faixa="' + fx[0] + '">' + fx[1] + "</button>";
+          }).join("") + "</div>" +
+          '<div class="secao sugestoes">' + vis.map(function (s) {
+            var ja = jaTem[chaveNome(s.nome)], sel = !!marcadas[s.id];
+            return '<button class="item sug' + (sel ? " sel" : "") + '" data-id="' + s.id + '">' +
+              '<span class="ic">' + esc(s.icone) + '</span><span class="txt"><b>' + esc(s.nome) + "</b><small>" +
+              esc(s.descricao || "") + "</small>" +
+              (ja ? '<small class="ja">✓ Já está no seu cadastro' + (sel ? " (só vai ligar às crianças)" : "") + "</small>" : "") +
+              '</span><span class="marca">' + (sel ? "✓" : "") + "</span></button>";
+          }).join("") + "</div>" +
+          '<div class="barra-sug">' +
+          (lista.length > 1 ? '<div class="chips" id="paraS">' + lista.map(function (p) {
+            return '<button class="chip' + (S.paraSug && !S.paraSug[p.id] ? "" : " on") + '" data-p="' + p.id + '">' +
+              esc(p.avatar) + " " + esc(p.nome) + "</button>";
+          }).join("") + "</div>" : "") +
+          '<button class="btn largo" id="add"' + (n ? "" : " disabled") + ">Adicionar " + (n || "") +
+          (n === 1 ? " atividade" : n ? " atividades" : "") + "</button></div>";
+      }
+      S.paraSug = null;
+      desenhar();
+      c.onclick = function (e) {
+        if (e.target.closest("#voltar")) return abaObrigacoes(c);
+        var fx = e.target.closest("[data-faixa]");
+        if (fx) { filtro = fx.dataset.faixa; return desenhar(); }
+        var ch = e.target.closest("#paraS .chip");
+        if (ch) {
+          S.paraSug = S.paraSug || lista.reduce(function (a, p) { a[p.id] = true; return a; }, {});
+          if (S.paraSug[ch.dataset.p]) delete S.paraSug[ch.dataset.p]; else S.paraSug[ch.dataset.p] = true;
+          return desenhar();
+        }
+        var it = e.target.closest(".item.sug");
+        if (it) {
+          if (marcadas[it.dataset.id]) delete marcadas[it.dataset.id]; else marcadas[it.dataset.id] = true;
+          var y = window.scrollY; desenhar(); window.scrollTo(0, y); return;
+        }
+        var add = e.target.closest("#add");
+        if (add && !add.disabled) {
+          var perfis = lista.filter(function (p) { return !S.paraSug || S.paraSug[p.id]; }).map(function (p) { return p.id; });
+          if (!perfis.length) return alert("Escolha pelo menos uma criança.");
+          add.disabled = true;
+          rpc("adicionar_sugestoes", { p_token: S.admin.token, p_ids: Object.keys(marcadas).map(Number), p_perfis: perfis })
+            .then(function (novas) {
+              var total = Object.keys(marcadas).length;
+              return carregarFamilia().then(function () {
+                alert(total + (total === 1 ? " atividade pronta." : " atividades prontas.") +
+                  (novas < total ? "\n" + (total - novas) + " já estava" + (total - novas === 1 ? "" : "m") + " no cadastro e só foi ligada às crianças." : ""));
+                telaAdmin();
+              });
+            })
+            .catch(function (err) { add.disabled = false; falhaAdmin(err); });
+        }
+      };
+    }).catch(falhaAdmin);
   }
 
   function editarObrigacao(o) {
