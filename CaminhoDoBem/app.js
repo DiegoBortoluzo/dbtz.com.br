@@ -223,8 +223,12 @@
     sb.auth.getSession().then(function (r) {
       if (!r.data.session) return telaLogin();
       return carregarFamilia().then(function () {
-        if (!S.familia) return telaConfigurar();
-        telaQuem();
+        if (S.familia) return telaQuem();
+        // Conta sem família: se tem convite, conclui; senão, cria a família
+        return rpc("meu_convite").then(function (c) {
+          if (c && c.tem) return telaConcluirConvite(r.data.session.user.email, S.codigoConvite || "");
+          telaConfigurar();
+        });
       });
     }).catch(function (e) {
       app.innerHTML = '<div class="cartao" style="margin-top:20vh;text-align:center"><p>' + esc(msgErro(e)) +
@@ -233,19 +237,131 @@
     });
   }
 
-  function telaLogin() {
+  // Chama a função do servidor que cuida das contas (status do e-mail e conta nova por convite)
+  function conta(corpo) {
+    return fetch(CFG.url + "/functions/v1/caminho-conta", {
+      method: "POST", headers: { "Content-Type": "application/json", apikey: CFG.key }, body: JSON.stringify(corpo)
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok || j.erro) throw new Error(j.erro || "Não foi possível falar com o servidor.");
+        return j;
+      });
+    });
+  }
+
+  // Login em etapas: primeiro só o e-mail; depois a senha (conta existente)
+  // ou o código do convite + senha nova + PIN (pessoa convidada).
+  function telaLogin(emailInicial) {
     app.innerHTML =
       '<div class="quem"><div style="font-size:64px">🌱</div><h1>Caminho do Bem</h1>' +
       "<p>Entrada do responsável neste aparelho.<br>Depois disso, ninguém precisa digitar senha.</p></div>" +
       '<form class="cartao form" id="f">' +
-      '<label>E-mail<input type="email" name="email" autocomplete="username" required></label>' +
+      '<label>E-mail<input type="email" name="email" autocomplete="username" required value="' + esc(emailInicial || "") + '"></label>' +
+      '<p class="erro-msg" id="erro"></p><button class="btn" type="submit">Continuar</button></form>';
+    var f = $("#f");
+    f.email.focus();
+    f.onsubmit = function (e) {
+      e.preventDefault();
+      var email = f.email.value.trim().toLowerCase(), b = f.querySelector("button");
+      b.disabled = true; $("#erro").textContent = "";
+      conta({ acao: "status", email: email }).then(function (r) {
+        if (r.status === "existe") return telaSenha(email);
+        if (r.status === "convidado") return telaCriarConta(email);
+        $("#erro").innerHTML = "Não achamos esse e-mail.<br>Peça a um responsável da família para te convidar " +
+          "(na área do responsável: Ajustes &gt; Responsáveis).";
+        b.disabled = false;
+      }).catch(function (err) { $("#erro").textContent = msgErro(err); b.disabled = false; });
+    };
+  }
+  function topoEmail(email) {
+    return '<div class="email-atual"><span>' + esc(email) + '</span><button type="button" class="link" id="trocar">Trocar</button></div>';
+  }
+  function telaSenha(email) {
+    app.innerHTML =
+      '<div class="quem"><div style="font-size:64px">🌱</div><h1>Que bom te ver!</h1><p>Digite sua senha.</p></div>' +
+      '<form class="cartao form" id="f">' + topoEmail(email) +
+      '<input type="email" name="email" autocomplete="username" value="' + esc(email) + '" hidden>' +
       '<label>Senha<input type="password" name="senha" autocomplete="current-password" required></label>' +
       '<p class="erro-msg" id="erro"></p><button class="btn" type="submit">Entrar</button></form>';
-    $("#f").onsubmit = function (e) {
+    var f = $("#f");
+    $("#trocar").onclick = function () { telaLogin(email); };
+    f.senha.focus();
+    f.onsubmit = function (e) {
       e.preventDefault();
-      var b = e.target.querySelector("button"); b.disabled = true;
-      sb.auth.signInWithPassword({ email: e.target.email.value.trim(), password: e.target.senha.value })
+      var b = f.querySelector("button[type=submit]"); b.disabled = true;
+      sb.auth.signInWithPassword({ email: email, password: f.senha.value })
         .then(function (r) { if (r.error) throw r.error; iniciar(); })
+        .catch(function (err) {
+          $("#erro").textContent = /invalid login/i.test(msgErro(err)) ? "Senha incorreta." : msgErro(err);
+          b.disabled = false;
+        });
+    };
+  }
+  function camposConvite(comSenha) {
+    return '<label>Código do convite<input type="text" name="codigo" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required>' +
+      '<span class="dica">Os 6 números que quem te convidou recebeu no app.</span></label>' +
+      (comSenha
+        ? '<label>Crie uma senha<input type="password" name="senha" minlength="8" autocomplete="new-password" required>' +
+          '<span class="dica">Pelo menos 8 caracteres. É a senha para entrar com o seu e-mail.</span></label>' +
+          '<label>Repita a senha<input type="password" name="senha2" autocomplete="new-password" required></label>'
+        : "") +
+      '<label>Crie o seu PIN de responsável (6 números)<input type="password" name="pin" inputmode="numeric" maxlength="6" autocomplete="off" required>' +
+      '<span class="dica">É o PIN para aprovar as atividades. A criança não deve saber.</span></label>' +
+      '<label>Repita o PIN<input type="password" name="pin2" inputmode="numeric" maxlength="6" autocomplete="off" required></label>';
+  }
+  function conferirCampos(f, comSenha) {
+    if (!/^\d{6}$/.test(f.codigo.value.trim())) return "O código tem 6 números.";
+    if (comSenha && f.senha.value.length < 8) return "A senha precisa ter pelo menos 8 caracteres.";
+    if (comSenha && f.senha.value !== f.senha2.value) return "As senhas não são iguais.";
+    if (!/^\d{6}$/.test(f.pin.value)) return "O PIN precisa ter 6 números.";
+    if (f.pin.value !== f.pin2.value) return "Os PINs não são iguais.";
+    return null;
+  }
+  function telaCriarConta(email) {
+    app.innerHTML =
+      '<div class="quem"><div style="font-size:64px">💌</div><h1>Você foi convidado!</h1>' +
+      "<p>Falta só criar sua senha e o seu PIN.</p></div>" +
+      '<form class="cartao form" id="f">' + topoEmail(email) +
+      '<input type="email" name="email" autocomplete="username" value="' + esc(email) + '" hidden>' +
+      camposConvite(true) + '<p class="erro-msg" id="erro"></p><button class="btn" type="submit">Criar e entrar</button></form>';
+    var f = $("#f");
+    $("#trocar").onclick = function () { telaLogin(email); };
+    f.codigo.focus();
+    f.onsubmit = function (e) {
+      e.preventDefault();
+      var er = conferirCampos(f, true); if (er) { $("#erro").textContent = er; return; }
+      var b = f.querySelector("button[type=submit]"), codigo = f.codigo.value.trim(), pin = f.pin.value;
+      b.disabled = true; $("#erro").textContent = "";
+      conta({ acao: "criar", email: email, senha: f.senha.value, codigo: codigo })
+        .then(function () { return sb.auth.signInWithPassword({ email: email, password: f.senha.value }); })
+        .then(function (r) { if (r.error) throw r.error; return concluirConvite(codigo, pin); })
+        .then(iniciar)
+        .catch(function (err) { $("#erro").textContent = msgErro(err); b.disabled = false; });
+    };
+  }
+  function concluirConvite(codigo, pin) {
+    S.codigoConvite = codigo;
+    return rpc("aceitar_convite", { p_codigo: codigo, p_pin: pin }).then(function (r) {
+      if (!r.ok) throw new Error(r.erro);
+      S.codigoConvite = null;
+    });
+  }
+  // Conta já criada, mas o convite não foi concluído (ou a conta foi convidada de novo)
+  function telaConcluirConvite(email, codigo) {
+    app.innerHTML =
+      '<div class="quem"><div style="font-size:64px">💌</div><h1>Você tem um convite</h1>' +
+      "<p>Digite o código e crie o seu PIN para entrar na família.</p></div>" +
+      '<form class="cartao form" id="f"><div class="email-atual"><span>' + esc(email) + "</span></div>" +
+      camposConvite(false) + '<p class="erro-msg" id="erro"></p><button class="btn" type="submit">Entrar na família</button>' +
+      '<button class="btn claro" type="button" id="sairConta">Sair desta conta</button></form>';
+    var f = $("#f");
+    f.codigo.value = codigo || "";
+    $("#sairConta").onclick = function () { sb.auth.signOut().then(function () { location.reload(); }); };
+    f.onsubmit = function (e) {
+      e.preventDefault();
+      var er = conferirCampos(f, false); if (er) { $("#erro").textContent = er; return; }
+      var b = f.querySelector("button[type=submit]"); b.disabled = true;
+      concluirConvite(f.codigo.value.trim(), f.pin.value).then(iniciar)
         .catch(function (err) { $("#erro").textContent = msgErro(err); b.disabled = false; });
     };
   }
@@ -780,6 +896,7 @@
       }).join("") + "</div>" +
       '<button class="btn largo" id="novaCrianca" style="margin-top:10px">+ Adicionar criança</button>' +
       '<p class="dica" style="margin:10px 4px 0">O PIN da criança é opcional; serve para um irmão não entrar no perfil do outro.</p>' +
+      '<h2>Responsáveis</h2><div id="resp"><p class="dica" style="margin:0 4px">Carregando…</p></div>' +
       '<div class="rodape-admin"><span class="dica">Para entrar aqui: segure o ícone do topo por 2 segundos.</span></div>' +
       '<button class="btn largo vermelho" id="logout">Desconectar este aparelho</button>';
 
@@ -810,6 +927,7 @@
       }).catch(falhaAdmin);
     };
     $("#novaCrianca").onclick = function () { editarCrianca(null); };
+    carregarResponsaveis($("#resp"));
     $("#criancas").onclick = function (e) {
       var b = e.target.closest("button"); if (!b) return;
       var id = b.closest(".item").dataset.id, p = S.perfis.filter(function (x) { return x.id === id; })[0];
@@ -844,6 +962,69 @@
       if (S.admin) rpc("sair_admin", { p_token: S.admin.token }).catch(function () {});
       S.admin = null;
       sb.auth.signOut().then(function () { location.reload(); });
+    };
+  }
+
+  // Responsáveis: outros e-mails com os mesmos acessos (cada um com o seu PIN).
+  function carregarResponsaveis(box) {
+    rpc("admin_responsaveis", { p_token: S.admin.token }).then(function (r) {
+      box.innerHTML = '<div class="secao">' +
+        r.responsaveis.map(function (p) {
+          return '<div class="item" data-id="' + p.id + '"><span class="ic">🔒</span><div class="txt"><b>' + esc(p.nome) +
+            (p.eu ? " (você)" : "") + "</b><small>" + esc(p.email || "conta da família") + "</small></div>" +
+            (p.eu ? "" : '<button class="btn peq claro triste" data-remover="1">Remover</button>') + "</div>";
+        }).join("") +
+        r.convites.map(function (c) {
+          return '<div class="item" data-convite="' + c.id + '"><span class="ic">💌</span><div class="txt"><b>' + esc(c.nome) +
+            "</b><small>" + esc(c.email) + " · " + (c.bloqueado ? "bloqueado (código errado 5 vezes)" : "convite até " + dataCurta(c.expira_em.slice(0, 10))) +
+            '</small></div><button class="btn peq claro" data-cancelar="1">Cancelar</button></div>';
+        }).join("") + "</div>" +
+        '<button class="btn largo claro" id="convidar" style="margin-top:10px">+ Convidar responsável</button>' +
+        '<p class="dica" style="margin:10px 4px 0">A pessoa convidada entra com o próprio e-mail e senha e cria o próprio PIN. ' +
+        "Ela tem os mesmos acessos que você.</p>";
+      box.querySelector("#convidar").onclick = function () { convidarResponsavel(box); };
+      box.querySelector(".secao").onclick = function (e) {
+        var b = e.target.closest("button"); if (!b) return;
+        var it = b.closest(".item");
+        if (b.dataset.remover) {
+          if (!confirm("Remover " + it.querySelector("b").textContent + "? Essa pessoa não vai mais conseguir abrir a família.")) return;
+          return rpc("remover_responsavel", { p_token: S.admin.token, p_perfil: it.dataset.id })
+            .then(function () { carregarResponsaveis(box); }).catch(falhaAdmin);
+        }
+        if (b.dataset.cancelar) {
+          return rpc("cancelar_convite", { p_token: S.admin.token, p_convite: it.dataset.convite })
+            .then(function () { carregarResponsaveis(box); }).catch(falhaAdmin);
+        }
+      };
+    }).catch(falhaAdmin);
+  }
+  function convidarResponsavel(box) {
+    modal.dataset.fixo = "";
+    var cx = abrirModal('<h2 style="margin-bottom:14px">Convidar responsável</h2><form class="form" id="fr">' +
+      '<label>Nome<input type="text" name="nome" maxlength="40" placeholder="Mamãe" required></label>' +
+      '<label>E-mail dela(e)<input type="email" name="email" required></label>' +
+      '<p class="erro-msg" id="erroR"></p><button class="btn" type="submit">Gerar código</button>' +
+      '<button class="btn claro" type="button" id="cancR">Cancelar</button></form>');
+    cx.querySelector("#cancR").onclick = fecharModal;
+    cx.querySelector("#fr").onsubmit = function (e) {
+      e.preventDefault();
+      var f = e.target, bt = f.querySelector("button[type=submit]"), email = f.email.value.trim();
+      bt.disabled = true;
+      rpc("convidar_responsavel", { p_token: S.admin.token, p_nome: f.nome.value, p_email: email }).then(function (r) {
+        modal.dataset.fixo = "1";
+        var c2 = abrirModal('<div class="grande">💌</div><h2>Código do convite</h2>' +
+          '<div class="codigo">' + esc(r.codigo) + "</div>" +
+          '<p class="sub" style="text-align:left">Passe este código para a pessoa (pessoalmente ou por mensagem). Ela faz assim:</p>' +
+          '<ol class="passos"><li>Abre <b>dbtz.com.br/CaminhoDoBem</b></li><li>Digita o e-mail <b>' + esc(email) + "</b></li>" +
+          "<li>Digita o código, cria a senha e o PIN dela</li></ol>" +
+          '<p class="dica">O código vale 7 dias e só aparece agora. Se perder, é só convidar de novo.</p>' +
+          '<button class="btn largo" id="okR">Pronto</button>');
+        c2.querySelector("#okR").onclick = function () { modal.dataset.fixo = ""; fecharModal(); carregarResponsaveis(box); };
+      }).catch(function (err) {
+        bt.disabled = false;
+        if (/expirou/i.test(msgErro(err))) { fecharModal(); return falhaAdmin(err); }
+        cx.querySelector("#erroR").textContent = msgErro(err);
+      });
     };
   }
 
