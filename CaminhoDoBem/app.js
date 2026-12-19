@@ -62,12 +62,51 @@
     return builder.then(function (r) { if (r.error) throw r.error; return r; });
   }
   function $(sel) { return app.querySelector(sel) || modal.querySelector(sel); }
-  function falar(texto) {
-    if (!("speechSynthesis" in window)) return;
+  // ---- voz: usa a melhor voz pt-BR do aparelho (as "Natural"/"Online" do Edge e as do Google soam bem menos robóticas)
+  var TEM_VOZ = "speechSynthesis" in window, VOZ_CHAVE = "caminho-voz";
+  function vozesPt() {
+    return TEM_VOZ ? speechSynthesis.getVoices().filter(function (v) { return /^pt/i.test(v.lang); }) : [];
+  }
+  function notaVoz(v) {
+    var n = 0;
+    if (/^pt[-_]BR/i.test(v.lang)) n += 100;
+    if (/natural|neural|online|enhanced|premium|aprimorad|melhorad/i.test(v.name)) n += 50;
+    if (/google/i.test(v.name)) n += 30;
+    return n;
+  }
+  function vozEscolhida() {
+    var lista = vozesPt(), salva = null;
+    try { salva = localStorage.getItem(VOZ_CHAVE); } catch (e) {}
+    var s = lista.filter(function (v) { return v.name === salva; })[0];
+    return s || lista.sort(function (a, b) { return notaVoz(b) - notaVoz(a); })[0] || null;
+  }
+  if (TEM_VOZ) speechSynthesis.getVoices();   // alguns navegadores só carregam a lista depois da 1ª chamada
+  function semEmoji(t) {
+    return String(t || "").replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu, "").replace(/\s+/g, " ").trim();
+  }
+  // "1 Coríntios 6:19-20" -> "Primeira Coríntios, capítulo 6, versículos 19 a 20"
+  function referenciaFalada(ref) {
+    var ord = { 1: "Primeira", 2: "Segunda", 3: "Terceira" };
+    var m = /^(?:([123])\s+)?(.+?)\s+(\d+):(\d+)(?:-(\d+))?$/.exec(ref || "");
+    if (!m) return ref || "";
+    return (m[1] ? ord[m[1]] + " " : "") + m[2] + ", capítulo " + m[3] + ", " +
+      (m[5] ? "versículos " + m[4] + " a " + m[5] : "versículo " + m[4]);
+  }
+  function falaVersiculo(v) { return v ? v.texto + " " + referenciaFalada(v.referencia) + "." : ""; }
+  function falar(partes) {
+    if (!TEM_VOZ) return;
     speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(texto);
-    u.lang = "pt-BR"; u.rate = 0.9;
-    speechSynthesis.speak(u);
+    var texto = [].concat(partes).map(semEmoji).filter(Boolean).map(function (p) {
+      return /[.!?]$/.test(p) ? p : p + ".";   // cada parte vira uma frase, com pausa
+    }).join(" "), voz = vozEscolhida();
+    // Frases curtas uma a uma: evita o corte de falas longas no Chrome
+    (texto.match(/[^.!?]+[.!?]*/g) || []).forEach(function (frase) {
+      frase = frase.trim(); if (!frase) return;
+      var u = new SpeechSynthesisUtterance(frase);
+      if (voz) { u.voice = voz; u.lang = voz.lang; } else u.lang = "pt-BR";
+      u.rate = 0.95; u.pitch = 1.05;
+      speechSynthesis.speak(u);
+    });
   }
   function confete() {
     var box = document.createElement("div"), it = ["⭐", "✨", "🌟", "💛", "🎉"];
@@ -354,14 +393,18 @@
       (v ? '<div class="versiculo">' + esc(v.texto) + "<cite>" + esc(v.referencia) + "</cite></div>" +
         '<button class="ouvir" id="ouvir">🔊 Ouvir</button>' : "") +
       '<button class="btn largo" id="ok">Continuar</button>');
-    if (v) cx.querySelector("#ouvir").onclick = function () { falar(v.texto + ". " + v.referencia.replace(":", ", versículo ")); };
+    var fala = [titulo, sub, falaVersiculo(v)];
+    if (v) cx.querySelector("#ouvir").onclick = function () { falar(fala); };
     cx.querySelector("#ok").onclick = fecharModal;
+    falar(fala);
   }
   function caixaSimples(grande, titulo, sub) {
     modal.dataset.fixo = "";
     var cx = abrirModal('<div class="grande">' + grande + "</div><h2>" + esc(titulo) + '</h2><p class="sub">' + esc(sub) +
-      '</p><button class="btn largo" id="ok">Ok</button>');
+      '</p><button class="ouvir" id="ouvir">🔊 Ouvir</button><button class="btn largo" id="ok">Ok</button>');
+    cx.querySelector("#ouvir").onclick = function () { falar([titulo, sub]); };
     cx.querySelector("#ok").onclick = fecharModal;
+    falar([titulo, sub]);
   }
   function versiculo(id) {
     var v = S.versiculos[id];
@@ -376,12 +419,16 @@
   }
   function perguntarDesfazer(o, reg) {
     modal.dataset.fixo = "";
+    var sub = reg.status === "pendente" ? "Está esperando o papai ou a mamãe ver." : "Isso já está feito hoje!";
+    var v = reg.status === "aprovado" ? versiculo(reg.versiculo_id) : null, fala = [o.nome, sub, falaVersiculo(v)];
     var cx = abrirModal('<div class="grande">' + esc(o.icone) + "</div><h2>" + esc(o.nome) + "</h2>" +
-      '<p class="sub">' + (reg.status === "pendente" ? "Está esperando o papai ou a mamãe ver." : "Isso já está feito hoje!") + "</p>" +
-      (reg.status === "aprovado" && versiculo(reg.versiculo_id)
-        ? '<div class="versiculo">' + esc(versiculo(reg.versiculo_id).texto) + "<cite>" + esc(versiculo(reg.versiculo_id).referencia) + "</cite></div>" : "") +
+      '<p class="sub">' + sub + "</p>" +
+      (v ? '<div class="versiculo">' + esc(v.texto) + "<cite>" + esc(v.referencia) + "</cite></div>" : "") +
+      '<button class="ouvir" id="ouvir">🔊 Ouvir</button>' +
       '<button class="btn largo" id="ok">Ok</button><button class="link" id="desf" style="margin-top:10px">Marquei sem querer</button>');
+    cx.querySelector("#ouvir").onclick = function () { falar(fala); };
     cx.querySelector("#ok").onclick = fecharModal;
+    falar(fala);
     cx.querySelector("#desf").onclick = function () {
       rpc("desmarcar", { p_perfil: S.crianca.id, p_obrigacao: o.id, p_pin: S.pinCrianca })
         .then(function () { fecharModal(); telaCrianca(false); })
@@ -403,8 +450,11 @@
       '<p class="sub" style="margin-top:8px"><b>+' + regs.length + " estrela" + (regs.length === 1 ? "" : "s") + " ⭐</b></p>" +
       (v ? '<div class="versiculo">' + esc(v.texto) + "<cite>" + esc(v.referencia) + '</cite></div><button class="ouvir" id="ouvir">🔊 Ouvir</button>' : "") +
       '<button class="btn largo" id="ok">Continuar</button>');
-    if (v) cx.querySelector("#ouvir").onclick = function () { falar(v.texto + ". " + v.referencia.replace(":", ", versículo ")); };
+    var fala = ["O papai ou a mamãe viu!", nomes.join(". ") + ".",
+      "Mais " + (regs.length === 1 ? "uma estrela" : regs.length + " estrelas") + "!", falaVersiculo(v)];
+    if (v) cx.querySelector("#ouvir").onclick = function () { falar(fala); };
     cx.querySelector("#ok").onclick = fecharModal;
+    falar(fala);
     rpc("marcar_celebrado", { p_perfil: S.crianca.id, p_registros: regs.map(function (r) { return r.id; }) }).catch(function () {});
   }
 
@@ -554,6 +604,10 @@
   function abaAjustes(c) {
     var lista = criancas();
     c.innerHTML =
+      '<div class="cartao form" style="margin-bottom:14px"><b>Voz da leitura</b>' +
+      '<label>Voz deste aparelho<select id="voz"></select>' +
+      '<span class="dica">As vozes com "Natural", "Online", "Google" ou "Aprimorada" no nome soam menos robóticas.</span></label>' +
+      '<button class="btn claro" id="testarVoz">🔊 Testar</button></div>' +
       '<div class="cartao form"><b>Trocar meu PIN</b>' +
       '<label>Novo PIN (6 dígitos)<input type="password" id="np1" inputmode="numeric" maxlength="6" autocomplete="new-password"></label>' +
       '<label>Repita<input type="password" id="np2" inputmode="numeric" maxlength="6" autocomplete="new-password"></label>' +
@@ -568,6 +622,24 @@
       '<p class="dica" style="margin:10px 4px 0">O PIN da criança é opcional; serve quando houver irmãos usando o mesmo aparelho.</p>' +
       '<div class="rodape-admin"><span class="dica">Para entrar aqui: segure o ícone do topo por 2 segundos.</span></div>' +
       '<button class="btn largo vermelho" id="logout">Desconectar este aparelho</button>';
+
+    var sel = $("#voz");
+    function listarVozes() {
+      var lista = vozesPt().sort(function (a, b) { return notaVoz(b) - notaVoz(a) || a.name.localeCompare(b.name); });
+      var atual = vozEscolhida();
+      sel.innerHTML = lista.length
+        ? lista.map(function (v) {
+            return '<option value="' + esc(v.name) + '"' + (atual && atual.name === v.name ? " selected" : "") + ">" +
+              esc(v.name) + " (" + esc(v.lang) + ")</option>";
+          }).join("")
+        : "<option>Nenhuma voz em português neste aparelho</option>";
+    }
+    listarVozes();
+    if (TEM_VOZ) speechSynthesis.onvoiceschanged = function () { if (document.body.contains(sel)) listarVozes(); };
+    sel.onchange = function () { try { localStorage.setItem(VOZ_CHAVE, sel.value); } catch (e) {} };
+    $("#testarVoz").onclick = function () {
+      falar(["Muito bem! Você ganhou uma estrela.", falaVersiculo(versiculo(Object.keys(S.versiculos)[0]))]);
+    };
 
     $("#trocar").onclick = function () {
       var a = $("#np1").value, b = $("#np2").value, er = $("#erroPin");
