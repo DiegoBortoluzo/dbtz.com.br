@@ -230,3 +230,4 @@ input, select { font: inherit; color: inherit; }
   background: #f5efe6; border-radius: 12px; padding: 8px 12px; font-weight: 600; overflow-wrap: anywhere; }
 .codigo { font-size: 44px; font-weight: 800; letter-spacing: 8px; margin: 10px 0 14px; color: var(--verde); }
 .passos { text-align: left; margin: 6px 0 10px 20px; line-height: 1.6; }
+.btn.zap { background: #25d366; color: #fff; text-decoration: none; }

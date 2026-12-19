@@ -972,7 +972,8 @@
         r.responsaveis.map(function (p) {
           return '<div class="item" data-id="' + p.id + '"><span class="ic">🔒</span><div class="txt"><b>' + esc(p.nome) +
             (p.eu ? " (você)" : "") + "</b><small>" + esc(p.email || "conta da família") + "</small></div>" +
-            (p.eu ? "" : '<button class="btn peq claro triste" data-remover="1">Remover</button>') + "</div>";
+            (p.eu ? '<button class="btn peq claro" data-renomear="1">Editar nome</button>'
+                  : '<button class="btn peq claro triste" data-remover="1">Remover</button>') + "</div>";
         }).join("") +
         r.convites.map(function (c) {
           return '<div class="item" data-convite="' + c.id + '"><span class="ic">💌</span><div class="txt"><b>' + esc(c.nome) +
@@ -986,6 +987,7 @@
       box.querySelector(".secao").onclick = function (e) {
         var b = e.target.closest("button"); if (!b) return;
         var it = b.closest(".item");
+        if (b.dataset.renomear) return renomearResponsavel(box, it.querySelector("b").textContent.replace(/ \(você\)$/, ""));
         if (b.dataset.remover) {
           if (!confirm("Remover " + it.querySelector("b").textContent + "? Essa pessoa não vai mais conseguir abrir a família.")) return;
           return rpc("remover_responsavel", { p_token: S.admin.token, p_perfil: it.dataset.id })
@@ -998,17 +1000,42 @@
       };
     }).catch(falhaAdmin);
   }
+  function renomearResponsavel(box, atual) {
+    modal.dataset.fixo = "";
+    var cx = abrirModal('<h2 style="margin-bottom:14px">Seu nome</h2><form class="form" id="fn">' +
+      '<label>Nome<input type="text" name="nome" maxlength="40" required value="' + esc(atual) + '"></label>' +
+      '<span class="dica">Aparece no topo da área do responsável e em quem aprovou cada atividade.</span>' +
+      '<p class="erro-msg" id="erroN"></p><button class="btn" type="submit">Salvar</button>' +
+      '<button class="btn claro" type="button" id="cancN">Cancelar</button></form>');
+    cx.querySelector("#cancN").onclick = fecharModal;
+    cx.querySelector("#fn").onsubmit = function (e) {
+      e.preventDefault();
+      var bt = e.target.querySelector("button[type=submit]"); bt.disabled = true;
+      rpc("renomear_responsavel", { p_token: S.admin.token, p_nome: e.target.nome.value }).then(function (n) {
+        S.admin.nome = n; fecharModal(); return carregarFamilia();
+      }).then(telaAdmin).catch(function (err) {
+        bt.disabled = false;
+        if (/expirou/i.test(msgErro(err))) { fecharModal(); return falhaAdmin(err); }
+        cx.querySelector("#erroN").textContent = msgErro(err);
+      });
+    };
+  }
   function convidarResponsavel(box) {
     modal.dataset.fixo = "";
     var cx = abrirModal('<h2 style="margin-bottom:14px">Convidar responsável</h2><form class="form" id="fr">' +
       '<label>Nome<input type="text" name="nome" maxlength="40" placeholder="Mamãe" required></label>' +
       '<label>E-mail dela(e)<input type="email" name="email" required></label>' +
+      '<label>WhatsApp (opcional)<input type="tel" name="zap" inputmode="tel" placeholder="(11) 98765-4321" autocomplete="off">' +
+      '<span class="dica">Para já abrir a conversa com a pessoa. Sem número, o WhatsApp pede para escolher o contato.</span></label>' +
       '<p class="erro-msg" id="erroR"></p><button class="btn" type="submit">Gerar código</button>' +
       '<button class="btn claro" type="button" id="cancR">Cancelar</button></form>');
     cx.querySelector("#cancR").onclick = fecharModal;
     cx.querySelector("#fr").onsubmit = function (e) {
       e.preventDefault();
-      var f = e.target, bt = f.querySelector("button[type=submit]"), email = f.email.value.trim();
+      var f = e.target, bt = f.querySelector("button[type=submit]"), email = f.email.value.trim(), nome = f.nome.value.trim();
+      var zap = f.zap.value.replace(/\D/g, "");
+      if (zap && zap.length <= 11) zap = "55" + zap;  // número brasileiro sem o código do país
+      if (zap && (zap.length < 12 || zap.length > 15)) { cx.querySelector("#erroR").textContent = "WhatsApp inválido. Use DDD + número."; return; }
       bt.disabled = true;
       rpc("convidar_responsavel", { p_token: S.admin.token, p_nome: f.nome.value, p_email: email }).then(function (r) {
         modal.dataset.fixo = "1";
@@ -1018,7 +1045,15 @@
           '<ol class="passos"><li>Abre <b>dbtz.com.br/CaminhoDoBem</b></li><li>Digita o e-mail <b>' + esc(email) + "</b></li>" +
           "<li>Digita o código, cria a senha e o PIN dela</li></ol>" +
           '<p class="dica">O código vale 7 dias e só aparece agora. Se perder, é só convidar de novo.</p>' +
-          '<button class="btn largo" id="okR">Pronto</button>');
+          '<a class="btn largo zap" id="zapR" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>' +
+          '<button class="btn largo claro" id="okR" style="margin-top:10px">Pronto</button>');
+        var texto = "Oi, " + nome + "! Te convidei para o Caminho do Bem, o app das atividades das crianças.\n\n" +
+          "1. Abra: " + location.origin + location.pathname.replace(/index\.html$/, "") + "\n" +
+          "2. Digite o seu e-mail: " + email + "\n" +
+          "3. Código do convite: " + r.codigo + "\n" +
+          "4. Crie a sua senha e o seu PIN de responsável.\n\n" +
+          "O código vale 7 dias. O PIN é para aprovar as atividades, as crianças não devem saber.";
+        c2.querySelector("#zapR").href = "https://wa.me/" + zap + "?text=" + encodeURIComponent(texto);
         c2.querySelector("#okR").onclick = function () { modal.dataset.fixo = ""; fecharModal(); carregarResponsaveis(box); };
       }).catch(function (err) {
         bt.disabled = false;
