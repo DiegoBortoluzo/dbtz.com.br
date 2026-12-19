@@ -347,7 +347,7 @@
           var reg = porObrig[o.id], st = reg ? reg.status : "", sub = "", ic = "";
           if (st === "aprovado") { ic = "⭐"; sub = "Feito!"; }
           else if (st === "pendente") { ic = "👀"; sub = "Esperando o papai ou a mamãe ver"; }
-          else if (st === "recusado") { ic = "🌅"; sub = "Amanhã é um novo dia"; }
+          else if (st === "recusado") { ic = "😢"; sub = "Hoje não deu. Amanhã tem de novo!"; }
           else if (o.exige_aprovacao) sub = "O papai ou a mamãe confirma";
           return '<button class="tarefa ' + st + '" data-id="' + o.id + '"><span class="ic">' + esc(o.icone) + "</span>" +
             '<span class="nome">' + esc(o.nome) + (sub ? "<small>" + sub + "</small>" : "") + "</span>" +
@@ -360,7 +360,7 @@
       app.querySelector(".lista").onclick = function (e) {
         var b = e.target.closest(".tarefa"); if (!b) return;
         var o = S.obrigacoes.filter(function (x) { return x.id === b.dataset.id; })[0], reg = porObrig[o.id];
-        if (!reg) return marcar(o, b);
+        if (!reg) return abrirTarefa(o);
         if (reg.status === "recusado") return mostrarRecusado(o);
         if (reg.status === "aprovado" && o.exige_aprovacao) return mostrarVersiculo(o, reg.versiculo_id);
         perguntarDesfazer(o, reg);
@@ -373,10 +373,29 @@
     });
   }
 
+  // Primeiro toque: lê o que é a atividade; só marca quando a criança confirma.
+  function abrirTarefa(o) {
+    modal.dataset.fixo = "";
+    var aviso = o.exige_aprovacao ? "Depois o papai ou a mamãe confirma." : "";
+    var fala = [o.nome, o.descricao || "", "Você já fez isso?", aviso];
+    var cx = abrirModal('<div class="grande">' + esc(o.icone) + "</div><h2>" + esc(o.nome) + "</h2>" +
+      (o.descricao ? '<p class="descricao">' + esc(o.descricao) + "</p>" : "") +
+      '<p class="pergunta">Você já fez isso?</p>' +
+      (aviso ? '<p class="sub">' + aviso + "</p>" : "") +
+      '<button class="ouvir" id="ouvir">🔊 Ouvir de novo</button>' +
+      '<button class="btn largo" id="fiz">✅ Eu fiz!</button>' +
+      '<button class="btn largo claro" id="ainda" style="margin-top:10px">Ainda não</button>');
+    cx.querySelector("#ouvir").onclick = function () { falar(fala); };
+    cx.querySelector("#ainda").onclick = fecharModal;
+    cx.querySelector("#fiz").onclick = function () { marcar(o, this); };
+    falar(fala);
+  }
+
   function marcar(o, botao) {
     botao.disabled = true;
     rpc("marcar_feita", { p_perfil: S.crianca.id, p_obrigacao: o.id, p_pin: S.pinCrianca }).then(function (r) {
       if (!r.ok) { botao.disabled = false; return alert(r.erro); }
+      if (r.status === "recusado") { telaCrianca(false); return mostrarRecusado(); }
       if (r.status === "aprovado") {
         confete();
         caixaCelebracao("🎉", "Muito bem, " + S.crianca.nome + "!", "Você ganhou uma estrela ⭐", r.versiculo);
@@ -414,7 +433,7 @@
     caixaCelebracao("⭐", o.nome, "Isso já está feito hoje!", versiculo(vid));
   }
   function mostrarRecusado() {
-    caixaCelebracao("🌅", "Amanhã é um novo dia", "Hoje essa não deu certo. Amanhã você pode tentar de novo.",
+    caixaCelebracao("😢", "Hoje não deu", "O papai ou a mamãe viu que essa não foi feita hoje. Amanhã você tenta de novo!",
       { texto: "O carinho de Deus é novinho todas as manhãs.", referencia: "Lamentações 3:22-23" });
   }
   function perguntarDesfazer(o, reg) {
@@ -538,21 +557,41 @@
     };
   }
 
+  // Todas as obrigações de hoje, por criança. O responsável pode marcar "não fez" (trava
+  // a atividade até amanhã, com carinha triste), destravar, ou aprovar uma travada.
   function abaHoje(c, regs) {
-    if (!regs.length) { c.innerHTML = '<div class="vazio"><div>🌤️</div>Nada registrado hoje ainda.</div>'; return; }
-    c.innerHTML = '<p class="dica" style="margin:0 4px 10px">Toque no selo para mudar a decisão.</p><div class="secao">' +
-      regs.map(function (r) {
-        return '<div class="item" data-id="' + r.id + '" data-st="' + r.status + '"><span class="ic">' + esc(r.icone) + "</span>" +
-          '<div class="txt"><b>' + esc(r.obrigacao) + "</b><small>" + esc(r.avatar) + " " + esc(r.perfil) +
-          (r.exige_aprovacao ? "" : " · marcou sozinho") + "</small></div>" +
-          '<button class="tag ' + r.status + '">' + (r.status === "aprovado" ? "Aprovado" : "Recusado") + "</button></div>";
-      }).join("") + "</div>";
+    var ativas = S.obrigacoes.filter(function (o) { return o.ativo; }), lista = criancas();
+    var porChave = {};
+    regs.forEach(function (r) { porChave[r.perfil_id + ":" + r.obrigacao_id] = r; });
+    if (!ativas.length || !lista.length) { c.innerHTML = '<div class="vazio"><div>🌤️</div>Nenhuma obrigação ativa.</div>'; return; }
+    c.innerHTML = '<p class="dica" style="margin:0 4px 10px">😢 Não fez: trava a atividade até amanhã. ' +
+      "A criança vê uma carinha triste e não consegue marcar.</p>" +
+      lista.map(function (p) {
+        return (lista.length > 1 ? "<h2>" + esc(p.avatar + " " + p.nome) + "</h2>" : "") + '<div class="secao">' +
+          ativas.map(function (o) {
+            var r = porChave[p.id + ":" + o.id], st = r ? r.status : "", estado, botoes;
+            if (st === "aprovado") estado = '<span class="tag aprovado">⭐ Feito</span>';
+            else if (st === "pendente") estado = '<span class="tag pendente">👀 Esperando</span>';
+            else if (st === "recusado") estado = '<span class="tag recusado">😢 Não fez</span>';
+            else estado = '<span class="tag desligado">Ainda não</span>';
+            botoes = st === "recusado"
+              ? '<button class="btn peq claro" data-ac="destravar">Destravar</button>' +
+                '<button class="btn peq" data-ac="aprovar" data-reg="' + r.id + '">Fez</button>'
+              : '<button class="btn peq claro triste" data-ac="travar">😢 Não fez</button>';
+            return '<div class="item" data-p="' + p.id + '" data-o="' + o.id + '" data-st="' + st + '">' +
+              '<span class="ic">' + esc(o.icone) + '</span><div class="txt"><b>' + esc(o.nome) + "</b><small>" + estado +
+              "</small></div><div class=\"acoes\">" + botoes + "</div></div>";
+          }).join("") + "</div>";
+      }).join("");
     c.onclick = function (e) {
-      var b = e.target.closest("button.tag"); if (!b) return;
-      var it = b.closest(".item"), aprovar = it.dataset.st !== "aprovado";
-      if (!confirm(aprovar ? "Mudar para aprovado?" : "Mudar para recusado? A estrela sai.")) return;
-      rpc("decidir", { p_token: S.admin.token, p_registro: it.dataset.id, p_aprovar: aprovar })
-        .then(telaAdmin).catch(falhaAdmin);
+      var b = e.target.closest("button[data-ac]"); if (!b) return;
+      var it = b.closest(".item"), ac = b.dataset.ac, pr;
+      if (ac === "travar" && it.dataset.st === "aprovado" && !confirm("Já estava como feito. Marcar como não feito? A estrela sai.")) return;
+      it.style.opacity = ".4";
+      pr = ac === "aprovar"
+        ? rpc("decidir", { p_token: S.admin.token, p_registro: b.dataset.reg, p_aprovar: true })
+        : rpc("admin_travar", { p_token: S.admin.token, p_perfil: it.dataset.p, p_obrigacao: it.dataset.o, p_travar: ac === "travar" });
+      pr.then(telaAdmin).catch(function (err) { it.style.opacity = ""; falhaAdmin(err); });
     };
   }
 
@@ -578,6 +617,8 @@
     var cx = abrirModal('<h2 style="margin-bottom:14px">' + (novo ? "Nova obrigação" : "Editar obrigação") + "</h2>" +
       '<form class="form" id="fo">' +
       '<label>Nome<input type="text" name="nome" maxlength="80" required value="' + esc(o.nome) + '"></label>' +
+      '<label>O que é (lido para a criança)<textarea name="descricao" maxlength="200" rows="2">' + esc(o.descricao || "") + "</textarea>" +
+      '<span class="dica">Ex.: "Esticar o lençol e ajeitar o travesseiro."</span></label>' +
       '<label>Ícone (um emoji)<input type="text" name="icone" maxlength="8" value="' + esc(o.icone) + '"></label>' +
       '<label>Categoria<select name="categoria">' + S.categorias.map(function (c) {
         return '<option value="' + esc(c.slug) + '"' + (c.slug === o.categoria ? " selected" : "") + ">" + esc(c.icone + " " + c.nome) + "</option>";
@@ -592,7 +633,8 @@
       var f = e.target;
       rpc("salvar_obrigacao", {
         p_token: S.admin.token, p_id: novo ? null : o.id, p_nome: f.nome.value, p_categoria: f.categoria.value,
-        p_icone: f.icone.value.trim(), p_exige_aprovacao: f.aprov.checked, p_ativo: f.ativo.checked
+        p_icone: f.icone.value.trim(), p_exige_aprovacao: f.aprov.checked, p_ativo: f.ativo.checked,
+        p_descricao: f.descricao.value
       }).then(function () { fecharModal(); return carregarFamilia(); }).then(telaAdmin)
         .catch(function (err) {
           if (/expirou/i.test(msgErro(err))) { fecharModal(); return falhaAdmin(err); }
