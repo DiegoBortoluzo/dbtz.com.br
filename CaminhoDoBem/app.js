@@ -198,8 +198,11 @@
       q(sb.from("perfis").select("id,tipo,nome,avatar,idade,is_admin,tem_pin_curto,ativo,ordem").order("ordem").order("criado_em")),
       q(sb.from("categorias").select("*").order("ordem")),
       q(sb.from("obrigacoes").select("*").order("ordem")),
-      q(sb.from("versiculos").select("id,texto_parafraseado,referencia_original"))
+      q(sb.from("versiculos").select("id,texto_parafraseado,referencia_original")),
+      q(sb.from("obrigacao_perfis").select("obrigacao_id,perfil_id"))
     ]).then(function (r) {
+      S.vinc = {};
+      r[5].data.forEach(function (v) { S.vinc[v.obrigacao_id + "|" + v.perfil_id] = true; });
       S.familia = r[0].data[0] || null;
       S.perfis = r[1].data;
       S.categorias = r[2].data;
@@ -209,7 +212,7 @@
     });
   }
   function criancas(todas) { return S.perfis.filter(function (p) { return p.tipo === "crianca" && (todas || p.ativo); }); }
-  function obrigacoesDe(perfilId) { return S.obrigacoes.filter(function (o) { return o.perfil_id === perfilId; }); }
+  function obrigacoesDe(perfilId) { return S.obrigacoes.filter(function (o) { return S.vinc[o.id + "|" + perfilId]; }); }
   function categoria(slug) {
     for (var i = 0; i < S.categorias.length; i++) if (S.categorias[i].slug === slug) return S.categorias[i];
     return { slug: slug, nome: slug, icone: "⭐" };
@@ -599,37 +602,48 @@
     };
   }
 
+  // Cadastro único de atividades. Cada uma mostra os bichinhos das crianças:
+  // tocar no bichinho liga ou desliga a atividade para aquela criança.
   function abaObrigacoes(c) {
-    // Cada criança tem a sua lista
-    var lista = criancas(), varias = lista.length > 1;
-    c.innerHTML = lista.map(function (p) {
-      var obs = obrigacoesDe(p.id);
-      return (varias ? "<h2>" + esc(p.avatar + " " + p.nome) + "</h2>" : "") +
-        (obs.length ? '<div class="secao">' + obs.map(function (o) {
-          var cat = categoria(o.categoria);
-          return '<button class="item" data-id="' + o.id + '" style="text-align:left;width:100%"><span class="ic">' + esc(o.icone) + "</span>" +
-            '<div class="txt"><b>' + esc(o.nome) + "</b><small>" + esc(cat.nome) +
-            (o.exige_aprovacao ? " · precisa de aprovação" : " · a criança marca sozinha") + "</small></div>" +
-            (o.ativo ? "" : '<span class="tag desligado">Desligada</span>') + "</button>";
-        }).join("") + "</div>" : '<p class="dica" style="margin:0 4px">A lista está vazia.</p>') +
-        '<button class="btn largo claro" data-nova="' + p.id + '" style="margin:10px 0 18px">+ Nova obrigação' +
-        (varias ? " para " + esc(p.nome) : "") + "</button>";
-    }).join("") +
-      '<p class="dica" style="margin:0 4px">Para adicionar outra criança: aba Ajustes.</p>';
+    var lista = criancas();
+    c.innerHTML = '<p class="dica" style="margin:0 4px 10px">' +
+      (lista.length > 1 ? "Toque no bichinho para ligar ou desligar a atividade para cada criança. " : "") +
+      "Toque no nome para editar.</p>" +
+      (S.obrigacoes.length ? '<div class="secao">' + S.obrigacoes.map(function (o) {
+        var cat = categoria(o.categoria);
+        return '<div class="item obrig" data-id="' + o.id + '">' +
+          '<button class="editar" data-editar="1"><span class="ic">' + esc(o.icone) + "</span>" +
+          '<span class="txt"><b>' + esc(o.nome) + "</b><small>" + esc(cat.nome) +
+          (o.exige_aprovacao ? " · precisa de aprovação" : " · a criança marca sozinha") +
+          (o.ativo ? "" : ' · <span class="tag desligado">Desligada</span>') + "</small></span></button>" +
+          '<div class="chips">' + lista.map(function (p) {
+            var on = !!S.vinc[o.id + "|" + p.id];
+            return '<button class="chip' + (on ? " on" : "") + '" data-p="' + p.id + '" aria-pressed="' + on + '">' +
+              esc(p.avatar) + " " + esc(p.nome) + "</button>";
+          }).join("") + "</div></div>";
+      }).join("") + "</div>" : '<div class="vazio"><div>📝</div>Nenhuma atividade cadastrada.</div>') +
+      '<button class="btn largo" id="nova">+ Nova atividade</button>' +
+      '<p class="dica" style="margin:10px 4px 0">Para adicionar outra criança: aba Ajustes.</p>';
     c.onclick = function (e) {
-      var n = e.target.closest("[data-nova]"); if (n) return editarObrigacao(null, n.dataset.nova);
-      var b = e.target.closest(".item"); if (!b) return;
-      editarObrigacao(S.obrigacoes.filter(function (o) { return o.id === b.dataset.id; })[0]);
+      if (e.target.closest("#nova")) return editarObrigacao(null);
+      var it = e.target.closest(".item"); if (!it) return;
+      var o = S.obrigacoes.filter(function (x) { return x.id === it.dataset.id; })[0];
+      if (e.target.closest("[data-editar]")) return editarObrigacao(o);
+      var ch = e.target.closest(".chip"); if (!ch || ch.disabled) return;
+      var chave = o.id + "|" + ch.dataset.p, ligar = !S.vinc[chave];
+      ch.disabled = true; ch.classList.toggle("on", ligar);
+      rpc("vincular_obrigacao", { p_token: S.admin.token, p_obrigacao: o.id, p_perfil: ch.dataset.p, p_ligar: ligar })
+        .then(function () { if (ligar) S.vinc[chave] = true; else delete S.vinc[chave]; ch.setAttribute("aria-pressed", ligar); })
+        .catch(function (err) { ch.classList.toggle("on", !ligar); falhaAdmin(err); })
+        .then(function () { ch.disabled = false; });
     };
   }
 
-  function editarObrigacao(o, perfilId) {
+  function editarObrigacao(o) {
     modal.dataset.fixo = "";
-    var novo = !o;
-    o = o || { nome: "", categoria: S.categorias[0] && S.categorias[0].slug, icone: "⭐", exige_aprovacao: false, ativo: true, perfil_id: perfilId };
-    var dono = S.perfis.filter(function (p) { return p.id === o.perfil_id; })[0];
-    var cx = abrirModal('<h2 style="margin-bottom:14px">' + (novo ? "Nova obrigação" : "Editar obrigação") +
-      (dono && criancas().length > 1 ? " · " + esc(dono.avatar + " " + dono.nome) : "") + "</h2>" +
+    var novo = !o, lista = criancas();
+    o = o || { nome: "", categoria: S.categorias[0] && S.categorias[0].slug, icone: "⭐", exige_aprovacao: false, ativo: true };
+    var cx = abrirModal('<h2 style="margin-bottom:14px">' + (novo ? "Nova atividade" : "Editar atividade") + "</h2>" +
       '<form class="form" id="fo">' +
       '<label>Nome<input type="text" name="nome" maxlength="80" required value="' + esc(o.nome) + '"></label>' +
       '<label>O que é (lido para a criança)<textarea name="descricao" maxlength="200" rows="2">' + esc(o.descricao || "") + "</textarea>" +
@@ -638,18 +652,29 @@
       '<label>Categoria<select name="categoria">' + S.categorias.map(function (c) {
         return '<option value="' + esc(c.slug) + '"' + (c.slug === o.categoria ? " selected" : "") + ">" + esc(c.icone + " " + c.nome) + "</option>";
       }).join("") + "</select><span class=\"dica\">Define de onde vêm os versículos.</span></label>" +
+      '<div><label style="margin-bottom:6px">Para quem</label><div class="chips" id="para">' +
+      lista.map(function (p) {
+        var on = novo || !!S.vinc[o.id + "|" + p.id];
+        return '<button type="button" class="chip' + (on ? " on" : "") + '" data-p="' + p.id + '">' + esc(p.avatar) + " " + esc(p.nome) + "</button>";
+      }).join("") + "</div></div>" +
       '<label class="check"><input type="checkbox" name="aprov"' + (o.exige_aprovacao ? " checked" : "") + "> Precisa da minha aprovação</label>" +
-      '<label class="check"><input type="checkbox" name="ativo"' + (o.ativo ? " checked" : "") + "> Ativa (aparece para a criança)</label>" +
+      '<label class="check"><input type="checkbox" name="ativo"' + (o.ativo ? " checked" : "") + "> Ativa (aparece para as crianças)</label>" +
       '<p class="erro-msg" id="erroO"></p>' +
       '<button class="btn" type="submit">Salvar</button><button class="btn claro" type="button" id="canc">Cancelar</button></form>');
+    cx.querySelector("#para").onclick = function (e) {
+      var b = e.target.closest(".chip"); if (b) b.classList.toggle("on");
+    };
     cx.querySelector("#canc").onclick = fecharModal;
     cx.querySelector("#fo").onsubmit = function (e) {
       e.preventDefault();
       var f = e.target;
+      var perfis = [].map.call(cx.querySelectorAll("#para .chip.on"), function (b) { return b.dataset.p; });
+      // Crianças desligadas (ocultas aqui) mantêm o vínculo que já tinham
+      criancas(true).forEach(function (p) { if (!p.ativo && !novo && S.vinc[o.id + "|" + p.id]) perfis.push(p.id); });
       rpc("salvar_obrigacao", {
         p_token: S.admin.token, p_id: novo ? null : o.id, p_nome: f.nome.value, p_categoria: f.categoria.value,
         p_icone: f.icone.value.trim(), p_exige_aprovacao: f.aprov.checked, p_ativo: f.ativo.checked,
-        p_descricao: f.descricao.value, p_perfil: o.perfil_id
+        p_descricao: f.descricao.value, p_perfis: perfis
       }).then(function () { fecharModal(); return carregarFamilia(); }).then(telaAdmin)
         .catch(function (err) {
           if (/expirou/i.test(msgErro(err))) { fecharModal(); return falhaAdmin(err); }
@@ -760,11 +785,11 @@
       AVATARES.map(function (a) { return '<button type="button" class="' + (a === avatar ? "sel" : "") + '">' + a + "</button>"; }).join("") +
       "</div></div>" +
       (novo
-        ? '<label>Lista de obrigações<select name="lista">' +
-          '<option value="sugerida">Começar com a lista sugerida</option>' +
-          outras.map(function (o) { return '<option value="' + o.id + '">Copiar a lista de ' + esc(o.nome) + "</option>"; }).join("") +
-          '<option value="vazia">Começar vazia (eu monto)</option></select>' +
-          '<span class="dica">Depois você ajusta na aba Obrigações. Cada criança tem a sua lista.</span></label>'
+        ? '<label>Atividades<select name="lista">' +
+          outras.map(function (o) { return '<option value="' + o.id + '">As mesmas de ' + esc(o.nome) + "</option>"; }).join("") +
+          '<option value="todas">Todas as atividades cadastradas</option>' +
+          '<option value="vazia">Nenhuma (eu escolho depois)</option></select>' +
+          '<span class="dica">Depois é só tocar no bichinho dela na aba Obrigações.</span></label>'
         : '<label class="check"><input type="checkbox" name="ativo"' + (p.ativo ? " checked" : "") +
           "> Ativa (aparece em \"Quem é você?\")</label>") +
       '<p class="erro-msg" id="erroC"></p>' +
