@@ -31,7 +31,7 @@ export default function Placar() {
     <main className="tela">
       <Topo titulo="Placar geral" />
       <div className="flex gap-3">
-        <Filtro rotulo="Jogo" valor={jogo} aoMudar={setJogo} opcoes={[['', 'Todos'], ...JOGOS.map((j) => [j.id, j.nome])]} />
+        <Filtro rotulo="Jogo" valor={jogo} aoMudar={setJogo} opcoes={[['', 'Todos'], ...JOGOS.filter((j) => j.pontua).map((j) => [j.id, j.nome])]} />
         <Filtro rotulo="Dia" valor={dia} aoMudar={setDia} opcoes={[['', 'Todos'], ...diasComPlacar().map((d) => [d, formatarDia(d)])]} />
       </div>
       {jogadores.length ? <Ranking jogadores={jogadores} pontos={pontos} /> : <p className="text-xl font-bold">Ninguém jogou ainda.</p>}

@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
-import { Ranking } from '../../comum/componentes.jsx'
+import { AvisoTela, Ranking } from '../../comum/componentes.jsx'
 import { Link } from '../../comum/rotas.jsx'
-import { emitir, prepararSom } from '../engine/sinal.js'
+import { prepararSom } from '../../comum/som.js'
+import { useTelaAcesa } from '../../comum/useTelaAcesa.js'
+import { emitir } from '../engine/sinal.js'
 import { usePartida } from '../engine/usePartida.js'
-import { useTelaAcesa } from '../engine/useTelaAcesa.js'
 
 export default function Jogo({ modo, jogadores, aoSair, aoRepetir }) {
   const [e, partida] = usePartida(modo, jogadores)
@@ -66,10 +67,6 @@ export default function Jogo({ modo, jogadores, aoSair, aoRepetir }) {
       </main>
     </div>
   )
-}
-
-function AvisoTela() {
-  return <p className="text-center text-lg font-bold">⚠️ Este celular pode apagar a tela. Aumente o tempo de bloqueio nos ajustes.</p>
 }
 
 function Padrao({ e, partida }) {

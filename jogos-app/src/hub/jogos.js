@@ -1,7 +1,9 @@
 // Catálogo do hub. Jogo novo = uma entrada aqui + a tela dele em telas.js.
+// pontua: true = o jogo aparece no filtro do placar.
 // Só dados neste arquivo: o vite.config.js também o lê para gerar as rotas.
 export const JOGOS = [
-  { id: 'estatua', nome: 'Estátua', emoji: '🗿', descricao: 'Tocou o sinal? Congela!' },
+  { id: 'estatua', nome: 'Estátua', emoji: '🗿', descricao: 'Tocou o sinal? Congela!', pontua: true },
+  { id: 'sabonete', nome: 'Sabonete e Pirulito', emoji: '🍭', descricao: 'Cheira ou lambe? Não erre!' },
 ]
 
 export const ROTAS = [...JOGOS.map((j) => j.id), 'jogadores', 'placar']

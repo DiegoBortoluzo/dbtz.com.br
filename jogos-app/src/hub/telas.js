@@ -1,3 +1,4 @@
 import Estatua from '../estatua/Estatua.jsx'
+import Sabonete from '../sabonete/Sabonete.jsx'
 
-export const TELAS = { estatua: Estatua }
+export const TELAS = { estatua: Estatua, sabonete: Sabonete }

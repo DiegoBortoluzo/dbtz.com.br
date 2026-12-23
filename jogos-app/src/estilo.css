@@ -37,3 +37,9 @@
 }
 .flash { background: #ffe600; animation: flash 0.9s linear; }
 @media (prefers-reduced-motion: reduce) { .flash { animation: none; } }
+
+@keyframes pulo {
+  from { transform: scale(0.7); }
+  to { transform: none; }
+}
+.pulo { animation: pulo 0.15s ease-out; }

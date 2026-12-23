@@ -70,3 +70,7 @@ export function Ranking({ jogadores, pontos }) {
     </ol>
   )
 }
+
+export function AvisoTela() {
+  return <p className="text-center text-lg font-bold">⚠️ Este celular pode apagar a tela. Aumente o tempo de bloqueio nos ajustes.</p>
+}

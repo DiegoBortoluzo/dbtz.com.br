@@ -1,31 +1,7 @@
 // Som gerado na hora (sem arquivos de áudio) + vibração como reforço.
-let ctx = null
-let saida = null
+import { audio } from '../../comum/som.js'
 
-// Chamar dentro de um toque do usuário: o iOS só libera áudio assim.
-export function prepararSom() {
-  try {
-    // iOS 16.4+: toca mesmo com a chave lateral no silencioso
-    if (navigator.audioSession) navigator.audioSession.type = 'playback'
-  } catch { /* opcional */ }
-  try {
-    const Contexto = window.AudioContext || window.webkitAudioContext
-    if (!Contexto) return
-    // Depois de ligação ou bloqueio de tela o iOS pode deixar o contexto preso: troca por um novo
-    if (ctx && ctx.state !== 'running') {
-      Promise.resolve(ctx.close()).catch(() => {})
-      ctx = null
-    }
-    if (!ctx) {
-      ctx = new Contexto()
-      saida = ctx.createDynamicsCompressor()
-      saida.connect(ctx.destination)
-    }
-    if (ctx.state !== 'running') Promise.resolve(ctx.resume()).catch(() => {})
-  } catch { /* sem áudio, o flash continua avisando */ }
-}
-
-function tom(freq, atraso, duracao) {
+function tom({ ctx, saida }, freq, atraso, duracao) {
   const t = ctx.currentTime + 0.02 + atraso
   const osc = ctx.createOscillator()
   const vol = ctx.createGain()
@@ -53,7 +29,8 @@ const SONS = {
 export function emitir(nome) {
   const { notas, vibra } = SONS[nome]
   try {
-    if (ctx) notas.forEach((n) => tom(...n))
+    const a = audio()
+    if (a) notas.forEach((n) => tom(a, ...n))
   } catch { /* o flash continua avisando */ }
   try {
     if (vibra.length && 'vibrate' in navigator) navigator.vibrate(vibra)
