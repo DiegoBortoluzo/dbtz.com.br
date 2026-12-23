@@ -1,7 +1,7 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { desfazerRodada, registrarRodada } from '../../comum/placar.js'
 import { criarPartida } from './partida.js'
-import { emitir } from './sinal.js'
+import { emitir } from '../../comum/sinal.js'
 
 export function usePartida(modo, jogadores) {
   const [partida] = useState(() =>

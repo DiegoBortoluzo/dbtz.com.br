@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { jogadoresAtivos } from '../../comum/jogadores.js'
 import { NovoJogador, Topo } from '../../comum/componentes.jsx'
 import { prepararSom } from '../../comum/som.js'
-import { emitir } from '../engine/sinal.js'
+import { emitir } from '../../comum/sinal.js'
 
 export default function Preparar({ modo, aoVoltar, aoComecar }) {
   const [lista, setLista] = useState(jogadoresAtivos)

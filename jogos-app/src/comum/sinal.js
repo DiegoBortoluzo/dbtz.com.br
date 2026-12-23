@@ -1,5 +1,5 @@
 // Som gerado na hora (sem arquivos de áudio) + vibração como reforço.
-import { audio } from '../../comum/som.js'
+import { audio } from './som.js'
 
 function tom({ ctx, saida }, freq, atraso, duracao) {
   const t = ctx.currentTime + 0.02 + atraso

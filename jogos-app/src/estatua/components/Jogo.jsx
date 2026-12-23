@@ -3,7 +3,7 @@ import { AvisoTela, Ranking } from '../../comum/componentes.jsx'
 import { Link } from '../../comum/rotas.jsx'
 import { prepararSom } from '../../comum/som.js'
 import { useTelaAcesa } from '../../comum/useTelaAcesa.js'
-import { emitir } from '../engine/sinal.js'
+import { emitir } from '../../comum/sinal.js'
 import { usePartida } from '../engine/usePartida.js'
 
 export default function Jogo({ modo, jogadores, aoSair, aoRepetir }) {
