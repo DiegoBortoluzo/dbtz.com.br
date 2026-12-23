@@ -1,6 +1,6 @@
 // Modelo do service worker: a versão e a lista de arquivos são preenchidas no build (vite.config.js).
-const CACHE = 'jogos-ba7940396776'
-const ARQUIVOS = ["/jogos/","/jogos/assets/index-B8lRFj7z.css","/jogos/assets/index-CKc8Crnk.js","/jogos/assets/pirulito-FCTS9gKs.m4a","/jogos/assets/sabonete-2nFg2pkI.m4a","/jogos/assets/troca-BPyUICOz.m4a","/jogos/apple-touch-icon.png","/jogos/icone-192.png","/jogos/icone-512.png","/jogos/manifest.json"]
+const CACHE = 'jogos-ffb9958704b5'
+const ARQUIVOS = ["/jogos/","/jogos/assets/index-B8lRFj7z.css","/jogos/assets/index-DNoPjvLY.js","/jogos/assets/pirulito-FCTS9gKs.m4a","/jogos/assets/sabonete-2nFg2pkI.m4a","/jogos/assets/troca-BPyUICOz.m4a","/jogos/apple-touch-icon.png","/jogos/icone-192.png","/jogos/icone-512.png","/jogos/manifest.json"]
 
 self.addEventListener('install', (e) => {
   // Tudo ou nada: se um arquivo falhar, a versão anterior continua valendo.

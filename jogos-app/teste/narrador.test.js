@@ -34,7 +34,7 @@ test('sorteio: equilibrado, troca de vez em quando, sem sequência longa', () =>
 test('fala sem parar, aceita mudar a velocidade no meio e só para quando mandam', () => {
   let total = 0
   let pausa = 1000
-  const n = criarNarrador({ falar: () => 500, pausa: () => pausa, aoFalar: () => total++ })
+  const n = criarNarrador({ falar: () => 500, pausa: () => pausa, aoFalar: () => total++, rng: () => 0.9 })
   n.iniciar()
   for (let i = 0; i < 5000; i++) mock.timers.tick(1500)
   assert.equal(total, 5001)
@@ -45,4 +45,21 @@ test('fala sem parar, aceita mudar a velocidade no meio e só para quando mandam
   n.parar()
   mock.timers.tick(1e6)
   assert.equal(total, 5003)
+})
+
+test('depois de "troca de mão" espera 1 segundo a mais', () => {
+  const frases = []
+  // 0.9 não troca; 0 troca
+  const sorteios = [0.9, 0, 0.9, 0.9, 0.9]
+  const n = criarNarrador({ falar: () => 500, pausa: () => 60, aoFalar: (f) => frases.push(f.frase), rng: () => sorteios.shift() })
+  n.iniciar()
+  mock.timers.tick(560)
+  assert.deepEqual(frases, ['pirulito', 'troca'])
+  mock.timers.tick(1559)
+  assert.equal(frases.length, 2)
+  mock.timers.tick(1)
+  assert.equal(frases.length, 3)
+  mock.timers.tick(560)
+  assert.equal(frases.length, 4)
+  n.parar()
 })

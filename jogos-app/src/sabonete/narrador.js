@@ -1,6 +1,8 @@
 // Sorteia e fala sem parar, até mandarem parar. Sem React nem áudio aqui.
 const CHANCE_TROCA = 0.12
 const MAX_SEGUIDAS = 3
+// Trocar as mãos demora mais que cheirar ou lamber, em qualquer velocidade
+const EXTRA_TROCA = 1000
 
 export function sortearFrase(historico, rng = Math.random) {
   const ultima = historico[historico.length - 1]
@@ -25,7 +27,7 @@ export function criarNarrador({ falar, pausa, aoFalar, rng = Math.random }) {
     const frase = sortearFrase(historico, rng)
     historico = [...historico, frase].slice(-MAX_SEGUIDAS)
     aoFalar({ frase, vez: ++vez })
-    timer = setTimeout(proxima, falar(frase) + pausa())
+    timer = setTimeout(proxima, falar(frase) + pausa() + (frase === 'troca' ? EXTRA_TROCA : 0))
   }
   return {
     iniciar() {
