@@ -43,6 +43,7 @@ function Sala({ sala }) {
   const quem = (id) => e.jogadores.find((j) => j.id === id)
   const nome = (id) => (quem(id) ? `${quem(id).emoji} ${quem(id).nome}` : 'Alguém que saiu')
   const jogando = r && ['dicas', 'votar', 'chance'].includes(r.fase)
+  const esperando = jogando ? e.jogadores.filter((j) => j.online && !r.ids.includes(j.id)) : []
   const avancar = () => agir('jogos_impostor_avancar', { p_fase: r.fase })
   const p = { e, r, mando, quem, nome, agir, avancar, ocupado: sala.ocupado }
 
@@ -62,11 +63,15 @@ function Sala({ sala }) {
       {sala.semRede && <p role="status" className="rounded-xl bg-black p-3 text-center text-lg font-black text-white">📡 Sem internet. Tentando de novo…</p>}
       {sala.erro && <p role="alert" className="rounded-xl border-4 border-black p-3 text-lg font-black">⚠️ {sala.erro}</p>}
 
+      {jogando && r.dentro && esperando.length > 0 && (
+        <p role="status" className="rounded-xl border-4 border-black p-2 text-center text-lg font-black">⏳ Na próxima rodada: {esperando.map((j) => j.nome).join(', ')}</p>
+      )}
+
       {jogando && !r.dentro ? (
         <Centro>
-          <p className="text-6xl">🍿</p>
-          <h1 className="text-3xl font-black">Rodada em andamento</h1>
-          <p className="text-xl font-bold">Você entra na próxima. Não vale dar dica!</p>
+          <p className="text-6xl">✅</p>
+          <h1 className="text-4xl font-black">Você entrou na sala!</h1>
+          <p className="text-xl font-bold">Os outros estão no meio de uma rodada. Fique nesta tela: você joga na próxima, sem precisar fazer nada.</p>
         </Centro>
       ) : jogando && r.fase === 'dicas' ? <Dicas key={r.numero} {...p} />
         : jogando && r.fase === 'votar' ? <Votar key={r.numero} {...p} />
@@ -144,6 +149,7 @@ function Votar({ e, r, mando, quem, nome, agir, avancar, ocupado }) {
 }
 
 function Chance({ r, mando, nome, agir, avancar, ocupado }) {
+  const [palpite, setPalpite] = useState('')
   if (!r.sou_impostor) {
     return (
       <>
@@ -157,15 +163,19 @@ function Chance({ r, mando, nome, agir, avancar, ocupado }) {
     )
   }
   return (
-    <>
+    <form
+      className="flex flex-col gap-3"
+      onSubmit={(x) => {
+        x.preventDefault()
+        if (palpite.trim() && !ocupado) agir('jogos_impostor_adivinhar', { p_palavra: palpite })
+      }}
+    >
       <h1 className="text-3xl font-black leading-tight">Descobriram você! Qual era a palavra?</h1>
-      <p className="text-xl font-bold">Só uma tentativa. Se acertar, você vence.</p>
-      <div className="grid flex-1 auto-rows-fr grid-cols-2 gap-3">
-        {r.opcoes.map((o) => (
-          <button key={o} className="botao px-2 text-xl leading-tight" disabled={ocupado} onClick={() => agir('jogos_impostor_adivinhar', { p_palavra: o })}>{o}</button>
-        ))}
-      </div>
-    </>
+      <p className="text-xl font-bold">Tema: {nomeTema(r.tema)}. Só uma tentativa. Se acertar, você vence.</p>
+      <input className="min-h-[4rem] w-full min-w-0 rounded-xl border-4 border-black px-3 text-3xl font-bold" value={palpite} onChange={(x) => setPalpite(x.target.value)} maxLength={30} placeholder="Digite a palavra" aria-label="Palavra" autoComplete="off" autoCorrect="off" spellCheck={false} enterKeyHint="send" />
+      <button className="botao botao-sol min-h-[4rem] text-3xl" disabled={!palpite.trim() || ocupado}>Responder</button>
+      <p className="text-lg">Acento e maiúscula não fazem diferença.</p>
+    </form>
   )
 }
 
@@ -177,6 +187,7 @@ function Resultado({ r, nome }) {
       <p className="text-xl font-bold">
         {r.adivinhou ? 'Foi descoberto, mas adivinhou a palavra.' : r.grupo_venceu ? 'Foi descoberto e não adivinhou a palavra.' : r.acusado ? `Vocês acusaram ${nome(r.acusado)}.` : 'A votação empatou.'}
       </p>
+      {r.palpite && <p className="text-xl font-bold">O impostor digitou: “{r.palpite}”</p>}
       <dl className="rounded-xl border-4 border-black bg-sol p-3 text-3xl font-black">
         <dt className="text-lg">Impostor</dt>
         <dd>{nome(r.impostor)}</dd>

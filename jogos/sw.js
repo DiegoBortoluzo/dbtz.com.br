@@ -1,7 +1,7 @@
 // Modelo do service worker: a versão e a lista de arquivos são preenchidas no build (vite.config.js).
-const VERSAO = '03c944302ea4'
+const VERSAO = 'a4b5e9baf377'
 const CACHE = `jogos-${VERSAO}`
-const ARQUIVOS = ["/jogos/","/jogos/assets/index-BotCaobK.js","/jogos/assets/index-DfrpHxay.css","/jogos/assets/pirulito-FCTS9gKs.m4a","/jogos/assets/sabonete-2nFg2pkI.m4a","/jogos/assets/troca-BPyUICOz.m4a","/jogos/apple-touch-icon.png","/jogos/icone-192.png","/jogos/icone-512.png","/jogos/manifest.json"]
+const ARQUIVOS = ["/jogos/","/jogos/assets/index-Dj_ChXsJ.css","/jogos/assets/index-vR1SF8jz.js","/jogos/assets/pirulito-FCTS9gKs.m4a","/jogos/assets/sabonete-2nFg2pkI.m4a","/jogos/assets/troca-BPyUICOz.m4a","/jogos/apple-touch-icon.png","/jogos/icone-192.png","/jogos/icone-512.png","/jogos/manifest.json"]
 
 // O proxy da HostGator pode devolver a cópia antiga de um endereço já visitado, e a página velha
 // ficaria presa no celular. Com ?v=versão o endereço é sempre novo; guarda no endereço normal.

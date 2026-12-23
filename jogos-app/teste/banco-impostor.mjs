@@ -50,6 +50,7 @@ async function segredo() {
     assert.ok(c[imp].rodada.opcoes.includes(palavra) && c[outro].rodada.opcoes === null && c[imp].rodada.palavra === null)
     await rpc('jogos_impostor_adivinhar', { p_token: s.tokens[outro], p_palavra: palavra }) // só o impostor adivinha
     assert.equal((await estado(s.tokens[0])).rodada.fase, 'chance')
+    await recusa(rpc('jogos_impostor_adivinhar', { p_token: s.tokens[imp], p_palavra: ' ' }), 'Escreva')
     const f = await rpc('jogos_impostor_adivinhar', { p_token: s.tokens[imp], p_palavra: 'errada' })
     assert.ok(f.rodada.grupo_venceu && f.rodada.palavra === palavra && f.rodada.impostor === ids[imp])
     assert.deepEqual(f.jogadores.map((j) => j.pontos), ids.map((_, i) => (i === imp ? 0 : 1)))
@@ -63,8 +64,8 @@ async function impostorVence() {
     let a = await rodada(s)
     await avancar(s, 'dicas')
     for (let i = 0; i < 3; i++) await votar(s, i, i === a.imp ? a.ids[(i + 1) % 3] : a.ids[a.imp])
-    const f = await rpc('jogos_impostor_adivinhar', { p_token: s.tokens[a.imp], p_palavra: a.palavra })
-    assert.ok(!f.rodada.grupo_venceu && f.rodada.adivinhou)
+    const f = await rpc('jogos_impostor_adivinhar', { p_token: s.tokens[a.imp], p_palavra: ` ${a.palavra.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')} ` })
+    assert.ok(!f.rodada.grupo_venceu && f.rodada.adivinhou && f.rodada.palpite)
     assert.equal(f.jogadores[a.imp].pontos, 2)
     // Empate: cada um vota em um diferente
     a = await rodada(s)
