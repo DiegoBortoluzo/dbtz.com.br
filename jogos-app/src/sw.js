@@ -1,12 +1,21 @@
 // Modelo do service worker: a versão e a lista de arquivos são preenchidas no build (vite.config.js).
-const CACHE = 'jogos-__VERSAO__'
+const VERSAO = '__VERSAO__'
+const CACHE = `jogos-${VERSAO}`
 const ARQUIVOS = __ARQUIVOS__
+
+// O proxy da HostGator pode devolver a cópia antiga de um endereço já visitado, e a página velha
+// ficaria presa no celular. Com ?v=versão o endereço é sempre novo; guarda no endereço normal.
+async function baixar(cache, url) {
+  const r = await fetch(`${url}?v=${VERSAO}`, { cache: 'reload' })
+  if (!r.ok) throw new Error(`${url}: ${r.status}`)
+  await cache.put(url, r)
+}
 
 self.addEventListener('install', (e) => {
   // Tudo ou nada: se um arquivo falhar, a versão anterior continua valendo.
   e.waitUntil(
     caches.open(CACHE)
-      .then((c) => c.addAll(ARQUIVOS.map((u) => new Request(u, { cache: 'reload' }))))
+      .then((c) => Promise.all(ARQUIVOS.map((u) => baixar(c, u))))
       .then(() => self.skipWaiting())
   )
 })
