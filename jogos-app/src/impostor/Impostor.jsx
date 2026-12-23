@@ -1,53 +1,37 @@
-import { useState } from 'react'
-import { gravar, ler } from '../comum/armazenamento.js'
+import { useEffect, useState } from 'react'
+import { ler } from '../comum/armazenamento.js'
 import { Topo } from '../comum/componentes.jsx'
-import EscolherJogadores, { dentroInicial, selecionados } from '../comum/EscolherJogadores.jsx'
-import { TEMAS } from './palavras.js'
-import Partida from './Partida.jsx'
-import { MIN_JOGADORES, novaRodada } from './rodada.js'
+import EmRede from './EmRede.jsx'
+import UmCelular from './UmCelular.jsx'
 
-const CHAVE_USADAS = 'jogos_impostor_usadas'
+// Link de convite: /jogos/impostor/?sala=12345
+const codigoDoLink = () => (new URLSearchParams(window.location.search).get('sala') || '').replace(/\D/g, '').slice(0, 5)
 
 export default function Impostor() {
-  const [dentro, setDentro] = useState(dentroInicial)
-  const [tema, setTema] = useState('')
-  const [jogo, setJogo] = useState(null)
-
-  function comecar() {
-    const jogadores = selecionados(dentro)
-    const rodada = novaRodada({
-      ids: jogadores.map((j) => j.id),
-      temas: tema ? TEMAS.filter((t) => t.id === tema) : TEMAS,
-      usadas: ler(CHAVE_USADAS, []),
-    })
-    gravar(CHAVE_USADAS, rodada.usadas)
-    setJogo({ jogadores, rodada, vez: jogo ? jogo.vez + 1 : 1 })
-    window.scrollTo(0, 0)
-  }
-
-  if (jogo) return <Partida key={jogo.vez} {...jogo} aoRepetir={comecar} aoSair={() => setJogo(null)} />
-
-  const faltam = MIN_JOGADORES - dentro.length
+  const [codigo] = useState(codigoDoLink)
+  // Quem já está em uma sala volta direto para ela ao reabrir o jogo
+  const [modo, setModo] = useState(() => (codigo || ler('jogos_sala_impostor', [])[0] ? 'rede' : ''))
+  // O convite vale uma vez: recarregar depois não pode puxar de volta para ele
+  useEffect(() => window.history.replaceState(null, '', window.location.pathname), [])
+  if (modo === 'rede') return <EmRede codigoInicial={codigo} aoVoltar={() => setModo('')} />
+  if (modo === 'um') return <UmCelular aoVoltar={() => setModo('')} />
   return (
     <main className="tela">
       <Topo titulo="🕵️ Impostor" />
-      <ol className="list-decimal space-y-1 pl-6 text-lg font-bold">
-        <li>O celular passa de mão em mão. Todos veem a mesma palavra, menos o impostor.</li>
+      <ol className="list-decimal space-y-1 pl-6 text-xl font-bold">
+        <li>Todos recebem a mesma palavra, menos o impostor.</li>
         <li>Cada um dá uma dica curta, sem entregar a palavra.</li>
         <li>O grupo vota em quem está fingindo.</li>
       </ol>
-      <label className="text-2xl font-black">
-        Tema
-        <select className="mt-2 block min-h-[3.5rem] w-full rounded-xl border-4 border-black bg-white px-2 text-xl font-bold" value={tema} onChange={(e) => setTema(e.target.value)}>
-          <option value="">🎲 Misturado</option>
-          {TEMAS.map((t) => <option key={t.id} value={t.id}>{t.emoji} {t.nome}</option>)}
-        </select>
-      </label>
-      <EscolherJogadores {...{ dentro, setDentro }} />
-      <p className="text-lg"><b>Pontos:</b> se o grupo acertar, 1 para cada um. Se o impostor escapar ou adivinhar a palavra, 2 para ele.</p>
-      <button className="botao botao-sol fixo min-h-[5rem] text-3xl" disabled={faltam > 0} onClick={comecar}>
-        {faltam > 0 ? `Falta escolher ${faltam}` : '▶ Começar'}
+      <button className="botao botao-sol flex-col gap-0 py-4" onClick={() => setModo('rede')}>
+        <span className="text-2xl">📱📱 Cada um no seu celular</span>
+        <span className="text-lg font-bold">Precisa de internet</span>
       </button>
+      <button className="botao flex-col gap-0 py-4" onClick={() => setModo('um')}>
+        <span className="text-2xl">📱 Um celular só</span>
+        <span className="text-lg font-bold">Passa de mão em mão, sem internet</span>
+      </button>
+      <p className="text-lg"><b>Pontos:</b> se o grupo acertar, 1 para cada um. Se o impostor escapar ou adivinhar a palavra, 2 para ele.</p>
     </main>
   )
 }
