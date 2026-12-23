@@ -11,12 +11,12 @@ const FRASES = {
   troca: { emoji: '🔄', texto: 'TROCA DE MÃO!', fundo: 'bg-black text-white' },
 }
 
-// ritmo = gravação usada; pausa = silêncio em ms entre uma frase e outra
+// pausa = silêncio em ms entre uma frase e outra; a voz é sempre a gravação original
 const VELOCIDADES = [
-  { ritmo: 'lento', nome: 'Lento', emoji: '🐢', pausa: 2000 },
-  { ritmo: 'normal', nome: 'Normal', emoji: '🚶', pausa: 1000 },
-  { ritmo: 'rapido', nome: 'Rápido', emoji: '🏃', pausa: 450 },
-  { ritmo: 'turbo', nome: 'Turbo', emoji: '🚀', pausa: 120 },
+  { id: 'lento', nome: 'Lento', emoji: '🐢', pausa: 2000 },
+  { id: 'normal', nome: 'Normal', emoji: '🚶', pausa: 1100 },
+  { id: 'rapido', nome: 'Rápido', emoji: '🏃', pausa: 450 },
+  { id: 'turbo', nome: 'Turbo', emoji: '🚀', pausa: 60 },
 ]
 
 export default function Sabonete() {
@@ -39,16 +39,17 @@ export default function Sabonete() {
   )
 }
 
-function Velocidades({ velocidade, setVelocidade }) {
+// compacto: uma linha só, para o jogo caber na tela junto com o Parar
+function Velocidades({ velocidade, setVelocidade, compacto }) {
   return (
-    <div className="grid grid-cols-2 gap-3">
+    <div className={`grid ${compacto ? 'grid-cols-4 gap-2' : 'grid-cols-2 gap-3'}`}>
       {VELOCIDADES.map((v) => {
-        const atual = v.ritmo === velocidade.ritmo
+        const atual = v.id === velocidade.id
         return (
-          <button key={v.ritmo} aria-pressed={atual} className={`botao px-2 text-xl ${atual ? 'botao-preto' : ''}`} onClick={() => setVelocidade(v)}>
+          <button key={v.id} aria-pressed={atual} className={`botao ${compacto ? 'flex-col gap-0 px-0 text-base' : 'px-2 text-xl'} ${atual ? 'botao-preto' : ''}`} onClick={() => setVelocidade(v)}>
             <span>{v.emoji}</span>
             {v.nome}
-            {atual && ' ✓'}
+            {atual && !compacto && ' ✓'}
           </button>
         )
       })}
@@ -68,7 +69,7 @@ function Tocando({ velocidade, setVelocidade, aoParar }) {
   useEffect(() => {
     let ativo = true
     const narrador = criarNarrador({
-      falar: (frase) => falar(frase, atual.current.ritmo),
+      falar,
       pausa: () => atual.current.pausa,
       aoFalar: (f) => {
         const a = audio()
@@ -97,14 +98,14 @@ function Tocando({ velocidade, setVelocidade, aoParar }) {
       <main className="tela">
         <div className="flex flex-1 flex-col items-center justify-center gap-2 text-center">
           {/* A key reinicia o pulo: frase repetida também precisa parecer nova */}
-          <p key={fala ? fala.vez : 0} className="pulo text-9xl">{f ? f.emoji : '⏳'}</p>
+          <p key={fala ? fala.vez : 0} className="pulo text-8xl">{f ? f.emoji : '⏳'}</p>
           <h1 className="text-5xl font-black leading-tight">{f ? f.texto : 'Preparar…'}</h1>
         </div>
         {semSom && (
           <button className="botao botao-preto border-white" onClick={() => { prepararSom(); setSemSom(false) }}>🔇 Som parado. Toque aqui</button>
         )}
         {!telaAcesa && <AvisoTela />}
-        <Velocidades {...{ velocidade, setVelocidade }} />
+        <Velocidades compacto {...{ velocidade, setVelocidade }} />
         <button className="botao botao-sol fixo min-h-[5rem] text-3xl" onClick={aoParar}>⏹ Parar</button>
       </main>
     </div>

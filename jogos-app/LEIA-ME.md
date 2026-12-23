@@ -15,7 +15,7 @@ PWA offline para brincar ao ar livre. React + Vite + Tailwind 3.
 
 - Jogo novo: uma entrada em `src/hub/jogos.js` e a tela em `src/hub/telas.js`. Para pontuar, use `registrarRodada` de `src/comum/placar.js`.
 - Modo do Estátua (tempos, rodadas, textos): `src/estatua/modos/index.js`.
-- Sabonete e Pirulito: velocidades em `src/sabonete/Sabonete.jsx`, sorteio em `narrador.js`; as falas são regravadas com `gerar-falas.ps1`.
+- Sabonete e Pirulito: velocidades em `src/sabonete/Sabonete.jsx`, sorteio em `narrador.js`; falas em `audio/`, com os cortes em `falas.js`.
 - Regras e motor: `src/estatua/engine/`, com testes em `teste/`.
 
 ## Regras que não podem quebrar
