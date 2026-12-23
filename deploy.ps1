@@ -32,7 +32,7 @@ $Excluir = @(
   'AuditoriaFolha/amostras/*', 'sorteio/links.txt', 'sorteio/gerar.js',
   'CalendarioObrigacoes/gerar-ics.js', 'Tabela03eSocial/atualizar-tabelas.js',
   'SeuQR/server.js', 'SeuQR/package.json', 'SeuQR/package-lock.json', 'SeuQR/.env*', '*/node_modules/*',
-  'CaminhoDoBem/funcao-*.ts'
+  'CaminhoDoBem/funcao-*.ts', 'jogos-app/*'
 )
 
 # ---------- Credencial do Windows ----------

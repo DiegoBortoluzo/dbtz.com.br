@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Preto sobre branco/amarelo em tudo: é o que se lê sob sol forte. */
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-white text-black; overscroll-behavior: none; }
+  button, a, summary { touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 4px solid #0047ff; outline-offset: 3px; }
+}
+
+@layer components {
+  .tela {
+    @apply mx-auto flex max-w-lg flex-col gap-5;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: calc(1rem + env(safe-area-inset-top)) 1rem calc(1rem + env(safe-area-inset-bottom));
+  }
+  .titulo { @apply text-4xl font-black leading-tight; }
+  .botao {
+    @apply flex min-h-[4rem] items-center justify-center gap-2 rounded-2xl border-4 border-black bg-white px-4 text-center text-2xl font-black text-black;
+  }
+  .botao:active { @apply bg-black text-white; }
+  .botao:disabled { @apply border-dashed bg-white text-neutral-600; }
+  /* Ação principal sempre à vista, mesmo com 8 jogadores na lista */
+  .fixo { @apply sticky z-10; bottom: calc(0.5rem + env(safe-area-inset-bottom)); }
+  .tela-cheia { height: 100vh; height: 100dvh; }
+  .botao-sol { @apply bg-sol; }
+  .botao-preto { @apply bg-black text-white; }
+}
+
+/* Dois pulsos em 0,9 s: abaixo do limite de 3 por segundo para fotossensibilidade */
+@keyframes flash {
+  0%, 50%, 100% { background: #ffe600; }
+  25%, 75% { background: #fff; }
+}
+.flash { background: #ffe600; animation: flash 0.9s linear; }
+@media (prefers-reduced-motion: reduce) { .flash { animation: none; } }
