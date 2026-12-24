@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { gravar, ler } from './armazenamento.js'
 import { Topo } from './componentes.jsx'
 import { EMOJIS } from './jogadores.js'
+import { prepararSom } from './som.js'
 
 const CHAVE = 'jogos_eu'
 const campo = 'min-h-[3.5rem] w-full min-w-0 rounded-xl border-4 border-black px-3 text-2xl font-bold'
@@ -14,6 +15,7 @@ export default function EntrarSala({ titulo, sala, codigoInicial, aoVoltar }) {
   const pronto = nome.trim() && !sala.ocupado
 
   function ir(acao) {
+    prepararSom()
     gravar(CHAVE, [nome.trim(), emoji])
     acao()
   }

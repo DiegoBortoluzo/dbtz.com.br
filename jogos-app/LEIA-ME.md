@@ -32,6 +32,7 @@ PWA offline para brincar ao ar livre. React + Vite + Tailwind 3.
 - Banco: projeto Supabase **CaminhoDoBem**, esquema `jogos`, separado das tabelas da família. Migrações em `banco/`.
 - As tabelas não são acessíveis pela API. O app só chama as funções `public.jogos_*`, e cada celular recebe apenas o que o jogador dele pode ver.
 - `jogos.salas` e `jogos.participantes` servem para qualquer jogo. Jogo novo: tabelas `jogos.<jogo>_*`, funções `public.jogos_<jogo>_*`, e o nome dele na lista de `jogos_sala_criar`.
-- No app: `src/comum/useSala.js` (estado e ações) e `src/comum/EntrarSala.jsx` (nome, código, criar).
+- No app: `src/comum/SalaEmRede.jsx` cuida de entrar, convidar, listar e sair; o jogo recebe `sala` (de `useSala.js`), com o estado e as ações.
+- Aperte o Botão: a ordem usa a hora do toque no relógio do servidor (`src/comum/relogio.js`), não a hora em que o aviso chegou.
 - Sala parada há 24 horas é apagada, com os nomes, quando alguém cria outra.
-- Teste contra o banco de verdade: `node teste/banco-impostor.mjs`.
+- Teste contra o banco de verdade: `node teste/banco-impostor.mjs` e `node teste/banco-botao.mjs`.

@@ -1,18 +1,14 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { ler } from '../comum/armazenamento.js'
 import { Topo } from '../comum/componentes.jsx'
+import { useConvite } from '../comum/SalaEmRede.jsx'
 import EmRede from './EmRede.jsx'
 import UmCelular from './UmCelular.jsx'
 
-// Link de convite: /jogos/impostor/?sala=12345
-const codigoDoLink = () => (new URLSearchParams(window.location.search).get('sala') || '').replace(/\D/g, '').slice(0, 5)
-
 export default function Impostor() {
-  const [codigo] = useState(codigoDoLink)
+  const codigo = useConvite()
   // Quem já está em uma sala volta direto para ela ao reabrir o jogo
   const [modo, setModo] = useState(() => (codigo || ler('jogos_sala_impostor', [])[0] ? 'rede' : ''))
-  // O convite vale uma vez: recarregar depois não pode puxar de volta para ele
-  useEffect(() => window.history.replaceState(null, '', window.location.pathname), [])
   if (modo === 'rede') return <EmRede codigoInicial={codigo} aoVoltar={() => setModo('')} />
   if (modo === 'um') return <UmCelular aoVoltar={() => setModo('')} />
   return (

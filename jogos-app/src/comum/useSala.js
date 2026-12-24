@@ -1,12 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { gravar, ler } from './armazenamento.js'
 import { rpc } from './banco.js'
-
-const INTERVALO = 1500
+import { criarRelogio } from './relogio.js'
 
 // Sala em rede para qualquer jogo: guarda o token do celular (recarregar a página não tira da sala)
-// e busca o estado a cada 1,5 s. "funcaoEstado" é a função do banco que devolve a visão deste jogador.
-export function useSala(jogo, funcaoEstado) {
+// e busca o estado a cada "intervalo" ms. "funcaoEstado" é a função do banco que devolve a visão deste jogador.
+export function useSala(jogo, funcaoEstado, intervalo = 1500) {
   const chave = `jogos_sala_${jogo}`
   const [token, setToken] = useState(() => ler(chave, [])[0] || null)
   const [estado, setEstado] = useState(null)
@@ -16,6 +15,8 @@ export function useSala(jogo, funcaoEstado) {
   // Respostas podem chegar fora de ordem: só vale a do pedido mais novo
   const pedido = useRef(0)
   const aplicado = useRef(0)
+
+  const [relogio] = useState(criarRelogio)
 
   const guardar = useCallback((t) => {
     gravar(chave, t ? [t] : [])
@@ -34,6 +35,15 @@ export function useSala(jogo, funcaoEstado) {
     } else setEstado(novo)
   }, [guardar])
 
+  // Chama uma função que devolve o estado novo; se ele trouxer "agora", acerta o relógio
+  const enviar = useCallback(async (funcao, args) => {
+    const numero = ++pedido.current
+    const ida = relogio.hora()
+    const novo = await rpc(funcao, { p_token: token, ...args })
+    if (novo.agora) relogio.medir(ida, relogio.hora(), novo.agora)
+    receber(numero, novo)
+  }, [token, receber, relogio])
+
   useEffect(() => {
     if (!token) return
     let ativo = true
@@ -41,14 +51,16 @@ export function useSala(jogo, funcaoEstado) {
     async function buscar() {
       clearTimeout(timer)
       const numero = ++pedido.current
+      const ida = relogio.hora()
       try {
         const novo = await rpc(funcaoEstado, { p_token: token })
+        if (novo.agora) relogio.medir(ida, relogio.hora(), novo.agora)
         if (ativo) receber(numero, novo)
       } catch {
         if (ativo) setSemRede(true)
       }
       clearTimeout(timer)
-      if (ativo && !document.hidden) timer = setTimeout(buscar, INTERVALO)
+      if (ativo && !document.hidden) timer = setTimeout(buscar, intervalo)
     }
     const aoVoltar = () => !document.hidden && buscar()
     buscar()
@@ -58,7 +70,7 @@ export function useSala(jogo, funcaoEstado) {
       clearTimeout(timer)
       document.removeEventListener('visibilitychange', aoVoltar)
     }
-  }, [token, funcaoEstado, receber])
+  }, [token, funcaoEstado, receber, intervalo, relogio])
 
   // Um pedido por vez; erro vira mensagem na tela
   async function tentar(f) {
@@ -87,9 +99,10 @@ export function useSala(jogo, funcaoEstado) {
     }),
     remover: (id) => tentar(() => rpc('jogos_sala_remover', { p_token: token, p_participante: id })),
     // Ação do jogo cuja função já devolve o estado novo
-    agir: (funcao, args) => tentar(async () => {
-      const numero = ++pedido.current
-      receber(numero, await rpc(funcao, { p_token: token, ...args }))
-    }),
+    agir: (funcao, args) => tentar(() => enviar(funcao, args)),
+    // Igual, mas sem fila nem mensagem: quem chama trata o erro
+    enviar,
+    // Hora do servidor, em ms
+    agora: relogio.agora,
   }
 }

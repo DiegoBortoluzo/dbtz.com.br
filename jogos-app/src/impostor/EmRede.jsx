@@ -1,68 +1,30 @@
 import { useEffect, useState } from 'react'
-import EntrarSala from '../comum/EntrarSala.jsx'
-import { useSala } from '../comum/useSala.js'
-import { useTelaAcesa } from '../comum/useTelaAcesa.js'
+import { Aguarde, Centro, CodigoDaSala, Convidar, ListaJogadores, default as SalaEmRede } from '../comum/SalaEmRede.jsx'
 import { TEMAS } from './palavras.js'
 
 const TEMPO_A_VISTA = 6000
 const nomeTema = (id) => (TEMAS.find((t) => t.id === id) || { nome: id }).nome
 
-export default function EmRede({ codigoInicial, aoVoltar }) {
-  const sala = useSala('impostor', 'jogos_impostor_estado')
-  // Só importa para quem abriu um convite já estando em outra sala
-  const [convite, setConvite] = useState(sala.naSala ? codigoInicial : '')
-  if (!sala.naSala) return <EntrarSala titulo="🕵️ Impostor" {...{ sala, codigoInicial, aoVoltar }} />
-  if (!sala.estado) {
-    return (
-      <main className="tela justify-center text-center">
-        <p className="text-6xl">⏳</p>
-        <p className="text-2xl font-black">{sala.semRede ? 'Sem internet. Tentando de novo…' : 'Entrando na sala…'}</p>
-        <button className="botao" onClick={aoVoltar}>Voltar</button>
-      </main>
-    )
-  }
-  if (convite && convite !== sala.estado.codigo) {
-    return (
-      <main className="tela justify-center text-center">
-        <h1 className="text-3xl font-black">Você ainda está na sala {sala.estado.codigo}</h1>
-        <p className="text-xl font-bold">O convite é para a sala {convite}.</p>
-        <button className="botao botao-sol" disabled={sala.ocupado} onClick={() => { setConvite(''); sala.sair() }}>Ir para a {convite}</button>
-        <button className="botao" onClick={() => setConvite('')}>Ficar na {sala.estado.codigo}</button>
-      </main>
-    )
-  }
-  return <Sala sala={sala} />
+const emAndamento = (r) => !!r && ['dicas', 'votar', 'chance'].includes(r.fase)
+const avisoSair = ({ rodada: r }) => `Você perde seus pontos${emAndamento(r) && r.dentro ? ' e pode atrapalhar a rodada' : ''}.`
+
+export default function EmRede(props) {
+  return <SalaEmRede jogo="impostor" titulo="🕵️ Impostor" funcaoEstado="jogos_impostor_estado" avisoSair={avisoSair} Jogo={Jogo} {...props} />
 }
 
-function Sala({ sala }) {
+function Jogo({ sala }) {
   const { estado: e, agir } = sala
-  const [saindo, setSaindo] = useState(false)
-  useTelaAcesa()
   const r = e.rodada
   const mando = e.anfitriao === e.eu
   const quem = (id) => e.jogadores.find((j) => j.id === id)
   const nome = (id) => (quem(id) ? `${quem(id).emoji} ${quem(id).nome}` : 'Alguém que saiu')
-  const jogando = r && ['dicas', 'votar', 'chance'].includes(r.fase)
+  const jogando = emAndamento(r)
   const esperando = jogando ? e.jogadores.filter((j) => j.online && !r.ids.includes(j.id)) : []
   const avancar = () => agir('jogos_impostor_avancar', { p_fase: r.fase })
   const p = { e, r, mando, quem, nome, agir, avancar, ocupado: sala.ocupado }
 
   return (
-    <main className="tela">
-      <div className="flex min-h-[3rem] items-center justify-between text-xl font-black">
-        <span>Sala {e.codigo}</span>
-        <button className="min-h-[3rem] px-3 underline" onClick={() => setSaindo(true)}>Sair</button>
-      </div>
-      {saindo && (
-        <div className="flex flex-col gap-2 rounded-xl border-4 border-black p-3">
-          <p className="text-xl font-black">Sair da sala? Você perde seus pontos{jogando && r.dentro ? ' e pode atrapalhar a rodada' : ''}.</p>
-          <button className="botao botao-preto" onClick={() => setSaindo(false)}>Não, ficar</button>
-          <button className="botao" onClick={sala.sair}>Sim, sair</button>
-        </div>
-      )}
-      {sala.semRede && <p role="status" className="rounded-xl bg-black p-3 text-center text-lg font-black text-white">📡 Sem internet. Tentando de novo…</p>}
-      {sala.erro && <p role="alert" className="rounded-xl border-4 border-black p-3 text-lg font-black">⚠️ {sala.erro}</p>}
-
+    <>
       {jogando && r.dentro && esperando.length > 0 && (
         <p role="status" className="rounded-xl border-4 border-black p-2 text-center text-lg font-black">⏳ Na próxima rodada: {esperando.map((j) => j.nome).join(', ')}</p>
       )}
@@ -83,11 +45,9 @@ function Sala({ sala }) {
             <Espera {...p} sala={sala} />
           </>
         )}
-    </main>
+    </>
   )
 }
-
-const Centro = ({ children }) => <div className="flex flex-1 flex-col items-center justify-center gap-3 text-center">{children}</div>
 
 function Dicas({ r, mando, nome, avancar, ocupado }) {
   const [aVista, setAVista] = useState(false)
@@ -114,8 +74,6 @@ function Dicas({ r, mando, nome, avancar, ocupado }) {
     </>
   )
 }
-
-const Aguarde = ({ children }) => <p className="text-center text-lg font-bold">{children}</p>
 
 function Votar({ e, r, mando, quem, nome, agir, avancar, ocupado }) {
   const [alvo, setAlvo] = useState(null)
@@ -207,43 +165,12 @@ function Resultado({ r, nome }) {
 // Antes da primeira rodada e entre uma e outra
 function Espera({ e, r, mando, nome, agir, sala, ocupado }) {
   const [tema, setTema] = useState('')
-  const [copiado, setCopiado] = useState(false)
   const online = e.jogadores.filter((j) => j.online).length
-  const jogadores = [...e.jogadores].sort((a, b) => b.pontos - a.pontos)
-
-  async function convidar() {
-    const url = `${window.location.origin}${import.meta.env.BASE_URL}impostor/?sala=${e.codigo}`
-    try {
-      if (navigator.share) await navigator.share({ title: 'Impostor', text: `Entre na sala ${e.codigo} do Impostor:`, url })
-      else {
-        await navigator.clipboard.writeText(url)
-        setCopiado(true)
-      }
-    } catch { /* desistiu de compartilhar */ }
-  }
   return (
     <>
-      {!(r && r.fase === 'fim') && (
-        <div className="rounded-xl border-4 border-black bg-sol p-3 text-center">
-          <p className="text-xl font-black">Código da sala</p>
-          <p className="text-6xl font-black tracking-widest">{e.codigo}</p>
-        </div>
-      )}
-      <button className="botao" onClick={convidar}>{copiado ? '✅ Link copiado' : '📨 Convidar pelo link'}</button>
-      <section className="flex flex-col gap-2">
-        <h2 className="text-2xl font-black">Na sala ({e.jogadores.length})</h2>
-        <ul className="flex flex-col gap-2">
-          {jogadores.map((j) => (
-            <li key={j.id} className="flex min-h-[3.5rem] items-center gap-2 rounded-xl border-4 border-black pl-3 text-xl font-black">
-              <span className="text-3xl">{j.emoji}</span>
-              <span className="min-w-0 flex-1 truncate">{j.nome}{j.id === e.eu ? ' (você)' : ''}{j.id === e.anfitriao ? ' 👑' : ''}</span>
-              {!j.online && <span className="text-base">😴 tela apagada</span>}
-              <span className="pr-3 text-2xl">{j.pontos}</span>
-              {mando && j.id !== e.eu && <button className="min-h-[3rem] w-12 shrink-0" aria-label={`Tirar ${j.nome} da sala`} disabled={ocupado} onClick={() => sala.remover(j.id)}>✕</button>}
-            </li>
-          ))}
-        </ul>
-      </section>
+      {!(r && r.fase === 'fim') && <CodigoDaSala codigo={e.codigo} />}
+      <Convidar jogo="impostor" nomeJogo="Impostor" codigo={e.codigo} />
+      <ListaJogadores sala={sala} />
       {mando ? (
         <>
           <label className="text-2xl font-black">

@@ -6,6 +6,7 @@ export const JOGOS = [
   { id: 'sabonete', nome: 'Sabonete e Pirulito', emoji: '🍭', descricao: 'Cheira ou lambe? Não erre!' },
   { id: 'roleta', nome: 'Roleta', emoji: '🎡', descricao: 'Gire e sorteie um nome' },
   { id: 'impostor', nome: 'Impostor', emoji: '🕵️', descricao: 'Quem não sabe a palavra?', pontua: true },
+  { id: 'botao', nome: 'Aperte o Botão', emoji: '🔴', descricao: 'Quem apertou primeiro?' },
 ]
 
 export const ROTAS = [...JOGOS.map((j) => j.id), 'jogadores', 'placar']
