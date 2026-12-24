@@ -23,7 +23,16 @@ const SONS = {
   ja: { notas: [[1100, 0, 0.12], [1500, 0.12, 0.12], [2200, 0.24, 0.6]], vibra: [600] },
   curto: { notas: [[1500, 0, 0.25]], vibra: [250] },
   longo: { notas: [[1500, 0, 0.85]], vibra: [850] },
+  erro: { notas: [[330, 0, 0.25], [220, 0.25, 0.7]], vibra: [500] },
   vitoria: { notas: [[1047, 0, 0.15], [1319, 0.15, 0.15], [1568, 0.3, 0.15], [2093, 0.45, 0.5]], vibra: [] },
+}
+
+// Uma nota só, para jogos musicais
+export function tocarNota(freq, duracao) {
+  try {
+    const a = audio()
+    if (a) tom(a, freq, 0, duracao)
+  } catch { /* a tela continua mostrando */ }
 }
 
 export function emitir(nome) {
